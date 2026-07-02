@@ -1,0 +1,1 @@
+# vyos-docs-legacy-snapshot
