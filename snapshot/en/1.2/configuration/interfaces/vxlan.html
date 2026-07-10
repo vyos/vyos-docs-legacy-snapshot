@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VXLAN &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="WireGuard" href="wireguard.html" />
+    <link rel="prev" title="Tunnel Interfaces" href="tunnel.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/interfaces/vxlan.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bonding.html">Bonding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bridge.html">Bridging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dummy.html">Dummy Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html">Ethernet Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#vlan-sub-interfaces-802-1q">VLAN Sub-Interfaces (802.1Q)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#qinq">QinQ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#handling-and-troubleshooting">Handling and troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="l2tpv3.html">L2TPv3 Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="openvpn.html">OpenVPN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tunnel.html">Tunnel Interfaces</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">VXLAN</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#multicast-vxlan">Multicast VXLAN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuration-commands">Configuration commands</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuration-example">Configuration Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#older-examples">Older Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unicast-vxlan">Unicast VXLAN</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="wireguard.html">WireGuard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireless.html">Wireless Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#interface-addresses">Interface Addresses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Interfaces</a></li>
+      <li class="breadcrumb-item active">VXLAN</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/interfaces/vxlan.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vxlan">
+<h1>VXLAN<a class="headerlink" href="#vxlan" title="Permalink to this heading"></a></h1>
+<p>VXLAN is an overlaying Ethernet over IP protocol.
+It is described in <a class="reference external" href="https://datatracker.ietf.org/doc/rfc7348/">RFC7348</a> <a class="footnote-reference brackets" href="#id1" id="id2">1</a>.</p>
+<p>If configuring VXLAN in a VyOS virtual machine, ensure that MAC spoofing
+(Hyper-V) or Forged Transmits (ESX) are permitted, otherwise forwarded frames
+may be blocked by the hypervisor.</p>
+<section id="multicast-vxlan">
+<h2>Multicast VXLAN<a class="headerlink" href="#multicast-vxlan" title="Permalink to this heading"></a></h2>
+<p>Example Topology:</p>
+<p>PC4 - Leaf2 - Spine1 - Leaf3 - PC5</p>
+<p>PC4 has IP 10.0.0.4/24 and PC5 has IP 10.0.0.5/24, so they believe they are in
+the same broadcast domain.</p>
+<p>Let’s assume PC4 on Leaf2 wants to ping PC5 on Leaf3. Instead of setting Leaf3
+as our remote end manually, Leaf2 encapsulates the packet into a UDP-packet and
+sends it to its designated multicast-address via Spine1. When Spine1 receives
+this packet it forwards it to all other Leafs who has joined the same
+multicast-group, in this case Leaf3. When Leaf3 receives the packet it forwards
+it, while at the same time learning that PC4 is reachable behind Leaf2, because
+the encapsulated packet had Leaf2’s IP-address set as source IP.</p>
+<p>PC5 receives the ping echo, responds with an echo reply that Leaf3 receives and
+this time forwards to Leaf2’s unicast address directly because it learned the
+location of PC4 above. When Leaf2 receives the echo reply from PC5 it sees that
+it came from Leaf3 and so remembers that PC5 is reachable via Leaf3.</p>
+<p>Thanks to this discovery, any subsequent traffic between PC4 and PC5 will not
+be using the multicast-address between the Leafs as they both know behind which
+Leaf the PCs are connected. This saves traffic as less multicast packets sent
+reduces the load on the network, which improves scalability when more Leafs are
+added.</p>
+<p>For optimal scalability Multicast shouldn’t be used at all, but instead use BGP
+to signal all connected devices between leafs. Unfortunately, VyOS does not yet
+support this.</p>
+</section>
+<section id="configuration-commands">
+<h2>Configuration commands<a class="headerlink" href="#configuration-commands" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>interfaces
+  vxlan &lt;vxlan[0-16777215]&gt;
+    address          # IP address of the VXLAN interface
+    bridge-group     # Configure a L2 bridge-group
+    description      # Description
+    group &lt;ipv4&gt;     # IPv4 Multicast group address (required)
+    ip               # IPv4 routing options
+    ipv6             # IPv6 routing options
+    link &lt;dev&gt;       # IP interface for underlay of this vxlan overlay (optional)
+    mtu              # MTU
+    policy           # Policy routing options
+    remote           # Remote address of the VXLAN tunnel, used for PTP instead of multicast
+    vni &lt;1-16777215&gt; # Virtual Network Identifier (required)
+</pre></div>
+</div>
+</section>
+<section id="configuration-example">
+<h2>Configuration Example<a class="headerlink" href="#configuration-example" title="Permalink to this heading"></a></h2>
+<p>The setup is this:</p>
+<p>Leaf2 - Spine1 - Leaf3</p>
+<p>Spine1 is a Cisco IOS router running version 15.4, Leaf2 and Leaf3 is each a
+VyOS router running 1.2.</p>
+<p>This topology was built using GNS3.</p>
+<p>Topology:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Spine1:
+fa0/2 towards Leaf2, IP-address: 10.1.2.1/24
+fa0/3 towards Leaf3, IP-address: 10.1.3.1/24
+
+Leaf2:
+Eth0 towards Spine1, IP-address: 10.1.2.2/24
+Eth1 towards a vlan-aware switch
+
+Leaf3:
+Eth0 towards Spine1, IP-address 10.1.3.3/24
+Eth1 towards a vlan-aware switch
+</pre></div>
+</div>
+<p>Spine1 Configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>conf t
+ip multicast-routing
+!
+interface fastethernet0/2
+ ip address 10.1.2.1 255.255.255.0
+ ip pim sparse-dense-mode
+!
+interface fastethernet0/3
+ ip address 10.1.3.1 255.255.255.0
+ ip pim sparse-dense-mode
+!
+router ospf 1
+ network 10.0.0.0 0.255.255.255 area 0
+</pre></div>
+</div>
+<p>Multicast-routing is required for the leafs to forward traffic between each
+other in a more scalable way. This also requires PIM to be enabled towards the
+Leafs so that the Spine can learn what multicast groups each Leaf expect traffic
+from.</p>
+<p>Leaf2 configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;10.1.2.2/24&#39;
+set protocols ospf area 0 network &#39;10.0.0.0/8&#39;
+
+! Our first vxlan interface
+set interfaces bridge br241 address &#39;172.16.241.1/24&#39;
+set interfaces ethernet eth1 vif 241 bridge-group bridge &#39;br241&#39;
+set interfaces vxlan vxlan241 bridge-group bridge &#39;br241&#39;
+set interfaces vxlan vxlan241 group &#39;239.0.0.241&#39;
+set interfaces vxlan vxlan241 link &#39;eth0&#39;
+set interfaces vxlan vxlan241 vni &#39;241&#39;
+
+! Our seconds vxlan interface
+set interfaces bridge br242 address &#39;172.16.242.1/24&#39;
+set interfaces ethernet eth1 vif 242 bridge-group bridge &#39;br242&#39;
+set interfaces vxlan vxlan242 bridge-group bridge &#39;br242&#39;
+set interfaces vxlan vxlan242 group &#39;239.0.0.242&#39;
+set interfaces vxlan vxlan242 link &#39;eth0&#39;
+set interfaces vxlan vxlan242 vni &#39;242&#39;
+</pre></div>
+</div>
+<p>Leaf3 configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;10.1.3.3/24&#39;
+set protocols ospf area 0 network &#39;10.0.0.0/8&#39;
+
+! Our first vxlan interface
+set interfaces bridge br241 address &#39;172.16.241.1/24&#39;
+set interfaces ethernet eth1 vif 241 bridge-group bridge &#39;br241&#39;
+set interfaces vxlan vxlan241 bridge-group bridge &#39;br241&#39;
+set interfaces vxlan vxlan241 group &#39;239.0.0.241&#39;
+set interfaces vxlan vxlan241 link &#39;eth0&#39;
+set interfaces vxlan vxlan241 vni &#39;241&#39;
+
+! Our seconds vxlan interface
+set interfaces bridge br242 address &#39;172.16.242.1/24&#39;
+set interfaces ethernet eth1 vif 242 bridge-group bridge &#39;br242&#39;
+set interfaces vxlan vxlan242 bridge-group bridge &#39;br242&#39;
+set interfaces vxlan vxlan242 group &#39;239.0.0.242&#39;
+set interfaces vxlan vxlan242 link &#39;eth0&#39;
+set interfaces vxlan vxlan242 vni &#39;242&#39;
+</pre></div>
+</div>
+<p>As you can see, Leaf2 and Leaf3 configuration is almost identical. There are
+lots of commands above, I’ll try to into more detail below, command
+descriptions are placed under the command boxes:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br241 address &#39;172.16.241.1/24&#39;
+</pre></div>
+</div>
+<p>This commands creates a bridge that is used to bind traffic on eth1 vlan 241
+with the vxlan241-interface. The IP-address is not required. It may however be
+used as a default gateway for each Leaf which allows devices on the vlan to
+reach other subnets. This requires that the subnets are redistributed by OSPF
+so that the Spine will learn how to reach it. To do this you need to change the
+OSPF network from ‘10.0.0.0/8’ to ‘0.0.0.0/0’ to allow 172.16/12-networks to be
+advertised.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth1 vif 241 bridge-group bridge &#39;br241&#39;
+set interfaces vxlan vxlan241 bridge-group bridge &#39;br241&#39;
+</pre></div>
+</div>
+<p>Binds eth1 vif 241 and vxlan241 to each other by putting them in the same
+bridge-group. Internal VyOS requirement.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces vxlan vxlan241 group &#39;239.0.0.241&#39;
+</pre></div>
+</div>
+<p>The multicast-group used by all Leafs for this vlan extension. Has to be the
+same on all Leafs that has this interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces vxlan vxlan241 link &#39;eth0&#39;
+</pre></div>
+</div>
+<p>Sets the interface to listen for multicast packets on. Could be a loopback, not
+yet tested.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces vxlan vxlan241 vni &#39;241&#39;
+</pre></div>
+</div>
+<p>Sets the unique id for this vxlan-interface. Not sure how it correlates with
+multicast-address.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces vxlan vxlan241 remote-port 12345
+</pre></div>
+</div>
+<p>The destination port used for creating a VXLAN interface in Linux defaults to
+its pre-standard value of 8472 to preserve backwards compatibility. A
+configuration directive to support a user-specified destination port to override
+that behavior is available using the above command.</p>
+</section>
+<section id="older-examples">
+<h2>Older Examples<a class="headerlink" href="#older-examples" title="Permalink to this heading"></a></h2>
+<p>Example for bridging normal L2 segment and vxlan overlay network, and using a
+vxlan interface as routing interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>interfaces {
+     bridge br0 {
+     }
+     ethernet eth0 {
+         address dhcp
+     }
+     loopback lo {
+     }
+     vxlan vxlan0 {
+         bridge-group {
+             bridge br0
+         }
+         group 239.0.0.1
+         vni 0
+     }
+     vxlan vxlan1 {
+         address 192.168.0.1/24
+         link eth0
+         group 239.0.0.1
+         vni 1
+     }
+}
+</pre></div>
+</div>
+<p>Here is a working configuration that creates a VXLAN between two routers. Each
+router has a VLAN interface (26) facing the client devices and a VLAN interface
+(30) that connects it to the other routers. With this configuration, traffic
+can flow between both routers’ VLAN 26, but can’t escape since there is no L3
+gateway. You can add an IP to a bridge-group to create a gateway.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>interfaces {
+     bridge br0 {
+     }
+     ethernet eth0 {
+         duplex auto
+         smp-affinity auto
+         speed auto
+         vif 26 {
+             bridge-group {
+                 bridge br0
+             }
+         }
+         vif 30 {
+             address 10.7.50.6/24
+         }
+     }
+     loopback lo {
+     }
+     vxlan vxlan0 {
+         bridge-group {
+             bridge br0
+         }
+         group 239.0.0.241
+         vni 241
+     }
+}
+</pre></div>
+</div>
+</section>
+<section id="unicast-vxlan">
+<h2>Unicast VXLAN<a class="headerlink" href="#unicast-vxlan" title="Permalink to this heading"></a></h2>
+<p>Alternative to multicast, the remote IPv4 address of the VXLAN tunnel can set directly.
+Let’s change the Multicast example from above:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># leaf2 and leaf3
+delete interfaces vxlan vxlan241 group &#39;239.0.0.241&#39;
+delete interfaces vxlan vxlan241 link &#39;eth0&#39;
+
+# leaf2
+set interface vxlan vxlan241 remote 10.1.3.3
+
+# leaf3
+set interface vxlan vxlan241 remote 10.1.2.2
+</pre></div>
+</div>
+<p>The default port udp is set to 8472.
+It can be changed with <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">interface</span> <span class="pre">vxlan</span> <span class="pre">&lt;vxlanN&gt;</span> <span class="pre">remote-port</span> <span class="pre">&lt;port&gt;</span></code></p>
+<dl class="footnote brackets">
+<dt class="label" id="id1"><span class="brackets"><a class="fn-backref" href="#id2">1</a></span></dt>
+<dd><p><a class="reference external" href="https://datatracker.ietf.org/doc/rfc7348/">https://datatracker.ietf.org/doc/rfc7348/</a></p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tunnel.html" class="btn btn-neutral float-left" title="Tunnel Interfaces" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="wireguard.html" class="btn btn-neutral float-right" title="WireGuard" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

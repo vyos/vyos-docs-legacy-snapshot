@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyOS cloud-init &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../_static/doctools.js?v=888ff710"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/design-tabs.js?v=36754332"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Troubleshooting" href="../troubleshooting/index.html" />
+    <link rel="prev" title="Command Scripting" href="command-scripting.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/automation/cloud-init.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">VyOS Automation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="vyos-api.html">VyOS API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vyos-ansible.html">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vyos-napalm.html">Napalm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vyos-netmiko.html">Netmiko</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command-scripting.html">Command Scripting</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">VyOS cloud-init</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#config-sources">Config Sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#user-data">User-data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cloud-config-modules">Cloud-config modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cloud-config-file-format">cloud-config file format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vyos-userdata">Module vyos_userdata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vyos-install">Module vyos_install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#system-defaults-fallbacks">System Defaults/Fallbacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">VyOS Automation</a></li>
+      <li class="breadcrumb-item active">VyOS cloud-init</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/automation/cloud-init.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vyos-cloud-init">
+<span id="cloud-init"></span><h1>VyOS cloud-init<a class="headerlink" href="#vyos-cloud-init" title="Link to this heading"></a></h1>
+<p>Cloud and virtualized instances of VyOS are initialized using the
+industry-standard cloud-init. Via cloud-init, the system performs tasks such as
+injecting SSH keys and configuring the network. In addition, the user can supply
+a custom configuration at the time of instance launch.</p>
+<section id="config-sources">
+<h2>Config Sources<a class="headerlink" href="#config-sources" title="Link to this heading"></a></h2>
+<p>VyOS support three types of config sources.</p>
+<ul class="simple">
+<li><p>Metadata - Metadata is sourced by the cloud platform or hypervisor.
+In some clouds, there is implemented as an HTTP endpoint at
+<a class="reference external" href="http://169.254.169.254">http://169.254.169.254</a>.</p></li>
+<li><p>Network configuration - This config source informs the system about the
+network settings like IP addresses, routes, DNS. Available only in several
+cloud and virtualization platforms.</p></li>
+<li><p>User-data - User-data is specified by the user. This config source offers the
+ability to insert any CLI configuration commands into the configuration before
+the first boot.</p></li>
+</ul>
+</section>
+<section id="user-data">
+<h2>User-data<a class="headerlink" href="#user-data" title="Link to this heading"></a></h2>
+<p>Major cloud providers offer a means of providing user-data at the time of
+instance launch. It can be provided as plain text or as base64-encoded text,
+depending on cloud provider. Also, it can be compressed using gzip, which makes
+sense with a long configuration commands list, because of the hard limit to
+~16384 bytes for the whole user-data.</p>
+<p>The easiest way to configure the system via user-data is the Cloud-config syntax
+described below.</p>
+</section>
+<section id="cloud-config-modules">
+<h2>Cloud-config modules<a class="headerlink" href="#cloud-config-modules" title="Link to this heading"></a></h2>
+<p>In VyOS, by default, enabled three modules:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">write_files</span></code> - this module allows to insert any files into the filesystem
+before the first boot, for example, pre-generated encryption keys,
+certificates, or even a whole <code class="docutils literal notranslate"><span class="pre">config.boot</span></code> file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vyos_userdata</span></code> - the module accepts a list of CLI configuration commands in
+a <code class="docutils literal notranslate"><span class="pre">vyos_config_commands</span></code> section, which gives an easy way to configure the
+system during deployment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vyos_install</span></code> - this module allows to install VyOS without human intervention.</p></li>
+</ul>
+</section>
+<section id="cloud-config-file-format">
+<h2>cloud-config file format<a class="headerlink" href="#cloud-config-file-format" title="Link to this heading"></a></h2>
+<p>A cloud-config document is written in YAML. The file must begin
+with <code class="docutils literal notranslate"><span class="pre">#cloud-config</span></code> line.</p>
+</section>
+<section id="module-vyos-userdata">
+<h2>Module vyos_userdata<a class="headerlink" href="#module-vyos-userdata" title="Link to this heading"></a></h2>
+<p>The key used to designate a VyOS configuration
+is <code class="docutils literal notranslate"><span class="pre">vyos_config_commands</span></code>. What follows is VyOS configuration using
+the “set-style” syntax. Both “set” and “delete” commands are supported.</p>
+<p>Commands requirements:</p>
+<ul class="simple">
+<li><p>one command per line</p></li>
+<li><p>if command ends in a value, it must be inside single quotes</p></li>
+<li><p>a single-quote symbol is not allowed inside command or value</p></li>
+</ul>
+<p>The commands list produced by the <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">configuration</span> <span class="pre">commands</span></code> command on a
+VyOS router should comply with all the requirements, so it is easy to get a
+proper commands list by copying it from another router.</p>
+<p>The configuration specified in the cloud-config document overwrites default
+configuration values and values configured via Metadata.</p>
+<p>Here is an example cloud-config.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1">#cloud-config</span>
+<span class="nt">vyos_config_commands</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set system host-name &#39;vyos-prod-ashburn&#39;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set system ntp server 1.pool.ntp.org</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set system ntp server 2.pool.ntp.org</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">delete interfaces ethernet eth1 address &#39;dhcp&#39;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set interfaces ethernet eth1 address &#39;192.0.2.247/24&#39;</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set protocols static route 198.51.100.0/24 next-hop &#39;192.0.2.1&#39;</span>
+</pre></div>
+</div>
+</section>
+<section id="module-vyos-install">
+<h2>Module vyos_install<a class="headerlink" href="#module-vyos-install" title="Link to this heading"></a></h2>
+<p>This module allows to install VyOS without human intervention.
+It will be useful for the installation via a network like PXE or USB flash install.
+After network boot or USB drive boot, this module runs automatic system installation with
+predefined grub parameters.
+The next possible option can be used.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1">#cloud-config</span>
+<span class="nt">vyos_install</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">activated</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># true - enable installer, false - disable. Default: false</span>
+<span class="w">  </span><span class="nt">post_reboot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># true - reboot after installation, false - do not reboot. Default: false</span>
+<span class="w">  </span><span class="nt">ci_disable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># true - disable cloud-init after installation, false - do not disable. Default: false</span>
+<span class="w">  </span><span class="nt">boot_params</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">console_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">serial</span><span class="w"> </span><span class="c1"># type of console: kvm, serial. Default: kvm</span>
+<span class="w">    </span><span class="nt">serial_console_num</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w"> </span><span class="c1"># serial console number. Default: 0</span>
+<span class="w">    </span><span class="nt">serial_console_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">115200</span><span class="w"> </span><span class="c1"># serial console speed. Default: 9600</span>
+<span class="w">    </span><span class="nt">cmdline_extra</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nosmt mitigations=off</span><span class="w"> </span><span class="c1"># add extra parameters for kernel cmdline</span>
+</pre></div>
+</div>
+</section>
+<section id="system-defaults-fallbacks">
+<h2>System Defaults/Fallbacks<a class="headerlink" href="#system-defaults-fallbacks" title="Link to this heading"></a></h2>
+<p>These are the VyOS defaults and fallbacks.</p>
+<ul class="simple">
+<li><p>SSH is configured on port 22</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vyos</span></code>/<code class="docutils literal notranslate"><span class="pre">vyos</span></code> credentials if no others specified by data source</p></li>
+<li><p>DHCP on first Ethernet interface if no network configuration is provided</p></li>
+</ul>
+<p>All of these can be overridden using the configuration in user-data.</p>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<p>If you encounter problems, verify that the cloud-config document contains
+valid YAML. Online resources such as <a class="reference external" href="https://www.yamllint.com/">https://www.yamllint.com/</a> provide a
+simple tool for validating YAML.</p>
+<p>cloud-init logs to /var/log/cloud-init.log. This file can be helpful in
+determining why the configuration varies from what you expect. You can fetch the
+most important data filtering output for <code class="docutils literal notranslate"><span class="pre">vyos</span></code> keyword:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo grep vyos /var/log/cloud-init.log
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="command-scripting.html" class="btn btn-neutral float-left" title="Command Scripting" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../troubleshooting/index.html" class="btn btn-neutral float-right" title="Troubleshooting" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

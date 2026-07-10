@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L2TPv3 Interfaces &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="OpenVPN" href="openvpn.html" />
+    <link rel="prev" title="Ethernet Interfaces" href="ethernet.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/interfaces/l2tpv3.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bonding.html">Bonding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bridge.html">Bridging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dummy.html">Dummy Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html">Ethernet Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#vlan-sub-interfaces-802-1q">VLAN Sub-Interfaces (802.1Q)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#qinq">QinQ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#handling-and-troubleshooting">Handling and troubleshooting</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">L2TPv3 Interfaces</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#l2tpv3-over-ip">L2TPv3 over IP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#l2tpv3-over-udp">L2TPv3 over UDP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#l2tpv3-over-ipsec-l2-vpn-bridge">L2TPv3 over IPSec, L2 VPN (bridge)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="openvpn.html">OpenVPN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tunnel.html">Tunnel Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vxlan.html">VXLAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireguard.html">WireGuard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireless.html">Wireless Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#interface-addresses">Interface Addresses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Interfaces</a></li>
+      <li class="breadcrumb-item active">L2TPv3 Interfaces</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/interfaces/l2tpv3.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="l2tpv3-interfaces">
+<span id="l2tpv3-interface"></span><h1>L2TPv3 Interfaces<a class="headerlink" href="#l2tpv3-interfaces" title="Permalink to this heading"></a></h1>
+<p>L2TPv3 is a pseudowire protocol, you can read more about here <a class="reference external" href="https://en.wikipedia.org/wiki/L2TPv3">Wikipedia L2TPv3</a> or <a class="reference external" href="https://tools.ietf.org/html/rfc3931">RFC3921</a></p>
+<p>L2TPv3 can transport any traffic including ethernet frames. L2TPv2 is limited to PPP.</p>
+<section id="l2tpv3-over-ip">
+<h2>L2TPv3 over IP<a class="headerlink" href="#l2tpv3-over-ip" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># show interfaces l2tpv3
+l2tpv3 l2tpeth10 {
+    address 192.168.37.1/27
+    encapsulation ip
+    local-ip 192.0.2.1
+    peer-session-id 100
+    peer-tunnel-id 200
+    remote-ip 203.0.113.24
+    session-id 100
+    tunnel-id 200
+}
+</pre></div>
+</div>
+<p>Inverse configuration has to be applied to the remote side.</p>
+</section>
+<section id="l2tpv3-over-udp">
+<h2>L2TPv3 over UDP<a class="headerlink" href="#l2tpv3-over-udp" title="Permalink to this heading"></a></h2>
+<p>UDP mode works better with NAT:</p>
+<ul class="simple">
+<li><p>Set local-ip to your local IP (LAN).</p></li>
+<li><p>Add a forwarding rule matching UDP port on your internet router.</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># show interfaces l2tpv3
+l2tpv3 l2tpeth10 {
+    address 192.168.37.1/27
+    destination-port 9001
+    encapsulation udp
+    local-ip 192.0.2.1
+    peer-session-id 100
+    peer-tunnel-id 200
+    remote-ip 203.0.113.24
+    session-id 100
+    source-port 9000
+    tunnel-id 200
+}
+</pre></div>
+</div>
+<p>To create more than one tunnel, use distinct UDP ports.</p>
+</section>
+<section id="l2tpv3-over-ipsec-l2-vpn-bridge">
+<h2>L2TPv3 over IPSec, L2 VPN (bridge)<a class="headerlink" href="#l2tpv3-over-ipsec-l2-vpn-bridge" title="Permalink to this heading"></a></h2>
+<p>This is the LAN extension use case. The eth0 port of the distant VPN peers will be directly connected like if there was a switch between them.</p>
+<p>IPSec:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn ipsec ipsec-interfaces &lt;VPN-interface&gt;
+set vpn ipsec esp-group test-ESP-1 compression &#39;disable&#39;
+set vpn ipsec esp-group test-ESP-1 lifetime &#39;3600&#39;
+set vpn ipsec esp-group test-ESP-1 mode &#39;transport&#39;
+set vpn ipsec esp-group test-ESP-1 pfs &#39;enable&#39;
+set vpn ipsec esp-group test-ESP-1 proposal 1 encryption &#39;aes128&#39;
+set vpn ipsec esp-group test-ESP-1 proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ike-group test-IKE-1 ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group test-IKE-1 key-exchange &#39;ikev1&#39;
+set vpn ipsec ike-group test-IKE-1 lifetime &#39;3600&#39;
+set vpn ipsec ike-group test-IKE-1 proposal 1 dh-group &#39;5&#39;
+set vpn ipsec ike-group test-IKE-1 proposal 1 encryption &#39;aes128&#39;
+set vpn ipsec ike-group test-IKE-1 proposal 1 hash &#39;sha1&#39;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; authentication pre-shared-secret &lt;pre-shared-key&gt;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; connection-type &#39;initiate&#39;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; ike-group &#39;test-IKE-1&#39;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; ikev2-reauth &#39;inherit&#39;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; local-address &lt;local-ip&gt;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; tunnel 1 allow-nat-networks &#39;disable&#39;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; tunnel 1 allow-public-networks &#39;disable&#39;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; tunnel 1 esp-group &#39;test-ESP-1&#39;
+set vpn ipsec site-to-site peer &lt;peer-ip&gt; tunnel 1 protocol &#39;l2tp&#39;
+</pre></div>
+</div>
+<p>Bridge:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 description &#39;L2 VPN Bridge&#39;
+# remote side in this example:
+# set interfaces bridge br0 address &#39;172.16.30.18/30&#39;
+set interfaces bridge br0 address &#39;172.16.30.17/30&#39;
+set interfaces ethernet eth0 bridge-group bridge &#39;br0&#39;
+set interfaces ethernet eth0 description &#39;L2 VPN Physical port&#39;
+</pre></div>
+</div>
+<p>L2TPv3:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces l2tpv3 l2tpeth0 bridge-group bridge &#39;br0&#39;
+set interfaces l2tpv3 l2tpeth0 description &#39;L2 VPN Tunnel&#39;
+set interfaces l2tpv3 l2tpeth0 destination-port &#39;5000&#39;
+set interfaces l2tpv3 l2tpeth0 encapsulation &#39;ip&#39;
+set interfaces l2tpv3 l2tpeth0 local-ip &lt;local-ip&gt;
+set interfaces l2tpv3 l2tpeth0 mtu &#39;1500&#39;
+set interfaces l2tpv3 l2tpeth0 peer-session-id &#39;110&#39;
+set interfaces l2tpv3 l2tpeth0 peer-tunnel-id &#39;10&#39;
+set interfaces l2tpv3 l2tpeth0 remote-ip &lt;peer-ip&gt;
+set interfaces l2tpv3 l2tpeth0 session-id &#39;110&#39;
+set interfaces l2tpv3 l2tpeth0 source-port &#39;5000&#39;
+set interfaces l2tpv3 l2tpeth0 tunnel-id &#39;10&#39;
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ethernet.html" class="btn btn-neutral float-left" title="Ethernet Interfaces" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="openvpn.html" class="btn btn-neutral float-right" title="OpenVPN" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VRF &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="Zone Policy" href="../zonepolicy/index.html" />
+    <link rel="prev" title="Site-to-Site" href="../vpn/site2site_ipsec.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/vrf/index.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">VRF</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#configuration">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#interfaces">Interfaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#routing">Routing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#operation">Operation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example">Example</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vrf-route-leaking">VRF route leaking</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+      <li class="breadcrumb-item active">VRF</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/vrf/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vrf">
+<span id="id1"></span><h1>VRF<a class="headerlink" href="#vrf" title="Link to this heading"></a></h1>
+<p><abbr title="Virtual Routing and Forwarding">VRF</abbr> devices combined with ip rules
+provides the ability to create virtual routing and forwarding domains (aka
+VRFs, VRF-lite to be specific) in the Linux network stack. One use case is the
+multi-tenancy problem where each tenant has their own unique routing tables and
+in the very least need different default gateways.</p>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<p>A VRF device is created with an associated route table. Network interfaces are
+then enslaved to a VRF device.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vrf-name-name-table-id">
+set vrf name &lt;name&gt; table &lt;id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vrf-name-name-table-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Create a new VRF instance with <cite>&lt;name&gt;</cite> and &lt;id&gt;. The name is used when placing
+individual interfaces into the VRF.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A routing table ID can not be modified once it is assigned. It can
+only be changed by deleting and re-adding the VRF instance.</p>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vrf-bind-to-all">
+set vrf bind-to-all</span>
+<a class="cmdlink" href="#cfgcmd-set-vrf-bind-to-all" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>By default the scope of the port bindings for unbound sockets is limited to
+the default VRF. That is, it will not be matched by packets arriving on
+interfaces enslaved to a VRF and processes may bind to the same port if
+they bind to a VRF.</p>
+<p>TCP &amp; UDP services running in the default VRF context (ie., not bound to any
+VRF device) can work across all VRF domains by enabling this option.</p>
+</div>
+</div>
+<section id="interfaces">
+<h3>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading"></a></h3>
+<p>When VRFs are used it is not only mandatory to create a VRF but also the VRF
+itself needs to be assigned to an interface.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-dummy-ethernet-bonding-bridge-pppoe-interface-vrf-name">
+set interfaces &lt;dummy | ethernet | bonding | bridge | pppoe&gt; &lt;interface&gt; vrf &lt;name&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-dummy-ethernet-bonding-bridge-pppoe-interface-vrf-name" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Assign interface identified by <cite>&lt;interface&gt;</cite> to VRF named <cite>&lt;name&gt;</cite>.</p>
+</div>
+</div>
+</section>
+<section id="routing">
+<h3>Routing<a class="headerlink" href="#routing" title="Link to this heading"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>VyOS 1.3 (equuleus) only supports VRF static routing. Dynamic routing
+for given VRFs was added in VyOS 1.4 (sagitta). This also came with a change
+in the CLI configuration which will be - of course - automatically migrated
+on upgrades.</p>
+</div>
+<section id="static">
+<h4>Static<a class="headerlink" href="#static" title="Link to this heading"></a></h4>
+<p>Static routes are manually configured routes, which, in general, cannot be
+updated dynamically from information VyOS learns about the network topology from
+other routing protocols. However, if a link fails, the router will remove
+routes, including static routes, from the <abbr title="Routing Information Base">RIPB</abbr> that used this interface to reach the next hop. In general, static
+routes should only be used for very simple network topologies, or to override
+the behavior of a dynamic routing protocol for a small number of routes. The
+collection of all routes the router has learned from its configuration or from
+its dynamic routing protocols is stored in the RIB. Unicast routes are directly
+used to determine the forwarding table used for unicast packet forwarding.</p>
+<section id="static-routes">
+<h5>Static Routes<a class="headerlink" href="#static-routes" title="Link to this heading"></a></h5>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route-subnet-next-hop-address">
+set protocols vrf &lt;name&gt; static route &lt;subnet&gt; next-hop &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route-subnet-next-hop-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure next-hop <cite>&lt;address&gt;</cite> for an IPv4 static route in the VRF identified
+by <cite>&lt;name&gt;</cite>. Multiple static routes can be created.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route-subnet-next-hop-address-disable">
+set protocols vrf &lt;name&gt; static route &lt;subnet&gt; next-hop &lt;address&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route-subnet-next-hop-address-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable IPv4 static route entry in the VRF identified by <cite>&lt;name&gt;</cite></p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route-subnet-next-hop-address-distance-distance">
+set protocols vrf &lt;name&gt; static route &lt;subnet&gt; next-hop &lt;address&gt; distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route-subnet-next-hop-address-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines next-hop distance for this route, routes with smaller administrative
+distance are elected prior those with a higher distance.</p>
+<p>Range is 1 to 255, default is 1.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route6-subnet-next-hop-address">
+set protocols vrf &lt;name&gt; static route6 &lt;subnet&gt; next-hop &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route6-subnet-next-hop-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure next-hop <cite>&lt;address&gt;</cite> for an IPv6 static route in the VRF identified
+by <cite>&lt;name&gt;</cite>. Multiple IPv6 static routes can be created.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route6-subnet-next-hop-address-disable">
+set protocols vrf &lt;name&gt; static route6 &lt;subnet&gt; next-hop &lt;address&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route6-subnet-next-hop-address-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable IPv6 static route entry in the VRF identified by <cite>&lt;name&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route6-subnet-next-hop-address-distance-distance">
+set protocols vrf &lt;name&gt; static route6 &lt;subnet&gt; next-hop &lt;address&gt; distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route6-subnet-next-hop-address-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines next-hop distance for this route, routes with smaller administrative
+distance are elected prior those with a higher distance.</p>
+<p>Range is 1 to 255, default is 1.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Routes with a distance of 255 are effectively disabled and not
+installed into the kernel.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="leaking">
+<h5>Leaking<a class="headerlink" href="#leaking" title="Link to this heading"></a></h5>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route-subnet-next-hop-address-next-hop-vrf-default-vrf-name">
+set protocols vrf &lt;name&gt; static route &lt;subnet&gt; next-hop &lt;address&gt; next-hop-vrf &lt;default | vrf-name&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route-subnet-next-hop-address-next-hop-vrf-default-vrf-name" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command if you have shared services or routes that should be shared
+between multiple VRF instances. This will add an IPv4 route to VRF <cite>&lt;name&gt;</cite>
+routing table to reach a <cite>&lt;subnet&gt;</cite> via a next-hop gatewys <cite>&lt;address&gt;</cite> in
+a different VRF or leak it into the default VRF.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route6-subnet-next-hop-address-next-hop-vrf-default-vrf-name">
+set protocols vrf &lt;name&gt; static route6 &lt;subnet&gt; next-hop &lt;address&gt; next-hop-vrf &lt;default | vrf-name&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route6-subnet-next-hop-address-next-hop-vrf-default-vrf-name" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command if you have shared services or routes that should be shared
+between multiple VRF instances. This will add an IPv6 route to VRF <cite>&lt;name&gt;</cite>
+routing table to reach a <cite>&lt;subnet&gt;</cite> via a next-hop gatewys <cite>&lt;address&gt;</cite> in
+a different VRF or leak it into the default VRF.</p>
+</div>
+</div>
+</section>
+<section id="interface-routes">
+<h5>Interface Routes<a class="headerlink" href="#interface-routes" title="Link to this heading"></a></h5>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-interface-route-subnet-next-hop-interface-interface">
+set protocols vrf &lt;name&gt; static interface-route &lt;subnet&gt; next-hop-interface &lt;interface&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-interface-route-subnet-next-hop-interface-interface" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Allows you to configure the next-hop interface for an interface-based IPv4
+static route. <cite>&lt;interface&gt;</cite> will be the next-hop interface where trafic is
+routed for the given <cite>&lt;subnet&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-interface-route-subnet-next-hop-interface-interface-disable">
+set protocols vrf &lt;name&gt; static interface-route &lt;subnet&gt; next-hop-interface &lt;interface&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-interface-route-subnet-next-hop-interface-interface-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disables interface-based IPv4 static route.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-interface-route-subnet-next-hop-interface-interface-distance-distance">
+set protocols vrf &lt;name&gt; static interface-route &lt;subnet&gt; next-hop-interface &lt;interface&gt; distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-interface-route-subnet-next-hop-interface-interface-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines next-hop distance for this route, routes with smaller administrative
+distance are elected prior those with a higher distance.</p>
+<p>Range is 1 to 255, default is 1.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-interface-route6-subnet-next-hop-interface-interface">
+set protocols vrf &lt;name&gt; static interface-route6 &lt;subnet&gt; next-hop-interface &lt;interface&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-interface-route6-subnet-next-hop-interface-interface" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Allows you to configure the next-hop interface for an interface-based IPv6
+static route. <cite>&lt;interface&gt;</cite> will be the next-hop interface where trafic is
+routed for the given <cite>&lt;subnet&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-interface-route6-subnet-next-hop-interface-interface-disable">
+set protocols vrf &lt;name&gt; static interface-route6 &lt;subnet&gt; next-hop-interface &lt;interface&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-interface-route6-subnet-next-hop-interface-interface-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disables interface-based IPv6 static route.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-interface-route6-subnet-next-hop-interface-interface-distance-distance">
+set protocols vrf &lt;name&gt; static interface-route6 &lt;subnet&gt; next-hop-interface &lt;interface&gt; distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-interface-route6-subnet-next-hop-interface-interface-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines next-hop distance for this route, routes with smaller administrative
+distance are elected prior those with a higher distance.</p>
+<p>Range is 1 to 255, default is 1.</p>
+</div>
+</div>
+</section>
+<section id="blackhole">
+<h5>Blackhole<a class="headerlink" href="#blackhole" title="Link to this heading"></a></h5>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route-subnet-blackhole">
+set protocols vrf &lt;name&gt; static route &lt;subnet&gt; blackhole</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route-subnet-blackhole" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to configure a “black-hole” route on the router. A
+black-hole route is a route for which the system silently discard packets
+that are matched. This prevents networks leaking out public interfaces, but
+it does not prevent them from being used as a more specific route inside your
+network.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route-subnet-blackhole-distance-distance">
+set protocols vrf &lt;name&gt; static route &lt;subnet&gt; blackhole distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route-subnet-blackhole-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines blackhole distance for this route, routes with smaller administrative
+distance are elected prior those with a higher distance.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route6-subnet-blackhole">
+set protocols vrf &lt;name&gt; static route6 &lt;subnet&gt; blackhole</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route6-subnet-blackhole" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to configure a “black-hole” route on the router. A
+black-hole route is a route for which the system silently discard packets
+that are matched. This prevents networks leaking out public interfaces, but
+it does not prevent them from being used as a more specific route inside your
+network.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-vrf-name-static-route6-subnet-blackhole-distance-distance">
+set protocols vrf &lt;name&gt; static route6 &lt;subnet&gt; blackhole distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-vrf-name-static-route6-subnet-blackhole-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines blackhole distance for this route, routes with smaller administrative
+distance are elected prior those with a higher distance.</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+</section>
+<section id="operation">
+<h2>Operation<a class="headerlink" href="#operation" title="Link to this heading"></a></h2>
+<p>It is not sufficient to only configure a VRF but VRFs must be maintained, too.
+For VRF maintenance, the following operational commands are in place.</p>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-vrf">
+show vrf</span>
+<a class="cmdlink" href="#opcmd-show-vrf" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>List VRFs that have been created</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show vrf
+VRF name          state     mac address        flags                     interfaces
+--------          -----     -----------        -----                     ----------
+blue              up        00:53:12:d8:74:24  noarp,master,up,lower_up  dum200,eth0.302
+red               up        00:53:de:02:df:aa  noarp,master,up,lower_up  dum100,eth0.300,bond0.100,peth0
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Command should probably be extended to list also the real
+interfaces assigned to this one VRF to get a better overview.</p>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-vrf-name">
+show vrf &lt;name&gt;</span>
+<a class="cmdlink" href="#opcmd-show-vrf-name" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show vrf name blue
+VRF name          state     mac address        flags                     interfaces
+--------          -----     -----------        -----                     ----------
+blue              up        00:53:12:d8:74:24  noarp,master,up,lower_up  dum200,eth0.302
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-ip-route-vrf-name">
+show ip route vrf &lt;name&gt;</span>
+<a class="cmdlink" href="#opcmd-show-ip-route-vrf-name" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Display IPv4 routing table for VRF identified by <cite>&lt;name&gt;</cite>.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show ip route vrf blue
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR, f - OpenFabric,
+       &gt; - selected route, * - FIB route, q - queued route, r - rejected route
+
+VRF blue:
+K   0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 00:00:50
+S&gt;* 172.16.0.0/16 [1/0] via 192.0.2.1, dum1, 00:00:02
+C&gt;* 192.0.2.0/24 is directly connected, dum1, 00:00:06
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-ipv6-route-vrf-name">
+show ipv6 route vrf &lt;name&gt;</span>
+<a class="cmdlink" href="#opcmd-show-ipv6-route-vrf-name" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Display IPv6 routing table for VRF identified by <cite>&lt;name&gt;</cite>.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show ipv6 route vrf red
+Codes: K - kernel route, C - connected, S - static, R - RIPng,
+       O - OSPFv3, I - IS-IS, B - BGP, N - NHRP, T - Table,
+       v - VNC, V - VNC-Direct, A - Babel, D - SHARP, F - PBR,
+       f - OpenFabric,
+       &gt; - selected route, * - FIB route, q - queued route, r - rejected route
+
+VRF red:
+K   ::/0 [255/8192] unreachable (ICMP unreachable), 00:43:20
+C&gt;* 2001:db8::/64 is directly connected, dum1, 00:02:19
+C&gt;* fe80::/64 is directly connected, dum1, 00:43:19
+K&gt;* ff00::/8 [0/256] is directly connected, dum1, 00:43:19
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-ping-host-vrf-name">
+ping &lt;host&gt; vrf &lt;name&gt;</span>
+<a class="cmdlink" href="#opcmd-ping-host-vrf-name" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>The ping command is used to test whether a network host is reachable or not.</p>
+<p>Ping uses ICMP protocol’s mandatory ECHO_REQUEST datagram to elicit an
+ICMP ECHO_RESPONSE from a host or gateway. ECHO_REQUEST datagrams (pings)
+will have an IP and ICMP header, followed by “struct timeval” and an
+arbitrary number of pad bytes used to fill out the packet.</p>
+<p>When doing fault isolation with ping, your should first run it on the local
+host, to verify that the local network interface is up and running. Then,
+continue with hosts and gateways further down the road towards your
+destination. Round-trip times and packet loss statistics are computed.</p>
+<p>Duplicate packets are not included in the packet loss calculation, although
+the round-trip time of these packets is used in calculating the minimum/
+average/maximum round-trip time numbers.</p>
+<p>Ping command can be interrupted at any given time using <cite>&lt;Ctrl&gt;+c</cite>- A brief
+statistic is shown afterwards.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ ping 192.0.2.1 vrf red
+PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.070 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.078 ms
+^C
+--- 192.0.2.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 4ms
+rtt min/avg/max/mdev = 0.070/0.074/0.078/0.004 ms
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-traceroute-vrf-name-ipv4-ipv6-host">
+traceroute vrf &lt;name&gt; [ipv4 | ipv6] &lt;host&gt;</span>
+<a class="cmdlink" href="#opcmd-traceroute-vrf-name-ipv4-ipv6-host" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Displays the route packets take to a network host utilizing VRF instance
+identified by <cite>&lt;name&gt;</cite>. When using the IPv4 or IPv6 option, display the route
+packets take to the for the given hosts IP address family. This option is
+useful when the host specified is a hostname rather than an IP address.</p>
+</div>
+</div>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+<section id="vrf-route-leaking">
+<h3>VRF route leaking<a class="headerlink" href="#vrf-route-leaking" title="Link to this heading"></a></h3>
+<p>The following example topology was build using EVE-NG.</p>
+<figure class="align-default" id="id4">
+<img alt="VRF topology example" src="../../_images/vrf-example-topology-01.png" />
+<figcaption>
+<p><span class="caption-text">VRF route leaking</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>PC1 is in the <code class="docutils literal notranslate"><span class="pre">default</span></code> VRF and acting as e.g. a “fileserver”</p></li>
+<li><p>PC2 is in VRF <code class="docutils literal notranslate"><span class="pre">blue</span></code> which is the development department</p></li>
+<li><p>PC3 and PC4 are connected to a bridge device on router <code class="docutils literal notranslate"><span class="pre">R1</span></code> which is in VRF
+<code class="docutils literal notranslate"><span class="pre">red</span></code>. Say this is the HR department.</p></li>
+<li><p>R1 is managed through an out-of-band network that resides in VRF <code class="docutils literal notranslate"><span class="pre">mgmt</span></code></p></li>
+</ul>
+<section id="id2">
+<h4>Configuration<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br10 address &#39;10.30.0.254/24&#39;
+set interfaces bridge br10 member interface eth3
+set interfaces bridge br10 member interface eth4
+set interfaces bridge br10 vrf &#39;red&#39;
+
+set interfaces ethernet eth0 address &#39;dhcp&#39;
+set interfaces ethernet eth0 vrf &#39;mgmt&#39;
+set interfaces ethernet eth1 address &#39;10.0.0.254/24&#39;
+set interfaces ethernet eth2 address &#39;10.20.0.254/24&#39;
+set interfaces ethernet eth2 vrf &#39;blue&#39;
+
+set protocols static interface-route 10.20.0.0/24 next-hop-interface eth2 next-hop-vrf &#39;blue&#39;
+set protocols static interface-route 10.30.0.0/24 next-hop-interface br10 next-hop-vrf &#39;red&#39;
+set protocols vrf blue static interface-route 10.0.0.0/24 next-hop-interface eth1 next-hop-vrf &#39;default&#39;
+set protocols vrf red static interface-route 10.0.0.0/24 next-hop-interface eth1 next-hop-vrf &#39;default&#39;
+
+set service ssh disable-host-validation
+set service ssh vrf &#39;mgmt&#39;
+
+set system domain-name &#39;vyos.net&#39;
+set system host-name &#39;R1&#39;
+set system name-server &#39;eth0&#39;
+
+set vrf name blue table &#39;3000&#39;
+set vrf name mgmt table &#39;1000&#39;
+set vrf name red table &#39;2000&#39;
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="id3">
+<h4>Operation<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>After committing the configuration we can verify all leaked routes are installed,
+and try to ICMP ping PC1 from PC3.</p>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>PCS&gt; ping 10.0.0.1
+
+84 bytes from 10.0.0.1 icmp_seq=1 ttl=63 time=1.943 ms
+84 bytes from 10.0.0.1 icmp_seq=2 ttl=63 time=1.618 ms
+84 bytes from 10.0.0.1 icmp_seq=3 ttl=63 time=1.745 ms
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>VPCS&gt; show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 10.30.0.1/24
+GATEWAY     : 10.30.0.254
+DNS         :
+MAC         : 00:50:79:66:68:0f
+</pre></div>
+</div>
+</div></blockquote>
+<section id="vrf-default-routing-table">
+<h5>VRF default routing table<a class="headerlink" href="#vrf-default-routing-table" title="Link to this heading"></a></h5>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@R1:~$ show ip route
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR, f - OpenFabric,
+       &gt; - selected route, * - FIB route, q - queued, r - rejected, b - backup
+
+C&gt;* 10.0.0.0/24 is directly connected, eth1, 00:07:44
+S&gt;* 10.20.0.0/24 [1/0] is directly connected, eth2 (vrf blue), weight 1, 00:07:38
+S&gt;* 10.30.0.0/24 [1/0] is directly connected, br10 (vrf red), weight 1, 00:07:38
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="vrf-red-routing-table">
+<h5>VRF red routing table<a class="headerlink" href="#vrf-red-routing-table" title="Link to this heading"></a></h5>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@R1:~$ show ip route vrf red
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR, f - OpenFabric,
+       &gt; - selected route, * - FIB route, q - queued, r - rejected, b - backup
+
+VRF red:
+K&gt;* 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 00:07:57
+S&gt;* 10.0.0.0/24 [1/0] is directly connected, eth1 (vrf default), weight 1, 00:07:40
+C&gt;* 10.30.0.0/24 is directly connected, br10, 00:07:54
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="vrf-blue-routing-table">
+<h5>VRF blue routing table<a class="headerlink" href="#vrf-blue-routing-table" title="Link to this heading"></a></h5>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@R1:~$ show ip route vrf blue
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR, f - OpenFabric,
+       &gt; - selected route, * - FIB route, q - queued, r - rejected, b - backup
+
+VRF blue:
+K&gt;* 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 00:08:00
+S&gt;* 10.0.0.0/24 [1/0] is directly connected, eth1 (vrf default), weight 1, 00:07:44
+C&gt;* 10.20.0.0/24 is directly connected, eth2, 00:07:53
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../vpn/site2site_ipsec.html" class="btn btn-neutral float-left" title="Site-to-Site" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../zonepolicy/index.html" class="btn btn-neutral float-right" title="Zone Policy" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

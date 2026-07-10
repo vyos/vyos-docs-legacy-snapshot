@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Information &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../_static/doctools.js?v=888ff710"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/design-tabs.js?v=36754332"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Boot Options" href="boot-options.html" />
+    <link rel="prev" title="Operation Mode" href="index.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/operation/information.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Operation Mode</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Information</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#hardware">Hardware</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#usb">USB</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#version">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="boot-options.html">Boot Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="password-recovery.html">Password Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raid.html">RAID-1</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Operation Mode</a></li>
+      <li class="breadcrumb-item active">Information</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/operation/information.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="information">
+<span id="id1"></span><h1>Information<a class="headerlink" href="#information" title="Link to this heading"></a></h1>
+<p>VyOS features a rich set of operational level commands to retrieve arbitrary
+information about your running system.</p>
+<section id="hardware">
+<h2>Hardware<a class="headerlink" href="#hardware" title="Link to this heading"></a></h2>
+<section id="usb">
+<span id="hardware-usb"></span><h3>USB<a class="headerlink" href="#usb" title="Link to this heading"></a></h3>
+<p>In the past serial interface have been defined as ttySx and ttyUSBx where x was
+an instance number of the serial interface. It was discovered that from system
+boot to system boot the mapping of USB based serial interfaces will differ,
+depending which driver was loaded first by the operating system. This will
+become rather painful if you not only have serial interfaces for a console
+server connected but in addition also a serial backed <a class="reference internal" href="../configuration/interfaces/wwan.html#wwan-interface"><span class="std std-ref">WWAN - Wireless Wide-Area-Network</span></a>.</p>
+<p>To overcome this issue and the fact that in almost 50% of all cheap USB to
+serial converters there is no serial number programmed, the USB to serial
+interface is now directly identified by the USB root bridge and bus it connects
+to. This somehow mimics the new network interface definitions we see in recend
+Linux distributions.</p>
+<p>For additional details you can refer to <a class="reference external" href="https://vyos.dev/T2490">https://vyos.dev/T2490</a>.</p>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-hardware-usb">
+show hardware usb</span>
+<a class="cmdlink" href="#opcmd-show-hardware-usb" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Retrieve a tree like representation of all connected USB devices.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If a device is unplugged and re-plugged it will receive a new
+Port, Dev, If identification.</p>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show hardware usb
+/:  Bus 03.Port 1: Dev 1, Class=root_hub, Driver=ehci-pci/2p, 480M
+    |__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 3: Dev 4, If 0, Class=Vendor Specific Class, Driver=qcserial, 480M
+        |__ Port 3: Dev 4, If 2, Class=Vendor Specific Class, Driver=qcserial, 480M
+        |__ Port 3: Dev 4, If 3, Class=Vendor Specific Class, Driver=qcserial, 480M
+        |__ Port 3: Dev 4, If 8, Class=Vendor Specific Class, Driver=qmi_wwan, 480M
+/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/2p, 5000M
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/2p, 480M
+    |__ Port 1: Dev 2, If 0, Class=Vendor Specific Class, Driver=pl2303, 12M
+    |__ Port 2: Dev 3, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 4: Dev 5, If 2, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+        |__ Port 4: Dev 5, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+        |__ Port 4: Dev 5, If 3, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+        |__ Port 4: Dev 5, If 1, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+        |__ Port 3: Dev 4, If 0, Class=Hub, Driver=hub/4p, 480M
+            |__ Port 3: Dev 6, If 0, Class=Hub, Driver=hub/4p, 480M
+                |__ Port 4: Dev 8, If 2, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+                |__ Port 4: Dev 8, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+                |__ Port 4: Dev 8, If 3, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+                |__ Port 4: Dev 8, If 1, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+            |__ Port 4: Dev 7, If 3, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+            |__ Port 4: Dev 7, If 1, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+            |__ Port 4: Dev 7, If 2, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+            |__ Port 4: Dev 7, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-hardware-usb-serial">
+show hardware usb serial</span>
+<a class="cmdlink" href="#opcmd-show-hardware-usb-serial" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Retrieve a list and description of all connected USB serial devices. The
+device name displayed, e.g. <cite>usb0b2.4p1.0</cite> can be directly used when accessing
+the serial console as console-server device.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos$ show hardware usb serial
+Device           Model               Vendor
+------           ------              ------
+usb0b1.3p1.0     MC7710              Sierra Wireless, Inc.
+usb0b1.3p1.2     MC7710              Sierra Wireless, Inc.
+usb0b1.3p1.3     MC7710              Sierra Wireless, Inc.
+usb0b1p1.0       USB-Serial_Controller_D Prolific Technology, Inc.
+usb0b2.3.3.4p1.0 Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.3.3.4p1.1 Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.3.3.4p1.2 Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.3.3.4p1.3 Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.3.4p1.0   Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.3.4p1.1   Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.3.4p1.2   Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.3.4p1.3   Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.4p1.0     Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.4p1.1     Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.4p1.2     Quad_RS232-HS       Future Technology Devices International, Ltd
+usb0b2.4p1.3     Quad_RS232-HS       Future Technology Devices International, Ltd
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="version">
+<span id="information-version"></span><h2>Version<a class="headerlink" href="#version" title="Link to this heading"></a></h2>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-version">
+show version</span>
+<a class="cmdlink" href="#opcmd-show-version" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Return the current running VyOS version and build information. This includes
+also the name of the release train which is <code class="docutils literal notranslate"><span class="pre">crux</span></code> on VyOS 1.2, <code class="docutils literal notranslate"><span class="pre">equuleus</span></code>
+on VyOS 1.3 and <code class="docutils literal notranslate"><span class="pre">sagitta</span></code> on VyOS 1.4.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show version
+
+Version:          VyOS 1.3.0-rc4
+Release Train:    equuleus
+
+Built by:         Sentrium S.L.
+Built on:         Mon 19 Apr 2021 08:28 UTC
+Build UUID:       8d9996d2-511e-4dea-be4f-cd4515c404f3
+Build Commit ID:  2aac286ccfe594
+
+Architecture:     x86_64
+Boot via:         installed image
+System type:      VMware guest
+
+Hardware vendor:  VMware, Inc.
+Hardware model:   VMware Virtual Platform
+Hardware S/N:     VMware-42 33 79 fe 73 64 2d 62-d5 62 ab 99 5a 3e d9 6d
+Hardware UUID:    fe793342-6473-622d-d562-ab995a3ed96d
+
+Copyright:        VyOS maintainers and contributors
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-version-kernel">
+show version kernel</span>
+<a class="cmdlink" href="#opcmd-show-version-kernel" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Return version number of the Linux Kernel used in this release.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show version kernel
+5.4.128-amd64-vyos
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-version-frr">
+show version frr</span>
+<a class="cmdlink" href="#opcmd-show-version-frr" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Return version number of FRR (Free Range Routing - <a class="reference external" href="https://frrouting.org/">https://frrouting.org/</a>)
+used in this release. This is the routing control plane and a successor to GNU
+Zebra and Quagga.</p>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show version frr
+FRRouting 7.5.1-20210625-00-gf07d935a2 (vyos).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+</pre></div>
+</div>
+</div></blockquote>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Operation Mode" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="boot-options.html" class="btn btn-neutral float-right" title="Boot Options" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

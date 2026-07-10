@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syslog &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="Task scheduler" href="task-scheduler.html" />
+    <link rel="prev" title="NTP" href="ntp.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/system/syslog.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">System</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="host-information.html">Host Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="console.html">Serial console</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eventhandler.html">Event Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flow-accounting.html">Flow Accounting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="login.html">Login</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ip.html">IPv4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipv6.html">IPv6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="name-server.html">System DNS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ntp.html">NTP</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Syslog</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#logging">Logging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#facilities">Facilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#severity-level">Severity Level</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#display-logs">Display Logs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#delete-logs">Delete Logs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="task-scheduler.html">Task scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time-zone.html">Time Zone</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">System</a></li>
+      <li class="breadcrumb-item active">Syslog</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/system/syslog.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="syslog">
+<span id="id1"></span><h1>Syslog<a class="headerlink" href="#syslog" title="Permalink to this heading"></a></h1>
+<p>Per default VyOSs has minimal syslog logging enabled which is stored and
+rotated locally. Errors will be always logged to a local file, which includes
+<cite>local7</cite> error messages, emergency messages will be sent to the console, too.</p>
+<p>To configure syslog, you need to switch into configuration mode.</p>
+<section id="logging">
+<h2>Logging<a class="headerlink" href="#logging" title="Permalink to this heading"></a></h2>
+<p>Syslog supports logging to multiple targets, those targets could be a plain
+file on your VyOS installation itself, a serial console or a remote syslog
+server which is reached via <abbr title="Internet Protocol">IP</abbr> UDP/TCP.</p>
+<section id="console">
+<h3>Console<a class="headerlink" href="#console" title="Permalink to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-syslog-console-facility-keyword-level-keyword">
+set system syslog console facility &lt;keyword&gt; level &lt;keyword&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-syslog-console-facility-keyword-level-keyword" title="Permalink to this Command"></a></div></div>
+<p>Log syslog messages to <code class="docutils literal notranslate"><span class="pre">/dev/console</span></code>, for an explanation on
+<a class="reference internal" href="#syslog-facilities"><span class="std std-ref">Facilities</span></a> keywords and <a class="reference internal" href="#syslog-severity-level"><span class="std std-ref">Severity Level</span></a> keywords
+see tables below.</p>
+</section>
+<section id="custom-file">
+<span id="id2"></span><h3>Custom File<a class="headerlink" href="#custom-file" title="Permalink to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-syslog-file-filename-facility-keyword-level-keyword">
+set system syslog file &lt;filename&gt; facility &lt;keyword&gt; level &lt;keyword&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-syslog-file-filename-facility-keyword-level-keyword" title="Permalink to this Command"></a></div></div>
+<p>Log syslog messages to file specified via <cite>&lt;filename&gt;</cite>, for en explanation on
+<a class="reference internal" href="#syslog-facilities"><span class="std std-ref">Facilities</span></a> keywords and <a class="reference internal" href="#syslog-severity-level"><span class="std std-ref">Severity Level</span></a> keywords see
+tables below.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-syslog-file-filename-archive-size-size">
+set system syslog file &lt;filename&gt; archive size &lt;size&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-syslog-file-filename-archive-size-size" title="Permalink to this Command"></a></div></div>
+<p>Syslog will write <cite>&lt;size&gt;</cite> kilobytes into the file specified by <cite>&lt;filename&gt;</cite>.
+After this limit has been reached, the custom file is “rotated” by logrotate
+and a new custom file is created.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-syslog-file-filename-archive-file-number">
+set system syslog file &lt;filename&gt; archive file &lt;number&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-syslog-file-filename-archive-file-number" title="Permalink to this Command"></a></div></div>
+<p>Syslog uses logrotate to rotate logiles after a number of gives bytes. We keep
+as many as <cite>&lt;number&gt;</cite> rotated file before they are deleted on the system.</p>
+</section>
+<section id="remote-host">
+<h3>Remote Host<a class="headerlink" href="#remote-host" title="Permalink to this heading"></a></h3>
+<p>Logging to a remote host leaves the local logging configuration intact, it
+can be configured in parallel to a custom file or console logging. You can log
+to multiple hosts at the same time, using either TCP or UDP. The default is
+sending the messages via port 514/UDP.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-syslog-host-address-facility-keyword-level-keyword">
+set system syslog host &lt;address&gt; facility &lt;keyword&gt; level &lt;keyword&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-syslog-host-address-facility-keyword-level-keyword" title="Permalink to this Command"></a></div></div>
+<p>Log syslog messages to remote host specified by <cite>&lt;address&gt;</cite>. The address can be
+specified by either FQDN or IP address. For en explanation on
+<a class="reference internal" href="#syslog-facilities"><span class="std std-ref">Facilities</span></a> keywords and <a class="reference internal" href="#syslog-severity-level"><span class="std std-ref">Severity Level</span></a> keywords see
+tables below.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-syslog-host-address-facility-keyword-protocol-udp-tcp">
+set system syslog host &lt;address&gt; facility &lt;keyword&gt; protocol &lt;udp|tcp&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-syslog-host-address-facility-keyword-protocol-udp-tcp" title="Permalink to this Command"></a></div></div>
+<p>Configure protocol used for communication to remote syslog host. This can be
+either UDP or TCP.</p>
+</section>
+<section id="local-user-account">
+<h3>Local User Account<a class="headerlink" href="#local-user-account" title="Permalink to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-syslog-user-username-facility-keyword-level-keyword">
+set system syslog user &lt;username&gt; facility &lt;keyword&gt; level &lt;keyword&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-syslog-user-username-facility-keyword-level-keyword" title="Permalink to this Command"></a></div></div>
+<p>If logging to a local user account is configured, all defined log messages are
+display on the console if the local user is logged in, if the user is not
+logged in, no messages are being displayed. For en explanation on
+<a class="reference internal" href="#syslog-facilities"><span class="std std-ref">Facilities</span></a> keywords and <a class="reference internal" href="#syslog-severity-level"><span class="std std-ref">Severity Level</span></a> keywords see
+tables below.</p>
+</section>
+</section>
+<section id="facilities">
+<span id="syslog-facilities"></span><h2>Facilities<a class="headerlink" href="#facilities" title="Permalink to this heading"></a></h2>
+<p>List of facilities used by syslog. Most facilities names are self explanatory.
+Facilities local0 - local7 common usage is f.e. as network logs facilities for
+nodes and network equipment. Generally it depends on the situation how to
+classify logs and put them to facilities. See facilities more as a tool rather
+than a directive to follow.</p>
+<p>Facilities can be adjusted to meet the needs of the user:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Facility
+Code</p></th>
+<th class="head"><p>Keyword</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td></td>
+<td><p>all</p></td>
+<td><p>All facilities</p></td>
+</tr>
+<tr class="row-odd"><td><p>0</p></td>
+<td><p>kern</p></td>
+<td><p>Kernel messages</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>user</p></td>
+<td><p>User-level messages</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>mail</p></td>
+<td><p>Mail system</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>daemon</p></td>
+<td><p>System daemons</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>auth</p></td>
+<td><p>Security/authentication messages</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>syslog</p></td>
+<td><p>Messages generated internally by syslogd</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>lpr</p></td>
+<td><p>Line printer subsystem</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>news</p></td>
+<td><p>Network news subsystem</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>uucp</p></td>
+<td><p>UUCP subsystem</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>cron</p></td>
+<td><p>Clock daemon</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>security</p></td>
+<td><p>Security/authentication messages</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>ftp</p></td>
+<td><p>FTP daemon</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>ntp</p></td>
+<td><p>NTP subsystem</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>logaudit</p></td>
+<td><p>Log audit</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>logalert</p></td>
+<td><p>Log alert</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>clock</p></td>
+<td><p>clock daemon (note 2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>local0</p></td>
+<td><p>local use 0 (local0)</p></td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p>local1</p></td>
+<td><p>local use 1 (local1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p>local2</p></td>
+<td><p>local use 2 (local2)</p></td>
+</tr>
+<tr class="row-even"><td><p>19</p></td>
+<td><p>local3</p></td>
+<td><p>local use 3 (local3)</p></td>
+</tr>
+<tr class="row-odd"><td><p>20</p></td>
+<td><p>local4</p></td>
+<td><p>local use 4 (local4)</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>local5</p></td>
+<td><p>local use 5 (local5)</p></td>
+</tr>
+<tr class="row-odd"><td><p>22</p></td>
+<td><p>local6</p></td>
+<td><p>use 6 (local6)</p></td>
+</tr>
+<tr class="row-even"><td><p>23</p></td>
+<td><p>local7</p></td>
+<td><p>local use 7 (local7)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="severity-level">
+<span id="syslog-severity-level"></span><h2>Severity Level<a class="headerlink" href="#severity-level" title="Permalink to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 20%" />
+<col style="width: 12%" />
+<col style="width: 58%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Severity</p></th>
+<th class="head"><p>Keyword</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p>all</p></td>
+<td><p>Log everything</p></td>
+</tr>
+<tr class="row-odd"><td><p>0</p></td>
+<td><p>Emergency</p></td>
+<td><p>emerg</p></td>
+<td><p>System is unusable - a panic condition</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Alert</p></td>
+<td><p>alert</p></td>
+<td><p>Action must be taken immediately - A
+condition that should be corrected
+immediately, such as a corrupted system
+database.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Critical</p></td>
+<td><p>crit</p></td>
+<td><p>Critical conditions - e.g. hard drive
+errors.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Error</p></td>
+<td><p>err</p></td>
+<td><p>Error conditions</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Warning</p></td>
+<td><p>warning</p></td>
+<td><p>Warning conditions</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Notice</p></td>
+<td><p>notice</p></td>
+<td><p>Normal but significant conditions -
+conditions that are not error conditions,
+but that may require special handling.</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Informational</p></td>
+<td><p>info</p></td>
+<td><p>Informational messages</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Debug</p></td>
+<td><p>debug</p></td>
+<td><p>Debug-level messages - Messages that
+contain information normally of use only
+when debugging a program.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="display-logs">
+<h2>Display Logs<a class="headerlink" href="#display-logs" title="Permalink to this heading"></a></h2>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-log-all-authorization-cluster-conntrack-sync">
+show log [all | authorization | cluster | conntrack-sync | …]</span>
+<a class="cmdlink" href="#opcmd-show-log-all-authorization-cluster-conntrack-sync" title="Permalink to this Command"></a></div></div>
+<p>Display log files of given category on the console. Use tab completion to get
+a list of available categories. Thos categories could be: all, authorization,
+cluster, conntrack-sync, dhcp, directory, dns, file, firewall, https, image
+lldp, nat, openvpn, snmp, tail, vpn, vrrp</p>
+<p>If no option is specified, this defaults to <cite>all</cite>.</p>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-log-image-name-all-authorization-directory-file-file-name-tail-lines">
+show log image &lt;name&gt; [all | authorization | directory | file &lt;file name&gt; | tail &lt;lines&gt;]</span>
+<a class="cmdlink" href="#opcmd-show-log-image-name-all-authorization-directory-file-file-name-tail-lines" title="Permalink to this Command"></a></div></div>
+<p>Log messages from a specified image can be displayed on the console. Details of
+allowed parameters:</p>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>all</p></td>
+<td><p>Display contents of all master log files of the specified image</p></td>
+</tr>
+<tr class="row-even"><td><p>authorization</p></td>
+<td><p>Display all authorization attempts of the specified image</p></td>
+</tr>
+<tr class="row-odd"><td><p>directory</p></td>
+<td><p>Display list of all user-defined log files of the specified image</p></td>
+</tr>
+<tr class="row-even"><td><p>file &lt;file name&gt;</p></td>
+<td><p>Display contents of a specified user-defined log file of the specified image</p></td>
+</tr>
+<tr class="row-odd"><td><p>tail</p></td>
+<td><p>Display last lines of the system log of the specified image</p></td>
+</tr>
+<tr class="row-even"><td><p>&lt;lines&gt;</p></td>
+<td><p>Number of lines to be displayed, default 10</p></td>
+</tr>
+</tbody>
+</table>
+<p>When no options/parameters are used, the contents of the main syslog file are
+displayed.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">log</span> <span class="pre">|</span> <span class="pre">strip-private</span></code> if you want to hide private data
+when sharing your logs.</p>
+</div>
+</section>
+<section id="delete-logs">
+<h2>Delete Logs<a class="headerlink" href="#delete-logs" title="Permalink to this heading"></a></h2>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-delete-log-file-text">
+delete log file &lt;text&gt;</span>
+<a class="cmdlink" href="#opcmd-delete-log-file-text" title="Permalink to this Command"></a></div></div>
+<p>Deletes the specified user-defined file &lt;text&gt; in the /var/log/user directory</p>
+<p>Note that deleting the log file does not stop the system from logging events.
+If you use this command while the system is logging events, old log events
+will be deleted, but events after the delete operation will be recorded in
+the new file. To delete the file altogether, first delete logging to the
+file using system syslog <a class="reference internal" href="#custom-file"><span class="std std-ref">Custom File</span></a> command, and then delete the file.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ntp.html" class="btn btn-neutral float-left" title="NTP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="task-scheduler.html" class="btn btn-neutral float-right" title="Task scheduler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

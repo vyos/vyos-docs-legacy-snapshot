@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenVPN &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="Tunnel Interfaces" href="tunnel.html" />
+    <link rel="prev" title="L2TPv3 Interfaces" href="l2tpv3.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/interfaces/openvpn.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bonding.html">Bonding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bridge.html">Bridging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dummy.html">Dummy Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html">Ethernet Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#vlan-sub-interfaces-802-1q">VLAN Sub-Interfaces (802.1Q)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#qinq">QinQ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#handling-and-troubleshooting">Handling and troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="l2tpv3.html">L2TPv3 Interfaces</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">OpenVPN</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#openvpn-site-to-site">OpenVPN Site-To-Site</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#openvpn-server">OpenVPN Server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#openvpn-client">OpenVPN Client</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tunnel.html">Tunnel Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vxlan.html">VXLAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireguard.html">WireGuard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireless.html">Wireless Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#interface-addresses">Interface Addresses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Interfaces</a></li>
+      <li class="breadcrumb-item active">OpenVPN</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/interfaces/openvpn.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="openvpn">
+<span id="id1"></span><h1>OpenVPN<a class="headerlink" href="#openvpn" title="Permalink to this heading"></a></h1>
+<p>Traditionally hardware routers implement IPsec exclusively due to relative
+ease of implementing it in hardware and insufficient CPU power for doing
+encryption in software. Since VyOS is a software router, this is less of a
+concern. OpenVPN has been widely used on UNIX platform for a long time and is
+a popular option for remote access VPN, though it’s also capable of
+site-to-site connections.</p>
+<p>Advantages of OpenVPN are:</p>
+<ul class="simple">
+<li><p>It uses a single TCP or UDP connection and does not rely on packet source
+addresses, so it will work even through a double NAT: perfect for public
+hotspots and such</p></li>
+<li><p>It’s easy to setup and offers very flexible split tunneling</p></li>
+<li><p>There’s a variety of client GUI frontends for any platform</p></li>
+</ul>
+<p>Disadvantages are:</p>
+<ul class="simple">
+<li><p>It’s slower than IPsec due to higher protocol overhead and the fact it runs
+in user mode while IPsec, on Linux, is in kernel mode</p></li>
+<li><p>None of the operating systems have client software installed by default</p></li>
+</ul>
+<p>In the VyOS CLI, a key point often overlooked is that rather than being
+configured using the <cite>set vpn</cite> stanza, OpenVPN is configured as a network
+interface using <cite>set interfaces openvpn</cite>.</p>
+<section id="openvpn-site-to-site">
+<h2>OpenVPN Site-To-Site<a class="headerlink" href="#openvpn-site-to-site" title="Permalink to this heading"></a></h2>
+<p>While many are aware of OpenVPN as a Client VPN solution, it is often
+overlooked as a site-to-site VPN solution due to lack of support for this mode
+in many router platforms.</p>
+<p>Site-to-site mode supports x.509 but doesn’t require it and can also work with
+static keys, which is simpler in many cases. In this example, we’ll configure
+a simple site-to-site OpenVPN tunnel using a 2048-bit pre-shared key.</p>
+<p>First, one of the system generates the key using the operational command
+<code class="docutils literal notranslate"><span class="pre">generate</span> <span class="pre">openvpn</span> <span class="pre">key</span> <span class="pre">&lt;filename&gt;</span></code>. This will generate a key with the name
+provided in the <cite>/config/auth/</cite> directory. Once generated, you will need to
+copy this key to the remote router.</p>
+<p>In our example, we used the filename <cite>openvpn-1.key</cite> which we will reference
+in our configuration.</p>
+<ul class="simple">
+<li><p>The public IP address of the local side of the VPN will be 198.51.100.10</p></li>
+<li><p>The remote will be 203.0.113.11</p></li>
+<li><p>The tunnel will use 10.255.1.1 for the local IP and 10.255.1.2 for the remote.</p></li>
+<li><p>OpenVPN allows for either TCP or UDP. UDP will provide the lowest latency,
+while TCP will work better for lossy connections; generally UDP is preferred
+when possible.</p></li>
+<li><p>The official port for OpenVPN is 1194, which we reserve for client VPN; we
+will use 1195 for site-to-site VPN.</p></li>
+<li><p>The <cite>persistent-tunnel</cite> directive will allow us to configure tunnel-related
+attributes, such as firewall policy as we would on any normal network
+interface.</p></li>
+<li><p>If known, the IP of the remote router can be configured using the
+<cite>remote-host</cite> directive; if unknown, it can be omitted. We will assume a
+dynamic IP for our remote router.</p></li>
+</ul>
+<p>Local Configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun1 mode site-to-site
+set interfaces openvpn vtun1 protocol udp
+set interfaces openvpn vtun1 persistent-tunnel
+set interfaces openvpn vtun1 local-host &#39;198.51.100.10&#39;
+set interfaces openvpn vtun1 local-port &#39;1195&#39;
+set interfaces openvpn vtun1 remote-port &#39;1195&#39;
+set interfaces openvpn vtun1 shared-secret-key-file &#39;/config/auth/openvpn-1.key&#39;
+set interfaces openvpn vtun1 local-address &#39;10.255.1.1&#39;
+set interfaces openvpn vtun1 remote-address &#39;10.255.1.2&#39;
+</pre></div>
+</div>
+<p>Remote Configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun1 mode site-to-site
+set interfaces openvpn vtun1 protocol udp
+set interfaces openvpn vtun1 persistent-tunnel
+set interfaces openvpn vtun1 remote-host &#39;198.51.100.10&#39;
+set interfaces openvpn vtun1 local-port &#39;1195&#39;
+set interfaces openvpn vtun1 remote-port &#39;1195&#39;
+set interfaces openvpn vtun1 shared-secret-key-file &#39;/config/auth/openvpn-1.key&#39;
+set interfaces openvpn vtun1 local-address &#39;10.255.1.2&#39;
+set interfaces openvpn vtun1 remote-address &#39;10.255.1.1&#39;
+</pre></div>
+</div>
+<p>The above configurations will by default use 128-bit Blowfish in CBC mode
+for encryption and SHA-1 for HMAC authentication. These are both considered
+weak, but a number of other encryption and hashing algorithms are available:</p>
+<p>For Encryption:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# set interfaces openvpn vtun1 encryption
+Possible completions:
+  des          DES algorithm
+  3des         DES algorithm with triple encryption
+  bf128        Blowfish algorithm with 128-bit key
+  bf256        Blowfish algorithm with 256-bit key
+  aes128       AES algorithm with 128-bit key
+  aes192       AES algorithm with 192-bit key
+  aes256       AES algorithm with 256-bit key
+</pre></div>
+</div>
+<p>For Hashing:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# set interfaces openvpn vtun1 hash
+Possible completions:
+  md5          MD5 algorithm
+  sha1         SHA-1 algorithm
+  sha256       SHA-256 algorithm
+  sha512       SHA-512 algorithm
+</pre></div>
+</div>
+<p>If you change the default encryption and hashing algorithms, be sure that the
+local and remote ends have matching configurations, otherwise the tunnel will
+not come up.</p>
+<p>Static routes can be configured referencing the tunnel interface; for example,
+the local router will use a network of 10.0.0.0/16, while the remote has a
+network of 10.1.0.0/16:</p>
+<p>Local Configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols static interface-route 10.1.0.0/16 next-hop-interface vtun1
+</pre></div>
+</div>
+<p>Remote Configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols static interface-route 10.0.0.0/16 next-hop-interface vtun1
+</pre></div>
+</div>
+<p>Firewall policy can also be applied to the tunnel interface for <cite>local</cite>, <cite>in</cite>,
+and <cite>out</cite> directions and function identically to ethernet interfaces.</p>
+<p>If making use of multiple tunnels, OpenVPN must have a way to distinguish
+between different tunnels aside from the pre-shared-key. This is either by
+referencing IP address or port number. One option is to dedicate a public IP
+to each tunnel. Another option is to dedicate a port number to each tunnel
+(e.g. 1195,1196,1197…).</p>
+<p>OpenVPN status can be verified using the <cite>show openvpn</cite> operational commands.
+See the built-in help for a complete list of options.</p>
+</section>
+<section id="openvpn-server">
+<h2>OpenVPN Server<a class="headerlink" href="#openvpn-server" title="Permalink to this heading"></a></h2>
+<p>Multi-client server is the most popular OpenVPN mode on routers. It always uses
+x.509 authentication and therefore requires a PKI setup. This guide assumes you
+have already setup a PKI and have a CA certificate, a server certificate and
+key, a certificate revocation list, a Diffie-Hellman key exchange parameters
+file. You do not need client certificates and keys for the server setup.</p>
+<p>In this example we will use the most complicated case: a setup where each
+client is a router that has its own subnet (think HQ and branch offices), since
+simpler setups are subsets of it.</p>
+<p>Suppose you want to use 10.23.1.0/24 network for client tunnel endpoints and
+all client subnets belong to 10.23.0.0/20. All clients need access to the
+192.168.0.0/16 network.</p>
+<p>First we need to specify the basic settings. 1194/UDP is the default. The
+<cite>persistent-tunnel</cite> option is recommended, it prevents the TUN/TAP device from
+closing on connection resets or daemon reloads.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Using <strong>openvpn-option -reneg-sec</strong> can be tricky. This option is
+used to renegotiate data channel after n seconds. When used at both server
+and client, the lower value will trigger the renegotiation. If you set it
+to 0 on one side of the connection (to disable it), the chosen value on the
+other side will determine when the renegotiation will occur.</p>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun10 mode server
+set interfaces openvpn vtun10 local-port 1194
+set interfaces openvpn vtun10 persistent-tunnel
+set interfaces openvpn vtun10 protocol udp
+</pre></div>
+</div>
+<p>Then we need to specify the location of the cryptographic materials. Suppose
+you keep the files in <cite>/config/auth/openvpn</cite></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun10 tls ca-cert-file /config/auth/openvpn/ca.crt
+set interfaces openvpn vtun10 tls cert-file /config/auth/openvpn/server.crt
+set interfaces openvpn vtun10 tls key-file /config/auth/openvpn/server.key
+set interfaces openvpn vtun10 tls crl-file /config/auth/openvpn/crl.pem
+set interfaces openvpn vtun10 tls dh-file /config/auth/openvpn/dh2048.pem
+</pre></div>
+</div>
+<p>Now we need to specify the server network settings. In all cases we need to
+specify the subnet for client tunnel endpoints. Since we want clients to access
+a specific network behind our router, we will use a push-route option for
+installing that route on clients.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun10 server push-route 192.168.0.0/16
+set interfaces openvpn vtun10 server subnet 10.23.1.0/24
+</pre></div>
+</div>
+<p>Since it’s a HQ and branch offices setup, we will want all clients to have
+fixed addresses and we will route traffic to specific subnets through them. We
+need configuration for each client to achieve this.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Clients are identified by the CN field of their x.509 certificates,
+in this example the CN is <code class="docutils literal notranslate"><span class="pre">client0</span></code>:</p>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun10 server client client0 ip 10.23.1.10
+set interfaces openvpn vtun10 server client client0 subnet 10.23.2.0/25
+</pre></div>
+</div>
+<p>OpenVPN <strong>will not</strong> automatically create routes in the kernel for client
+subnets when they connect and will only use client-subnet association
+internally, so we need to create a route to the 10.23.0.0/20 network ourselves:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols static interface-route 10.23.0.0/20 next-hop-interface vtun10
+</pre></div>
+</div>
+<section id="client-authentication">
+<h3>Client Authentication<a class="headerlink" href="#client-authentication" title="Permalink to this heading"></a></h3>
+<section id="openldap">
+<h4>OpenLDAP<a class="headerlink" href="#openldap" title="Permalink to this heading"></a></h4>
+<p>Enterprise installations usually ship a kind of directory service which is used
+to have a single password store for all employees. VyOS and OpenVPN support
+using LDAP/AD as single user backend.</p>
+<p>Authentication is done by using the <code class="docutils literal notranslate"><span class="pre">openvpn-auth-ldap.so</span></code> plugin which is
+shipped with every VyOS installation. A dedicated configuration file is
+required. It is best practise to store it in <code class="docutils literal notranslate"><span class="pre">/config</span></code> to survive image
+updates</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun0 openvpn-option &quot;--plugin /usr/lib/openvpn/openvpn-auth-ldap.so /config/auth/ldap-auth.config&quot;
+</pre></div>
+</div>
+<p>The required config file may look like:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;LDAP&gt;
+# LDAP server URL
+URL             ldap://ldap.example.com
+# Bind DN (If your LDAP server doesn&#39;t support anonymous binds)
+BindDN          cn=LDAPUser,dc=example,dc=com
+# Bind Password password
+Password        S3cr3t
+# Network timeout (in seconds)
+Timeout         15
+&lt;/LDAP&gt;
+
+&lt;Authorization&gt;
+# Base DN
+BaseDN          &quot;ou=people,dc=example,dc=com&quot;
+# User Search Filter
+SearchFilter    &quot;(&amp;(uid=%u)(objectClass=shadowAccount))&quot;
+# Require Group Membership - allow all users
+RequireGroup    false
+&lt;/Authorization&gt;
+</pre></div>
+</div>
+</section>
+<section id="active-directory">
+<h4>Active Directory<a class="headerlink" href="#active-directory" title="Permalink to this heading"></a></h4>
+<p>Despite the fact that AD is a superset of LDAP</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;LDAP&gt;
+  # LDAP server URL
+  URL ldap://dc01.example.com
+  # Bind DN (If your LDAP server doesn’t support anonymous binds)
+  BindDN CN=LDAPUser,DC=example,DC=com
+  # Bind Password
+  Password mysecretpassword
+  # Network timeout (in seconds)
+  Timeout  15
+  # Enable Start TLS
+  TLSEnable no
+  # Follow LDAP Referrals (anonymously)
+  FollowReferrals no
+&lt;/LDAP&gt;
+
+&lt;Authorization&gt;
+  # Base DN
+  BaseDN        &quot;DC=example,DC=com&quot;
+  # User Search Filter, user must be a member of the VPN AD group
+  SearchFilter  &quot;(&amp;(sAMAccountName=%u)(memberOf=CN=VPN,OU=Groups,DC=example,DC=com))&quot;
+  # Require Group Membership
+  RequireGroup    false # already handled by SearchFilter
+  &lt;Group&gt;
+    BaseDN        &quot;OU=Groups,DC=example,DC=com&quot;
+    SearchFilter  &quot;(|(cn=VPN))&quot;
+    MemberAttribute  memberOf
+  &lt;/Group&gt;
+&lt;/Authorization&gt;
+</pre></div>
+</div>
+<p>If you only want to check if the user account is enabled and can authenticate
+(against the primary group) the following snipped is sufficient:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;LDAP&gt;
+  URL ldap://dc01.example.com
+  BindDN CN=SA_OPENVPN,OU=ServiceAccounts,DC=example,DC=com
+  Password ThisIsTopSecret
+  Timeout  15
+  TLSEnable no
+  FollowReferrals no
+&lt;/LDAP&gt;
+
+&lt;Authorization&gt;
+  BaseDN          &quot;DC=example,DC=com&quot;
+  SearchFilter    &quot;sAMAccountName=%u&quot;
+  RequireGroup    false
+&lt;/Authorization&gt;
+</pre></div>
+</div>
+<p>A complete LDAP auth OpenVPN configuration could look like the following
+example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# show interfaces openvpn
+ openvpn vtun0 {
+     mode server
+     openvpn-option &quot;--tun-mtu 1500 --fragment 1300 --mssfix&quot;
+     openvpn-option &quot;--plugin /usr/lib/openvpn/openvpn-auth-ldap.so /config/auth/ldap-auth.config&quot;
+     openvpn-option &quot;--push redirect-gateway&quot;
+     openvpn-option --duplicate-cn
+     openvpn-option --client-cert-not-required
+     openvpn-option --comp-lzo
+     openvpn-option --persist-key
+     openvpn-option --persist-tun
+     server {
+         domain-name example.com
+         max-connections 5
+         name-server 1.1.1.1
+         name-server 9.9.9.9
+         subnet 172.18.100.128/29
+     }
+     tls {
+         ca-cert-file /config/auth/ca.crt
+         cert-file /config/auth/server.crt
+         dh-file /config/auth/dh1024.pem
+         key-file /config/auth/server.key
+     }
+ }
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="openvpn-client">
+<h2>OpenVPN Client<a class="headerlink" href="#openvpn-client" title="Permalink to this heading"></a></h2>
+<p>VyOS can not only act as an OpenVPN site-to-site but also as a Server for
+multiple clients.
+You can indeed also configure any VyOS OpenVPN interface as an OpenVPN client
+connecting to a VyOS OpenVPN server or any other OpenVPN server.</p>
+<p>Given the following example we have one VyOS router acting as OpenVPN server
+and another VyOS router acting as OpenVPN client. The Server also pushes a
+static client IP address to the OpenVPN client. Remember, clients are identified
+using their CN attribute in the SSL certificate.</p>
+<section id="server">
+<h3>Server<a class="headerlink" href="#server" title="Permalink to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun10 encryption &#39;aes256&#39;
+set interfaces openvpn vtun10 hash &#39;sha512&#39;
+set interfaces openvpn vtun10 local-host &#39;172.18.201.10&#39;
+set interfaces openvpn vtun10 local-port &#39;1194&#39;
+set interfaces openvpn vtun10 mode &#39;server&#39;
+set interfaces openvpn vtun10 persistent-tunnel
+set interfaces openvpn vtun10 protocol &#39;udp&#39;
+set interfaces openvpn vtun10 server client client1 ip &#39;10.10.0.10&#39;
+set interfaces openvpn vtun10 server domain-name &#39;vyos.net&#39;
+set interfaces openvpn vtun10 server max-connections &#39;250&#39;
+set interfaces openvpn vtun10 server name-server &#39;172.16.254.30&#39;
+set interfaces openvpn vtun10 server subnet &#39;10.10.0.0/24&#39;
+set interfaces openvpn vtun10 server topology &#39;subnet&#39;
+set interfaces openvpn vtun10 tls ca-cert-file &#39;/config/auth/ca.crt&#39;
+set interfaces openvpn vtun10 tls cert-file &#39;/config/auth/server.crt&#39;
+set interfaces openvpn vtun10 tls dh-file &#39;/config/auth/dh.pem&#39;
+set interfaces openvpn vtun10 tls key-file &#39;/config/auth/server.key&#39;
+set interfaces openvpn vtun10 use-lzo-compression
+</pre></div>
+</div>
+</section>
+<section id="client">
+<h3>Client<a class="headerlink" href="#client" title="Permalink to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun10 encryption &#39;aes256&#39;
+set interfaces openvpn vtun10 hash &#39;sha512&#39;
+set interfaces openvpn vtun10 mode &#39;client&#39;
+set interfaces openvpn vtun10 persistent-tunnel
+set interfaces openvpn vtun10 protocol &#39;udp&#39;
+set interfaces openvpn vtun10 remote-host &#39;172.18.201.10&#39;
+set interfaces openvpn vtun10 remote-port &#39;1194&#39;
+set interfaces openvpn vtun10 tls ca-cert-file &#39;/config/auth/ca.crt&#39;
+set interfaces openvpn vtun10 tls cert-file &#39;/config/auth/client1.crt&#39;
+set interfaces openvpn vtun10 tls key-file &#39;/config/auth/client1.key&#39;
+set interfaces openvpn vtun10 use-lzo-compression
+</pre></div>
+</div>
+<section id="options">
+<h4>Options<a class="headerlink" href="#options" title="Permalink to this heading"></a></h4>
+<p>We do not have CLI nodes for every single OpenVPN options. If an option is
+missing, a feature request should be opened at <a class="reference external" href="https://phabricator.vyos.net">https://phabricator.vyos.net</a> so
+all users can benefit from it.</p>
+<p>If you are a hacker or want to try on your own we support passing raw OpenVPN
+options to OpenVPN.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces openvpn vtun10 openvpn-option &#39;persistent-key&#39;
+</pre></div>
+</div>
+<p>Will add <cite>persistent-key</cite> at the end of the generated OpenVPN configuration.
+Please use this only as last resort - things might break and OpenVPN won’t start
+if you pass invalid options/syntax.</p>
+</section>
+</section>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permalink to this heading"></a></h2>
+<p>VyOS provides some operational commands on OpenVPN.</p>
+<section id="check-status">
+<h3>Check status<a class="headerlink" href="#check-status" title="Permalink to this heading"></a></h3>
+<p>The following commands let you check tunnel status.</p>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-openvpn-client-status">
+show openvpn client status</span>
+<a class="cmdlink" href="#opcmd-show-openvpn-client-status" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Use this command to check the tunnel status for OpenVPN client.</p>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-openvpn-server-status">
+show openvpn server status</span>
+<a class="cmdlink" href="#opcmd-show-openvpn-server-status" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Use this command to check the tunnel status for OpenVPN server.</p>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-openvpn-site-to-site-status">
+show openvpn site-to-site status</span>
+<a class="cmdlink" href="#opcmd-show-openvpn-site-to-site-status" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Use this command to check the tunnel status for OpenVPN site-to-site.</p>
+</div>
+</div>
+</section>
+<section id="reset-openvpn">
+<h3>Reset OpenVPN<a class="headerlink" href="#reset-openvpn" title="Permalink to this heading"></a></h3>
+<p>The following commands let you reset OpenVPN.</p>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-reset-openvpn-client-text">
+reset openvpn client &lt;text&gt;</span>
+<a class="cmdlink" href="#opcmd-reset-openvpn-client-text" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Use this command to reset specified OpenVPN client.</p>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-reset-openvpn-interface-interface">
+reset openvpn interface &lt;interface&gt;</span>
+<a class="cmdlink" href="#opcmd-reset-openvpn-interface-interface" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Use this command to reset the OpenVPN process on a specific interface.</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="l2tpv3.html" class="btn btn-neutral float-left" title="L2TPv3 Interfaces" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tunnel.html" class="btn btn-neutral float-right" title="Tunnel Interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

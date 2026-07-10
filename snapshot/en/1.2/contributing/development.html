@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Development &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="The VyOS CLI" href="vyos_cli.html" />
+    <link rel="prev" title="Issues and Feature requests" href="issues-features.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/contributing/development.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contributing</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="issues-features.html">Issues and Feature requests</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Development</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#submit-a-patch">Submit a patch</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#preparding-patch-commit">Preparding patch/commit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#determining-package-for-a-fix">Determining package for a fix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fork-repository-to-submit-a-patch">Fork repository to submit a Patch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#attach-patch-to-phabricator-task">Attach patch to Phabricator task</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="vyos_cli.html">The VyOS CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding_guidelines.html">Python Coding Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upstream-packages.html">Upstream packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-vyos.html">Building VyOS</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contributing</a></li>
+      <li class="breadcrumb-item active">Development</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/contributing/development.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="development">
+<span id="id1"></span><h1>Development<a class="headerlink" href="#development" title="Permalink to this heading"></a></h1>
+<p>All VyOS source code is hosted on GitHub under the VyOS organization which can
+be found here: <a class="reference external" href="https://github.com/vyos">https://github.com/vyos</a></p>
+<p>Our code is split into several modules. VyOS is composed of multiple individual
+packages, some of them are forks of upstream packages and are periodically
+synced with upstream, so keeping the whole source under a single repository
+would be very inconvenient and slow. There is now an ongoing effort to
+consolidate all VyOS-specific framework/config packages into vyos-1x package,
+but the basic structure is going to stay the same, just with fewer and fewer
+packages while the base code is rewritten from Perl/BASH into Python using and
+XML based interface definition for the CLI.</p>
+<p>The repository that contains all the ISO build scripts is:
+<a class="reference external" href="https://github.com/vyos/vyos-build">https://github.com/vyos/vyos-build</a></p>
+<p>The README.md file will guide you to use the this top level repository.</p>
+<section id="submit-a-patch">
+<h2>Submit a patch<a class="headerlink" href="#submit-a-patch" title="Permalink to this heading"></a></h2>
+<p>Patches are always more then welcome. To have a clean and easy to maintain
+repository we have some guidelines when working with Git. A clean repository
+eases the automatic generation of a changelog file.</p>
+<p>A good approach for writing commit messages is actually to have a look at the
+file(s) history by invoking <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">path/to/file.txt</span></code>.</p>
+<section id="preparding-patch-commit">
+<span id="prepare-commit"></span><h3>Preparding patch/commit<a class="headerlink" href="#preparding-patch-commit" title="Permalink to this heading"></a></h3>
+<p>In a big system, such as VyOS, that is comprised of multiple components, it’s
+impossible to keep track of all the changes and bugs/feature requests in one’s
+head. We use a bugtracker known as <a class="reference external" href="https://phabricator.vyos.net">Phabricator</a> for it (“issue tracker” would
+be a better term, but this one stuck).</p>
+<p>The information is used in two ways:</p>
+<ul class="simple">
+<li><p>Keep track of the progress (what we’ve already done in this branch and what
+we still need to do).</p></li>
+<li><p>Prepare release notes for upcoming releases</p></li>
+</ul>
+<p>To make this approach work, every change must be associated with a bug number
+(prefixed with <strong>T</strong>) and a component. If there is no bug report/feature request
+for the changes you are going to make, you have to create a <a class="reference external" href="https://phabricator.vyos.net">Phabricator</a> task
+first. Once there is an entry in <a class="reference external" href="https://phabricator.vyos.net">Phabricator</a>, you should reference its id in
+your commit message, as shown below:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ddclient:</span> <span class="pre">T1030:</span> <span class="pre">auto</span> <span class="pre">create</span> <span class="pre">runtime</span> <span class="pre">directories</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Jenkins:</span> <span class="pre">add</span> <span class="pre">current</span> <span class="pre">Git</span> <span class="pre">commit</span> <span class="pre">ID</span> <span class="pre">to</span> <span class="pre">build</span> <span class="pre">description</span></code></p></li>
+</ul>
+<p>If there is no <a class="reference external" href="https://phabricator.vyos.net">Phabricator</a> reference in the commits of your pull request, we
+have to ask you to ammend the commit message. Otherwise we will have to reject
+it.</p>
+<p>In general, use an editor to create your commit messages rather than passing
+them on the command line. The format should be and is inspired by this blog
+post: <a class="reference external" href="http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html">http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html</a></p>
+<ul class="simple">
+<li><p>A single, short, summary of the commit (recommended 70 characters or less,
+but not exceeding 80 characters)</p>
+<ul>
+<li><p>Add a prefix of the changed component to your commit headline, e.g. <code class="docutils literal notranslate"><span class="pre">snmp:</span>
+<span class="pre">T1111:</span></code> or <code class="docutils literal notranslate"><span class="pre">ethernet:</span> <span class="pre">T2222:</span></code>. If multiple components are touched by this
+commit, you can use multiple prefixes, e.g.: <code class="docutils literal notranslate"><span class="pre">snmp:</span> <span class="pre">ethernet:</span></code></p></li>
+</ul>
+</li>
+<li><p>Followed by a blank line (this is mandatory - else Git will treat the whole
+commit message as the headline only)</p></li>
+<li><p>Followed by a message which describes all the details like:</p>
+<ul>
+<li><p>What/why/how something has been changed, makes everyones life easier when
+working with <cite>git bisect</cite></p></li>
+<li><p>All text of the commit message should be wrapped at 72 characters if
+possible which makes reading commit logs easier with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code> on a
+standard terminal (which happens to be 80x25)</p></li>
+<li><p>If applicable a reference to a previous commit should be made linking
+those commits nicely when browsing the history: <code class="docutils literal notranslate"><span class="pre">After</span> <span class="pre">commit</span> <span class="pre">abcd12ef</span>
+<span class="pre">(&quot;snmp:</span> <span class="pre">this</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">headline&quot;)</span> <span class="pre">a</span> <span class="pre">Python</span> <span class="pre">import</span> <span class="pre">statement</span> <span class="pre">is</span> <span class="pre">missing,</span>
+<span class="pre">throwing</span> <span class="pre">the</span> <span class="pre">following</span> <span class="pre">exception:</span> <span class="pre">ABCDEF</span></code></p></li>
+</ul>
+</li>
+<li><p>Always use the <code class="docutils literal notranslate"><span class="pre">-x</span></code> option to the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">cherry-pick</span></code> command when back or
+forward porting an individual commit. This automatically appends the line:
+<code class="docutils literal notranslate"><span class="pre">(cherry</span> <span class="pre">picked</span> <span class="pre">from</span> <span class="pre">commit</span> <span class="pre">&lt;ID&gt;)</span></code> to the original authors commit message
+making it easier when bisecting problems.</p></li>
+<li><p>Every change set must be consistent (self containing)! Do not fix multiple
+bugs in a single commit. If you already worked on multiple fixes in the same
+file use <cite>git add –patch</cite> to only add the parts related to the one issue
+into your upcoming commit.</p></li>
+</ul>
+<p>Limits:</p>
+<ul class="simple">
+<li><p>We only accept bugfixes in packages other than <a class="reference external" href="https://github.com/vyos/vyos-1x">https://github.com/vyos/vyos-1x</a>
+as no new functionality should use the old style templates (<code class="docutils literal notranslate"><span class="pre">node.def</span></code> and
+Perl/BASH code. Use the new stlye XML/Python interface instead.</p></li>
+</ul>
+<p>Please submit your patches using the well-known GitHub pull-request against our
+repositories found in the VyOS GitHub organisation at <a class="reference external" href="https://github.com/vyos">https://github.com/vyos</a></p>
+</section>
+<section id="determining-package-for-a-fix">
+<h3>Determining package for a fix<a class="headerlink" href="#determining-package-for-a-fix" title="Permalink to this heading"></a></h3>
+<p>Suppose you want to make a change in the webproxy script but yet you do not know
+which of the many VyOS packages ship this file. You can determine the VyOS
+package name in question by using Debians <code class="docutils literal notranslate"><span class="pre">dpkg</span> <span class="pre">-S</span></code> command of your running
+VyOS installation.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~ dpkg -S /opt/vyatta/sbin/vyatta-update-webproxy.pl
+vyatta-webproxy: /opt/vyatta/sbin/vyatta-update-webproxy.pl
+</pre></div>
+</div>
+<p>This means the file in question (<code class="docutils literal notranslate"><span class="pre">/opt/vyatta/sbin/vyatta-update-webproxy.pl</span></code>)
+is located in the <code class="docutils literal notranslate"><span class="pre">vyatta-webproxy</span></code> package which can be found here:
+<a class="reference external" href="https://github.com/vyos/vyatta-webproxy">https://github.com/vyos/vyatta-webproxy</a></p>
+</section>
+<section id="fork-repository-to-submit-a-patch">
+<h3>Fork repository to submit a Patch<a class="headerlink" href="#fork-repository-to-submit-a-patch" title="Permalink to this heading"></a></h3>
+<p>Forking the repository and submitting a GitHub pull-request is the preferred
+way of submitting your changes to VyOS. You can fork any VyOS repository to your
+very own GitHub account by just appending <code class="docutils literal notranslate"><span class="pre">/fork</span></code> to any repositories URL on
+GitHub. To e.g. fork the <code class="docutils literal notranslate"><span class="pre">vyos-1x</span></code> repository, open the following URL in your
+favourite browser: <a class="reference external" href="https://github.com/vyos/vyos-1x/fork">https://github.com/vyos/vyos-1x/fork</a></p>
+<p>You then can proceed with cloning your fork or add a new remote to your local
+repository:</p>
+<ul class="simple">
+<li><p>Clone: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span> <span class="pre">https://github.com/&lt;user&gt;/vyos-1x.git</span></code></p></li>
+<li><p>Fork: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">add</span> <span class="pre">myfork</span> <span class="pre">https://github.com/&lt;user&gt;/vyos-1x.git</span></code></p></li>
+</ul>
+<p>In order to record you as the author of the fix please indentify yourself to Git
+by setting up your name and email. This can be done local for this one and only
+repository <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span></code> or globally using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span></code>.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>git config --global user.name &quot;J. Random Hacker&quot;
+git config --global user.email &quot;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="96fce4fef7f5fdf3e4d6f3eef7fbe6faf3b8f8f3e2">[email&#160;protected]</a>&quot;
+</pre></div>
+</div>
+<p>Make your changes and save them. Do the following for all changes files to
+record them in your created Git commit:</p>
+<ul class="simple">
+<li><p>Add file to Git index using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">myfile</span></code>, or for a whole directory:
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">somedir/*</span></code></p></li>
+<li><p>Commit the changes by calling <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>. Please use a meaningful commit
+headline (read above) and don’t forget to reference the <a class="reference external" href="https://phabricator.vyos.net">Phabricator</a> ID.</p></li>
+<li><p>Submit the patch <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code> and create the GitHub pull-request.</p></li>
+</ul>
+</section>
+<section id="attach-patch-to-phabricator-task">
+<h3>Attach patch to Phabricator task<a class="headerlink" href="#attach-patch-to-phabricator-task" title="Permalink to this heading"></a></h3>
+<p>Follow the above steps on how to “Fork repository to submit a Patch”. Instead
+of uploading “pushing” your changes to GitHub you can export the patches/
+commits and send it to <a class="reference external" href="/cdn-cgi/l/email-protection#375a565e5943565e59524544111404000c111402050c1114030f0c414e5844111403010c595243">maintainers<span>&#64;</span>vyos<span>&#46;</span>net</a> or attach it directly to the bug
+(preferred over email)</p>
+<ul class="simple">
+<li><p>Export last commit to patch file: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">format-patch</span></code> or export the last two
+commits into its appropriate patch files: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">format-patch</span> <span class="pre">-2</span></code></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="issues-features.html" class="btn btn-neutral float-left" title="Issues and Feature requests" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="vyos_cli.html" class="btn btn-neutral float-right" title="The VyOS CLI" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

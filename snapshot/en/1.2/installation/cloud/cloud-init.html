@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuring Vyos with cloud-init &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="Running on Bare Metal" href="../vyos-on-baremetal.html" />
+    <link rel="prev" title="Google Cloud Platform" href="gcp.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/installation/cloud/cloud-init.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Installation and Image Management</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../virtual/index.html">Running VyOS in Virtual Environments</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Running VyOS in Cloud Environments</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="aws.html">Amazon AWS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="azure.html">Azure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gcp.html">Google Cloud Platform</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Configuring Vyos with cloud-init</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../vyos-on-baremetal.html">Running on Bare Metal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../update.html">Update VyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image.html">Image Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../migrate-from-vyatta.html">Migrate from Vyatta Core</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Installation and Image Management</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Running VyOS in Cloud Environments</a></li>
+      <li class="breadcrumb-item active">Configuring Vyos with cloud-init</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/installation/cloud/cloud-init.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="configuring-vyos-with-cloud-init">
+<span id="cloud-init"></span><h1>Configuring Vyos with cloud-init<a class="headerlink" href="#configuring-vyos-with-cloud-init" title="Permalink to this heading"></a></h1>
+<p>Vyos uses cloud-init to configure itself automatically in cloud environments.
+There is a Meta-Data module <code class="docutils literal notranslate"><span class="pre">cc_vyos.py</span></code> that takes care of the
+cloud-specific configuration.</p>
+<p>Additional module <code class="docutils literal notranslate"><span class="pre">cc_vyos_userdata.py</span></code> introduces a new parameter
+<code class="docutils literal notranslate"><span class="pre">vyos_config_commands</span></code> into User-Data (<code class="docutils literal notranslate"><span class="pre">#cloud-config</span></code>). This parameter
+should be a list of VyOS configuration commands that will be applied during
+deployment. This module will run last.</p>
+<p>Commands requirements:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>one command per line</p></li>
+<li><p>if command ending by value, it must be inside single quotes:
+<code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">some</span> <span class="pre">option</span> <span class="pre">'value'</span></code>, <code class="docutils literal notranslate"><span class="pre">delete</span> <span class="pre">some</span> <span class="pre">option</span> <span class="pre">'value'</span></code></p></li>
+<li><p>a single-quote symbol is not allowed inside command or value</p></li>
+</ul>
+</div></blockquote>
+<p>The commands’ list produced by the <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">configuration</span> <span class="pre">commands</span></code> command on a
+VyOS router should comply with all the requirements, so it is easy to get a
+proper commands’ list by copying it from another router.</p>
+<p>Usage example (User-Data content):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#cloud-config
+vyos_config_commands:
+- set system host-name &#39;demo123&#39;
+- set system ntp server 1.pool.ntp.org
+- set system ntp server 2.pool.ntp.org
+- delete interfaces ethernet eth2 address
+- set interfaces ethernet eth2 address &#39;192.0.2.1/24&#39;
+</pre></div>
+</div>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Permalink to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/vyos/vyos-cloud-init/commit/1607eec32641ad93ea211e447336b3366c28de06">https://github.com/vyos/vyos-cloud-init/commit/1607eec32641ad93ea211e447336b3366c28de06</a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gcp.html" class="btn btn-neutral float-left" title="Google Cloud Platform" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../vyos-on-baremetal.html" class="btn btn-neutral float-right" title="Running on Bare Metal" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

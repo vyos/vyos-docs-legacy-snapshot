@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSTP &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="DMVPN" href="dmvpn.html" />
+    <link rel="prev" title="RSA-Keys" href="rsa-keys.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/vpn/sstp.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">VPN</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ipsec.html">IPsec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="l2tp.html">L2TP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="openconnect.html">OpenConnect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pptp.html">PPTP-Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rsa-keys.html">RSA-Keys</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">SSTP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#certificates">Certificates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example">Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#testing-sstp">Testing SSTP</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dmvpn.html">DMVPN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="site2site_ipsec.html">Site-to-Site</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../vrf/index.html">VRF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">VPN</a></li>
+      <li class="breadcrumb-item active">SSTP</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/vpn/sstp.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sstp">
+<span id="id1"></span><h1>SSTP<a class="headerlink" href="#sstp" title="Link to this heading"></a></h1>
+<p><abbr title="Secure Socket Tunneling Protocol">SSTP</abbr> is a form of <abbr title="Virtual Private Network">VPN</abbr> tunnel that provides a mechanism to transport PPP
+traffic through an SSL/TLS channel. SSL/TLS provides transport-level security
+with key negotiation, encryption and traffic integrity checking. The use of
+SSL/TLS over TCP port 443 allows SSTP to pass through virtually all firewalls
+and proxy servers except for authenticated web proxies.</p>
+<p>SSTP is available for Linux, BSD, and Windows.</p>
+<p>VyOS utilizes <a class="reference external" href="https://accel-ppp.org/">accel-ppp</a> to provide SSTP server functionality. We support both
+local and RADIUS authentication.</p>
+<p>As SSTP provides PPP via a SSL/TLS channel the use of either publically signed
+certificates as well as a private PKI is required.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All certificates should be stored on VyOS under <code class="docutils literal notranslate"><span class="pre">/config/auth</span></code>. If
+certificates are not stored in the <code class="docutils literal notranslate"><span class="pre">/config</span></code> directory they will not be
+migrated during a software update.</p>
+</div>
+<section id="certificates">
+<h2>Certificates<a class="headerlink" href="#certificates" title="Link to this heading"></a></h2>
+<section id="self-signed-ca">
+<h3>Self Signed CA<a class="headerlink" href="#self-signed-ca" title="Link to this heading"></a></h3>
+<p>To generate the CA, the server private key and certificates the following
+commands can be used.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ mkdir -p /config/user-data/sstp
+vyos@vyos:~$ openssl req -newkey rsa:4096 -new -nodes -x509 -days 3650 -keyout /config/user-data/sstp/server.key -out /config/user-data/sstp/server.crt
+
+Generating a 4096 bit RSA private key
+.........................++
+...............................................................++
+writing new private key to &#39;server.key&#39;
+[...]
+Country Name (2 letter code) [AU]:
+State or Province Name (full name) [Some-State]:
+Locality Name (eg, city) []:
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:
+Organizational Unit Name (eg, section) []:
+Common Name (e.g. server FQDN or YOUR name) []:
+Email Address []:
+
+vyos@vyos:~$ openssl req -new -x509 -key /config/user-data/sstp/server.key -out /config/user-data/sstp/ca.crt
+[...]
+Country Name (2 letter code) [AU]:
+State or Province Name (full name) [Some-State]:
+Locality Name (eg, city) []:
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:
+Organizational Unit Name (eg, section) []:
+Common Name (e.g. server FQDN or YOUR name) []:
+Email Address []:
+</pre></div>
+</div>
+</section>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-local-users-username-user-password-pass">
+set vpn sstp authentication local-users username &lt;user&gt; password  &lt;pass&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-local-users-username-user-password-pass" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Create <cite>&lt;user&gt;</cite> for local authentication on this system. The users password
+will be set to <cite>&lt;pass&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-local-users-username-user-disable">
+set vpn sstp authentication local-users username &lt;user&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-local-users-username-user-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable <cite>&lt;user&gt;</cite> account.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-local-users-username-user-static-ip-address">
+set vpn sstp authentication local-users username &lt;user&gt; static-ip  &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-local-users-username-user-static-ip-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Assign static IP address to <cite>&lt;user&gt;</cite> account.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-local-users-username-user-rate-limit-download-bandwidth">
+set vpn sstp authentication local-users username &lt;user&gt; rate-limit  download &lt;bandwidth&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-local-users-username-user-rate-limit-download-bandwidth" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Download bandwidth limit in kbit/s for <cite>&lt;user&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-local-users-username-user-rate-limit-upload-bandwidth">
+set vpn sstp authentication local-users username &lt;user&gt; rate-limit  upload &lt;bandwidth&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-local-users-username-user-rate-limit-upload-bandwidth" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Upload bandwidth limit in kbit/s for <cite>&lt;user&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-protocols-pap-chap-mschap-mschap-v2">
+set vpn sstp authentication protocols  &lt;pap | chap | mschap | mschap-v2&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-protocols-pap-chap-mschap-mschap-v2" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Require the peer to authenticate itself using one of the following protocols:
+pap, chap, mschap, mschap-v2.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-mode-local-radius">
+set vpn sstp authentication mode &lt;local | radius&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-mode-local-radius" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Set authentication backend. The configured authentication backend is used
+for all queries.</p>
+<ul class="simple">
+<li><p><strong>radius</strong>: All authentication queries are handled by a configured RADIUS
+server.</p></li>
+<li><p><strong>local</strong>: All authentication queries are handled locally.</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-gateway-address-gateway">
+set vpn sstp gateway-address &lt;gateway&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-gateway-address-gateway" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specifies single <cite>&lt;gateway&gt;</cite> IP address to be used as local address of PPP
+interfaces.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-client-ip-pool-subnet-subnet">
+set vpn sstp client-ip-pool subnet &lt;subnet&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-client-ip-pool-subnet-subnet" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use <cite>&lt;subnet&gt;</cite> as the IP pool for all connecting clients.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-client-ipv6-pool-prefix-address-mask-number-of-bits">
+set vpn sstp client-ipv6-pool prefix &lt;address&gt; mask &lt;number-of-bits&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-client-ipv6-pool-prefix-address-mask-number-of-bits" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this comand to set the IPv6 address pool from which an SSTP client
+will get an IPv6 prefix of your defined length (mask) to terminate the
+SSTP endpoint at their side. The mask length can be set from 48 to 128
+bit long, the default value is 64.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-client-ipv6-pool-delegate-address-delegation-prefix-number-of-bits">
+set vpn sstp client-ipv6-pool delegate &lt;address&gt; delegation-prefix  &lt;number-of-bits&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-client-ipv6-pool-delegate-address-delegation-prefix-number-of-bits" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to configure DHCPv6 Prefix Delegation (RFC3633) on
+SSTP. You will have to set your IPv6 pool and the length of the
+delegation prefix. From the defined IPv6 pool you will be handing out
+networks of the defined length (delegation-prefix). The length of the
+delegation prefix can be set from 32 to 64 bit long.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-name-server-address">
+set vpn sstp name-server &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-name-server-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Connected client should use <cite>&lt;address&gt;</cite> as their DNS server. This
+command accepts both IPv4 and IPv6 addresses. Up to two nameservers
+can be configured for IPv4, up to three for IPv6.</p>
+</div>
+</div>
+<p>Maximum number of IPv4 nameservers</p>
+<section id="ssl-certificates">
+<h3>SSL Certificates<a class="headerlink" href="#ssl-certificates" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-ssl-ca-cert-file-file">
+set vpn sstp ssl ca-cert-file &lt;file&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-ssl-ca-cert-file-file" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Path to <cite>&lt;file&gt;</cite> pointing to the certificate authority certificate.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-ssl-cert-file-file">
+set vpn sstp ssl cert-file &lt;file&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-ssl-cert-file-file" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Path to <cite>&lt;file&gt;</cite> pointing to the servers certificate (public portion).</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-ssl-key-file-file">
+set vpn sstp ssl key-file &lt;file&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-ssl-key-file-file" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Path to <cite>&lt;file&gt;</cite> pointing to the servers certificate (private portion).</p>
+</div>
+</div>
+</section>
+<section id="ppp-settings">
+<h3>PPP Settings<a class="headerlink" href="#ppp-settings" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-ppp-options-lcp-echo-failure-number">
+set vpn sstp ppp-options lcp-echo-failure &lt;number&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-ppp-options-lcp-echo-failure-number" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines the maximum <cite>&lt;number&gt;</cite> of unanswered echo requests. Upon reaching the
+value <cite>&lt;number&gt;</cite>, the session will be reset.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-ppp-options-lcp-echo-interval-interval">
+set vpn sstp ppp-options lcp-echo-interval &lt;interval&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-ppp-options-lcp-echo-interval-interval" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>If this option is specified and is greater than 0, then the PPP module will
+send LCP pings of the echo request every <cite>&lt;interval&gt;</cite> seconds.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-ppp-options-lcp-echo-timeout">
+set vpn sstp ppp-options lcp-echo-timeout</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-ppp-options-lcp-echo-timeout" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specifies timeout in seconds to wait for any peer activity. If this option
+specified it turns on adaptive lcp echo functionality and “lcp-echo-failure”
+is not used.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-ppp-options-mppe-require-prefer-deny">
+set vpn sstp ppp-options mppe &lt;require | prefer | deny&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-ppp-options-mppe-require-prefer-deny" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specifies <abbr title="Microsoft Point-to-Point Encryption">MPPE</abbr> negotioation
+preference.</p>
+<ul class="simple">
+<li><p><strong>require</strong> - ask client for mppe, if it rejects drop connection</p></li>
+<li><p><strong>prefer</strong> - ask client for mppe, if it rejects don’t fail</p></li>
+<li><p><strong>deny</strong> - deny mppe</p></li>
+</ul>
+<p>Default behavior - don’t ask client for mppe, but allow it if client wants.
+Please note that RADIUS may override this option by MS-MPPE-Encryption-Policy
+attribute.</p>
+</div>
+</div>
+</section>
+<section id="radius">
+<h3>RADIUS<a class="headerlink" href="#radius" title="Link to this heading"></a></h3>
+<section id="server">
+<h4>Server<a class="headerlink" href="#server" title="Link to this heading"></a></h4>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-server-server-port-port">
+set vpn sstp authentication radius server &lt;server&gt; port &lt;port&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-server-server-port-port" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure RADIUS <cite>&lt;server&gt;</cite> and its required port for authentication requests.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-server-server-key-secret">
+set vpn sstp authentication radius server &lt;server&gt; key &lt;secret&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-server-server-key-secret" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure RADIUS <cite>&lt;server&gt;</cite> and its required shared <cite>&lt;secret&gt;</cite> for
+communicating with the RADIUS server.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-server-server-fail-time-time">
+set vpn sstp authentication radius server &lt;server&gt; fail-time &lt;time&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-server-server-fail-time-time" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Mark RADIUS server as offline for this given <cite>&lt;time&gt;</cite> in seconds.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-server-server-disable">
+set vpn sstp authentication radius server &lt;server&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-server-server-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Temporary disable this RADIUS server.</p>
+</div>
+</div>
+</section>
+<section id="options">
+<h4>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h4>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-acct-timeout-timeout">
+set vpn sstp authentication radius acct-timeout &lt;timeout&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-acct-timeout-timeout" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Timeout to wait reply for Interim-Update packets. (default 3 seconds)</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-dynamic-author-server-address">
+set vpn sstp authentication radius dynamic-author server &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-dynamic-author-server-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specifies IP address for Dynamic Authorization Extension server (DM/CoA)</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-dynamic-author-port-port">
+set vpn sstp authentication radius dynamic-author port &lt;port&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-dynamic-author-port-port" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Port for Dynamic Authorization Extension server (DM/CoA)</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-dynamic-author-key-secret">
+set vpn sstp authentication radius dynamic-author key &lt;secret&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-dynamic-author-key-secret" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Secret for Dynamic Authorization Extension server (DM/CoA)</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-max-try-number">
+set vpn sstp authentication radius max-try &lt;number&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-max-try-number" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Maximum number of tries to send Access-Request/Accounting-Request queries</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-timeout-timeout">
+set vpn sstp authentication radius timeout &lt;timeout&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-timeout-timeout" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Timeout to wait response from server (seconds)</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-nas-identifier-identifier">
+set vpn sstp authentication radius nas-identifier &lt;identifier&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-nas-identifier-identifier" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Value to send to RADIUS server in NAS-Identifier attribute and to be matched
+in DM/CoA requests.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-nas-ip-address-address">
+set vpn sstp authentication radius nas-ip-address &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-nas-ip-address-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Value to send to RADIUS server in NAS-IP-Address attribute and to be matched
+in DM/CoA requests. Also DM/CoA server will bind to that address.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-source-address-address">
+set vpn sstp authentication radius source-address &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-source-address-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Source IPv4 address used in all RADIUS server queires.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-rate-limit-attribute-attribute">
+set vpn sstp authentication radius rate-limit attribute &lt;attribute&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-rate-limit-attribute-attribute" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specifies which RADIUS server attribute contains the rate limit information.
+The default attribute is <cite>Filter-Id</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-rate-limit-enable">
+set vpn sstp authentication radius rate-limit enable</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-rate-limit-enable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enables bandwidth shaping via RADIUS.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-vpn-sstp-authentication-radius-rate-limit-vendor">
+set vpn sstp authentication radius rate-limit vendor</span>
+<a class="cmdlink" href="#cfgcmd-set-vpn-sstp-authentication-radius-rate-limit-vendor" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specifies the vendor dictionary, dictionary needs to be in
+/usr/share/accel-ppp/radius.</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Use local user <cite>foo</cite> with password <cite>bar</cite></p></li>
+<li><p>Client IP addresses will be provided from pool <cite>192.0.2.0/25</cite></p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn sstp authentication local-users username vyos password vyos
+set vpn sstp authentication mode local
+set vpn sstp gateway-address 192.0.2.254
+set vpn sstp client-ip-pool subnet 192.0.2.0/25
+set vpn sstp name-server 10.0.0.1
+set vpn sstp name-server 10.0.0.2
+set vpn sstp ssl ca-cert-file /config/auth/ca.crt
+set vpn sstp ssl cert-file /config/auth/server.crt
+set vpn sstp ssl key-file /config/auth/server.key
+</pre></div>
+</div>
+</section>
+<section id="testing-sstp">
+<h2>Testing SSTP<a class="headerlink" href="#testing-sstp" title="Link to this heading"></a></h2>
+<p>Once you have setup your SSTP server there comes the time to do some basic
+testing. The Linux client used for testing is called <a class="reference external" href="https://github.com/reliablehosting/sstp-client">sstpc</a>. <a class="reference external" href="https://github.com/reliablehosting/sstp-client">sstpc</a> requires a
+PPP configuration/peer file.</p>
+<p>The following PPP configuration tests MSCHAP-v2:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cat /etc/ppp/peers/vyos
+usepeerdns
+#require-mppe
+#require-pap
+require-mschap-v2
+noauth
+lock
+refuse-pap
+refuse-eap
+refuse-chap
+refuse-mschap
+#refuse-mschap-v2
+nobsdcomp
+nodeflate
+debug
+</pre></div>
+</div>
+<p>You can now “dial” the peer with the follwoing command: <code class="docutils literal notranslate"><span class="pre">sstpc</span> <span class="pre">--log-level</span> <span class="pre">4</span>
+<span class="pre">--log-stderr</span> <span class="pre">--user</span> <span class="pre">vyos</span> <span class="pre">--password</span> <span class="pre">vyos</span> <span class="pre">vpn.example.com</span> <span class="pre">--</span> <span class="pre">call</span> <span class="pre">vyos</span></code>.</p>
+<p>A connection attempt will be shown as:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sstpc --log-level 4 --log-stderr --user vyos --password vyos vpn.example.com -- call vyos
+
+Mar 22 13:29:12 sstpc[12344]: Resolved vpn.example.com to 192.0.2.1
+Mar 22 13:29:12 sstpc[12344]: Connected to vpn.example.com
+Mar 22 13:29:12 sstpc[12344]: Sending Connect-Request Message
+Mar 22 13:29:12 sstpc[12344]: SEND SSTP CRTL PKT(14)
+Mar 22 13:29:12 sstpc[12344]:   TYPE(1): CONNECT REQUEST, ATTR(1):
+Mar 22 13:29:12 sstpc[12344]:     ENCAP PROTO(1): 6
+Mar 22 13:29:12 sstpc[12344]: RECV SSTP CRTL PKT(48)
+Mar 22 13:29:12 sstpc[12344]:   TYPE(2): CONNECT ACK, ATTR(1):
+Mar 22 13:29:12 sstpc[12344]:     CRYPTO BIND REQ(4): 40
+Mar 22 13:29:12 sstpc[12344]: Started PPP Link Negotiation
+Mar 22 13:29:15 sstpc[12344]: Sending Connected Message
+Mar 22 13:29:15 sstpc[12344]: SEND SSTP CRTL PKT(112)
+Mar 22 13:29:15 sstpc[12344]:   TYPE(4): CONNECTED, ATTR(1):
+Mar 22 13:29:15 sstpc[12344]:     CRYPTO BIND(3): 104
+Mar 22 13:29:15 sstpc[12344]: Connection Established
+
+$ ip addr show ppp0
+164: ppp0: &lt;POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP&gt; mtu 1452 qdisc fq_codel state UNKNOWN group default qlen 3
+     link/ppp  promiscuity 0
+     inet 100.64.2.2 peer 100.64.1.1/32 scope global ppp0
+        valid_lft forever preferred_lft forever
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rsa-keys.html" class="btn btn-neutral float-left" title="RSA-Keys" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dmvpn.html" class="btn btn-neutral float-right" title="DMVPN" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

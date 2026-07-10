@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interfaces &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="Bonding" href="bonding.html" />
+    <link rel="prev" title="High availability" href="../highavailability/index.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/interfaces/index.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Interfaces</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bonding.html">Bonding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bridge.html">Bridging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dummy.html">Dummy Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html">Ethernet Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#vlan-sub-interfaces-802-1q">VLAN Sub-Interfaces (802.1Q)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#qinq">QinQ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#handling-and-troubleshooting">Handling and troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="l2tpv3.html">L2TPv3 Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="openvpn.html">OpenVPN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tunnel.html">Tunnel Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vxlan.html">VXLAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireguard.html">WireGuard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireless.html">Wireless Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interface-addresses">Interface Addresses</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ipv4">IPv4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ipv6">IPv6</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+      <li class="breadcrumb-item active">Interfaces</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/interfaces/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="interfaces">
+<h1>Interfaces<a class="headerlink" href="#interfaces" title="Permalink to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="bonding.html">Bonding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bridge.html">Bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dummy.html">Dummy Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ethernet.html">Ethernet Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ethernet.html#vlan-sub-interfaces-802-1q">VLAN Sub-Interfaces (802.1Q)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ethernet.html#qinq">QinQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ethernet.html#handling-and-troubleshooting">Handling and troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="l2tpv3.html">L2TPv3 Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="openvpn.html">OpenVPN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tunnel.html">Tunnel Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vxlan.html">VXLAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wireguard.html">WireGuard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wireless.html">Wireless Interfaces</a></li>
+</ul>
+</div>
+<section id="interface-addresses">
+<span id="interfaces-addresses"></span><h2>Interface Addresses<a class="headerlink" href="#interface-addresses" title="Permalink to this heading"></a></h2>
+<p>Each interface can be configured with a description and address. Interface
+addresses might be:</p>
+<ul class="simple">
+<li><p>Static IPv4 <cite>address 172.16.51.129/24</cite></p></li>
+<li><p>Static IPv6 <cite>address 2001:db8:1::ffff/64</cite></p></li>
+<li><p>DHCP IPv4 <cite>address dhcp</cite></p></li>
+<li><p>DHCP IPv6 <cite>address dhcpv6</cite></p></li>
+</ul>
+<p>An interface description is assigned using the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 description &#39;OUTSIDE&#39;
+</pre></div>
+</div>
+<section id="ipv4">
+<h3>IPv4<a class="headerlink" href="#ipv4" title="Permalink to this heading"></a></h3>
+<section id="static-address">
+<h4>Static Address<a class="headerlink" href="#static-address" title="Permalink to this heading"></a></h4>
+<p>This method is supported on all interfaces, apart from OpenVPN that uses
+different syntax and wireless modems that are always autoconfigured through
+PPP.</p>
+<p>The command is <cite>set interfaces $type $name address $address</cite>. Examples:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address 192.0.2.1/24
+set interfaces tunnel tun0 address 10.0.0.1/30
+set interfaces bridge br0 address 203.0.113.45/26
+set interfaces ethernet eth0 vif 30 address 192.0.30.254/24
+</pre></div>
+</div>
+</section>
+<section id="dhcp">
+<h4>DHCP<a class="headerlink" href="#dhcp" title="Permalink to this heading"></a></h4>
+<p>This method is supported on all physical interfaces, and those that are
+directly connected to a physical interface (ethernet, VLAN, bridge, bond,
+pseudo-ethernet, wireless).</p>
+<p>The command is <cite>set interfaces $type $name address dhcp</cite>. Examples:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 vif 90 address dhcp
+set interfaces bridge br0 address dhcp
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ipv6">
+<h3>IPv6<a class="headerlink" href="#ipv6" title="Permalink to this heading"></a></h3>
+<section id="id1">
+<h4>Static Address<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h4>
+<p>This method is supported on all interfaces, apart from OpenVPN that uses
+different syntax and wireless modems that are always autoconfigured through
+PPP. Static IPv6 addresses are supported on all interfaces
+except <a class="reference internal" href="tunnel.html#interfaces-tunnel"><span class="std std-ref">Tunnel Interfaces</span></a>.</p>
+<p>The command is <cite>set interfaces $type $name address $address</cite>. Examples:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address 2001:db8:100::ffff/64
+set interfaces tunnel tun0 address 2001:db8::1/64
+set interfaces bridge br0 address  2001:db8:200::1/64
+set interfaces ethernet eth0 vif 30 address 2001:db8:3::ffff/64
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h4>DHCP<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h4>
+<p>This method is supported on all physical interfaces, and those that are
+directly connected to a physical interface (ethernet, VLAN, bridge, bond,
+pseudo-ethernet, wireless).</p>
+<p>The command is <cite>set interfaces $type $name address dhcpv6</cite>. Examples:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bonding bond1 address dhcpv6
+set interfaces bridge br0 vif 56 address dhcpv6
+</pre></div>
+</div>
+</section>
+<section id="autoconfiguration-slaac">
+<h4>Autoconfiguration (SLAAC)<a class="headerlink" href="#autoconfiguration-slaac" title="Permalink to this heading"></a></h4>
+<p>SLAAC is specified in <a class="reference external" href="https://tools.ietf.org/html/rfc4862">RFC4862</a>. This method is supported on all physical
+interfaces, and those that are directly connected to a physical interface
+(ethernet, VLAN, bridge, bond, pseudo-ethernet, wireless).</p>
+<p>The command is <cite>set interfaces $type $name ipv6 address autoconf</cite>. Examples:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 vif 90 ipv6 address autoconf
+set interfaces bridge br0 ipv6 address autoconf
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method automatically disables IPv6 traffic forwarding on the
+interface in question.</p>
+</div>
+</section>
+<section id="eui-64">
+<h4>EUI-64<a class="headerlink" href="#eui-64" title="Permalink to this heading"></a></h4>
+<p>EUI-64 (64-Bit Extended Unique Identifier) as specified in <a class="reference external" href="http://tools.ietf.org/html/rfc4291#section-2.5.1">RFC4291</a>. IPv6
+addresses in /64 networks can be automatically generated from the prefix and
+MAC address, if you specify the prefix.</p>
+<p>The command is <cite>set interfaces $type $name ipv6 address eui64 $prefix</cite>.
+Examples:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ipv6 address eui64 2001:db8:beef::/64
+set interfaces pseudo-ethernet peth0 ipv6 address eui64 2001:db8:aa::/64
+</pre></div>
+</div>
+</section>
+<section id="router-advertisements">
+<h4>Router Advertisements<a class="headerlink" href="#router-advertisements" title="Permalink to this heading"></a></h4>
+<p>Router advertisements are described in <a class="reference external" href="https://tools.ietf.org/html/rfc4861#section-4.2">RFC4861 section 4.2</a>. They are part of what is known as SLAAC (Stateless Address Autoconfiguration).</p>
+<p>To enable or disable, use:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces &lt;interface&gt; ipv6 router-advert send-advert &lt;true or false&gt;
+</pre></div>
+</div>
+<p>To set the options described in “Router Advertisement Message Format”:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos#  set interfaces &lt;interface&gt; ipv6 router-advert
+Possible completions:
+  cur-hop-limit         Value to be placed in the &quot;Current Hop Limit&quot; field in RAs
+  default-lifetime      Value to be placed in &quot;Router Lifetime&quot; field in RAs
+  default-preference    Default router preference
+  link-mtu              Value of link MTU to place in RAs
+  managed-flag          Value for &quot;managed address configuration&quot; flag in RAs
+  max-interval          Maximum interval between unsolicited multicast RAs
+  min-interval          Minimum interval between unsolicited multicast RAs
++  name-server          IPv6 address of a Recursive DNS Server
+  other-config-flag     Value to be placed in the &quot;other configuration&quot; flag in RAs
++&gt; prefix               IPv6 prefix to be advertised in Router Advertisements (RAs)
+  reachable-time        Value to be placed in &quot;Reachable Time&quot; field in RAs
+  retrans-timer         Value to place in &quot;Retrans Timer&quot; field in RAs.
+  send-advert           Enable/disable sending RAs
+</pre></div>
+</div>
+<p><strong>Prefix Information</strong></p>
+<p>Prefix information is described in <a class="reference external" href="https://tools.ietf.org/html/rfc4861#section-4.6.2">RFC4861 section 4.6.2</a></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# set interfaces &lt;interface&gt; ipv6 router-advert prefix &lt;h:h:h:h:h:h:h:h/x&gt;
+Possible completions:
+  autonomous-flag       Whether prefix can be used for address auto-configuration
+  on-link-flag          Flag that prefix can be used for on-link determination
+  preferred-lifetime    Time in seconds that the prefix will remain preferred
+  valid-lifetime        Time in seconds that the prefix will remain valid
+</pre></div>
+</div>
+<p><strong>Receiving Router Advertisements</strong></p>
+<p>To receive and accept RAs on an interface, you need to enable it with the following configuration command</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# set system sysctl custom net.ipv6.conf.&lt;interface name&gt;.accept_ra value 2
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../highavailability/index.html" class="btn btn-neutral float-left" title="High availability" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bonding.html" class="btn btn-neutral float-right" title="Bonding" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSPF unnumbered with ECMP &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../_static/doctools.js?v=888ff710"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/design-tabs.js?v=36754332"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)" href="azure-vpn-bgp.html" />
+    <link rel="prev" title="BGP IPv6 unnumbered with extended nexthop" href="bgp-ipv6-unnumbered.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configexamples/ospf-unnumbered.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Configuration Blueprints</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="zone-policy.html">Zone-Policy example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bgp-ipv6-unnumbered.html">BGP IPv6 unnumbered with extended nexthop</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">OSPF unnumbered with ECMP</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#results">Results</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-bgp.html">Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-dual-bgp.html">Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ha.html">High Availability Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wan-load-balancing.html">WAN Load Balancer examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dual-hub-dmvpn.html">Dual-Hub DMVPN with VyOS</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Configuration Blueprints</a></li>
+      <li class="breadcrumb-item active">OSPF unnumbered with ECMP</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/configexamples/ospf-unnumbered.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ospf-unnumbered-with-ecmp">
+<span id="examples-ospf-unnumbered"></span><h1>OSPF unnumbered with ECMP<a class="headerlink" href="#ospf-unnumbered-with-ecmp" title="Link to this heading"></a></h1>
+<p>General information can be found in the <a class="reference internal" href="../configuration/protocols/ospf.html#routing-ospf"><span class="std std-ref">OSPF</span></a> chapter.</p>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Router A:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;10.0.0.1/24&#39;
+set interfaces ethernet eth1 address &#39;192.168.0.1/32&#39;
+set interfaces ethernet eth1 ip ospf authentication md5 key-id 1 md5-key &#39;yourpassword&#39;
+set interfaces ethernet eth1 ip ospf network &#39;point-to-point&#39;
+set interfaces ethernet eth2 address &#39;192.168.0.1/32&#39;
+set interfaces ethernet eth2 ip ospf authentication md5 key-id 1 md5-key &#39;yourpassword&#39;
+set interfaces ethernet eth2 ip ospf network &#39;point-to-point&#39;
+set interfaces loopback lo address &#39;192.168.0.1/32&#39;
+set protocols ospf area 0.0.0.0 authentication &#39;md5&#39;
+set protocols ospf area 0.0.0.0 network &#39;192.168.0.1/32&#39;
+set protocols ospf parameters router-id &#39;192.168.0.1&#39;
+set protocols ospf redistribute connected
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Router B:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;10.0.0.2/24&#39;
+set interfaces ethernet eth1 address &#39;192.168.0.2/32&#39;
+set interfaces ethernet eth1 ip ospf authentication md5 key-id 1 md5-key &#39;yourpassword&#39;
+set interfaces ethernet eth1 ip ospf network &#39;point-to-point&#39;
+set interfaces ethernet eth2 address &#39;192.168.0.2/32&#39;
+set interfaces ethernet eth2 ip ospf authentication md5 key-id 1 md5-key &#39;yourpassword&#39;
+set interfaces ethernet eth2 ip ospf network &#39;point-to-point&#39;
+set interfaces loopback lo address &#39;192.168.0.2/32&#39;
+set protocols ospf area 0.0.0.0 authentication &#39;md5&#39;
+set protocols ospf area 0.0.0.0 network &#39;192.168.0.2/32&#39;
+set protocols ospf parameters router-id &#39;192.168.0.2&#39;
+set protocols ospf redistribute connected
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Router A:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces
+Codes: S - State, L - Link, u - Up, D - Down, A - Admin Down
+Interface        IP Address                        S/L  Description
+---------        ----------                        ---  -----------
+eth0             10.0.0.1/24                       u/u
+eth1             192.168.0.1/32                    u/u
+eth2             192.168.0.1/32                    u/u
+lo               127.0.0.1/8                       u/u
+                 192.168.0.1/32
+                 ::1/128
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show ip route
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR, f - OpenFabric,
+       &gt; - selected route, * - FIB route, q - queued route, r - rejected route
+
+S&gt;* 0.0.0.0/0 [210/0] via 10.0.0.254, eth0, 00:57:34
+O   10.0.0.0/24 [110/20] via 192.168.0.2, eth1 onlink, 00:13:21
+                            via 192.168.0.2, eth2 onlink, 00:13:21
+C&gt;* 10.0.0.0/24 is directly connected, eth0, 00:57:35
+O   192.168.0.1/32 [110/0] is directly connected, lo, 00:48:53
+C * 192.168.0.1/32 is directly connected, eth2, 00:56:31
+C * 192.168.0.1/32 is directly connected, eth1, 00:56:31
+C&gt;* 192.168.0.1/32 is directly connected, lo, 00:57:36
+O&gt;* 192.168.0.2/32 [110/1] via 192.168.0.2, eth1 onlink, 00:29:03
+  *                        via 192.168.0.2, eth2 onlink, 00:29:03
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Router B:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces
+Codes: S - State, L - Link, u - Up, D - Down, A - Admin Down
+Interface        IP Address                        S/L  Description
+---------        ----------                        ---  -----------
+eth0             10.0.0.2/24                       u/u
+eth1             192.168.0.2/32                    u/u
+eth2             192.168.0.2/32                    u/u
+lo               127.0.0.1/8                       u/u
+                 192.168.0.2/32
+                 ::1/128
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show ip route
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR, f - OpenFabric,
+       &gt; - selected route, * - FIB route, q - queued route, r - rejected route
+
+S&gt;* 0.0.0.0/0 [210/0] via 10.0.0.254, eth0, 00:57:34
+O   10.0.0.0/24 [110/20] via 192.168.0.1, eth1 onlink, 00:13:21
+                            via 192.168.0.1, eth2 onlink, 00:13:21
+C&gt;* 10.0.0.0/24 is directly connected, eth0, 00:57:35
+O   192.168.0.2/32 [110/0] is directly connected, lo, 00:48:53
+C * 192.168.0.2/32 is directly connected, eth2, 00:56:31
+C * 192.168.0.2/32 is directly connected, eth1, 00:56:31
+C&gt;* 192.168.0.2/32 is directly connected, lo, 00:57:36
+O&gt;* 192.168.0.1/32 [110/1] via 192.168.0.1, eth1 onlink, 00:29:03
+  *                        via 192.168.0.1, eth2 onlink, 00:29:03
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bgp-ipv6-unnumbered.html" class="btn btn-neutral float-left" title="BGP IPv6 unnumbered with extended nexthop" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="azure-vpn-bgp.html" class="btn btn-neutral float-right" title="Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

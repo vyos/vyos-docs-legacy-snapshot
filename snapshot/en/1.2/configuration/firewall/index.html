@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firewall &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="High availability" href="../highavailability/index.html" />
+    <link rel="prev" title="Clustering" href="../cluster/index.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/firewall/index.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Firewall</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#groups">Groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rule-sets">Rule-Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#applying-a-rule-set-to-an-interface">Applying a Rule-Set to an Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tcp-mss-clamping">TCP-MSS Clamping</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ipv4">IPv4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ipv6">IPv6</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#applying-a-rule-set-to-a-zone">Applying a Rule-Set to a Zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-vyos-replies-when-being-pinged">How VyOS replies when being pinged</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-partial-config">Example Partial Config</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+      <li class="breadcrumb-item active">Firewall</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/firewall/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="firewall">
+<span id="id1"></span><h1>Firewall<a class="headerlink" href="#firewall" title="Permalink to this heading"></a></h1>
+<p>VyOS makes use of Linux <a class="reference external" href="http://netfilter.org/">netfilter</a> for packet filtering.</p>
+<p>The firewall supports the creation of groups for ports, addresses, and networks
+(implemented using netfilter ipset) and the option of interface or zone based
+firewall policy.</p>
+<p><strong>Important note on usage of terms:</strong> The firewall makes use of the terms
+<cite>in</cite>, <cite>out</cite>, and <cite>local</cite> for firewall policy. Users experienced with netfilter
+often confuse <cite>in</cite> to be a reference to the <cite>INPUT</cite> chain, and <cite>out</cite> the
+<cite>OUTPUT</cite> chain from netfilter. This is not the case. These instead indicate the
+use of the <cite>FORWARD</cite> chain and either the input or output interface. The
+<cite>INPUT</cite> chain, which is used for local traffic to the OS, is a reference to
+as <cite>local</cite> with respect to its input interface.</p>
+<section id="groups">
+<h2>Groups<a class="headerlink" href="#groups" title="Permalink to this heading"></a></h2>
+<p>Firewall groups represent collections of IP addresses, networks, or ports. Once
+created, a group can be referenced by firewall rules as either a source or
+destination. Members can be added or removed from a group without changes to
+or the need to reload individual firewall rules.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Groups can also be referenced by NAT configuration.</p>
+</div>
+<p>While <strong>network groups</strong> accept IP networks in CIDR notation, specific IP addresses
+can be added as a 32-bit prefix. If you foresee the need to add a mix of
+addresses and networks, the network group is recommended.</p>
+<p>Here is an example of a network group for the IP networks that make up the
+internal network:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall group network-group NET-INSIDE network 192.168.0.0/24
+set firewall group network-group NET-INSIDE network 192.168.1.0/24
+</pre></div>
+</div>
+<p>Groups need to have unique names. Even though some contain IPv4 addresses and others contain IPv6 addresses, they still need to have unique names, so you may want to append “-v4” or “-v6” to your group names.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall group network-group NET-INSIDE-v4 network 192.168.1.0/24
+set firewall group ipv6-network-group NET-INSIDE-v6 network 2001:db8::/64
+</pre></div>
+</div>
+<p>A <strong>port group</strong> represents only port numbers, not the protocol. Port groups can
+be referenced for either TCP or UDP. It is recommended that TCP and UDP groups
+are created separately to avoid accidentally filtering unnecessary ports.
+Ranges of ports can be specified by using <cite>-</cite>.</p>
+<p>Here is an example of a port group a server:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall group port-group PORT-TCP-SERVER1 port 80
+set firewall group port-group PORT-TCP-SERVER1 port 443
+set firewall group port-group PORT-TCP-SERVER1 port 5000-5010
+</pre></div>
+</div>
+</section>
+<section id="rule-sets">
+<h2>Rule-Sets<a class="headerlink" href="#rule-sets" title="Permalink to this heading"></a></h2>
+<p>A rule-set is a named collection of firewall rules that can be applied to an
+interface or zone. Each rule is numbered, has an action to apply if the rule
+is matched, and the ability to specify the criteria to match.</p>
+<p>Example of a rule-set to filter traffic to the internal network:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall name INSIDE-OUT default-action drop
+set firewall name INSIDE-OUT rule 1010 action accept
+set firewall name INSIDE-OUT rule 1010 state established enable
+set firewall name INSIDE-OUT rule 1010 state related enable
+set firewall name INSIDE-OUT rule 1020 action drop
+set firewall name INSIDE-OUT rule 1020 state invalid enable
+</pre></div>
+</div>
+</section>
+<section id="applying-a-rule-set-to-an-interface">
+<h2>Applying a Rule-Set to an Interface<a class="headerlink" href="#applying-a-rule-set-to-an-interface" title="Permalink to this heading"></a></h2>
+<p>Once a rule-set is created, it can be applied to an interface.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only one rule-set can be applied to each interface for <cite>in</cite>, <cite>out</cite>,
+or <cite>local</cite> traffic for each protocol (IPv4 and IPv6).</p>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth1 firewall out name INSIDE-OUT
+</pre></div>
+</div>
+</section>
+<section id="tcp-mss-clamping">
+<span id="routing-mss-clamp"></span><h2>TCP-MSS Clamping<a class="headerlink" href="#tcp-mss-clamping" title="Permalink to this heading"></a></h2>
+<p>As Internet wide PMTU discovery rarely works, we sometimes need to clamp
+our TCP MSS value to a specific value. This is a field in the TCP
+Options part of a SYN packet. By setting the MSS value, you are telling
+the remote side unequivocally ‘do not try to send me packets bigger than
+this value’.</p>
+<p>Starting with VyOS 1.2 there is a firewall option to clamp your TCP MSS
+value for IPv4 and IPv6.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>MSS value = MTU - 20 (IP header) - 20 (TCP header), resulting
+in 1452 bytes on a 1492 byte MTU.</p>
+</div>
+<section id="ipv4">
+<h3>IPv4<a class="headerlink" href="#ipv4" title="Permalink to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-firewall-options-interface-interface-adjust-mss-number-of-bytes">
+set firewall options interface &lt;interface&gt; adjust-mss &lt;number-of-bytes&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-firewall-options-interface-interface-adjust-mss-number-of-bytes" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to set the maximum segment size for IPv4 transit
+packets on a specific interface (500-1460 bytes).</p>
+</div>
+</div>
+<section id="example">
+<h4>Example<a class="headerlink" href="#example" title="Permalink to this heading"></a></h4>
+<p>Clamp outgoing MSS value in a TCP SYN packet to <cite>1452</cite> for <cite>pppoe0</cite> and
+<cite>1372</cite>
+for your WireGuard <cite>wg02</cite> tunnel.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall options interface pppoe0 adjust-mss &#39;1452&#39;
+set firewall options interface wg02 adjust-mss &#39;1372&#39;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ipv6">
+<h3>IPv6<a class="headerlink" href="#ipv6" title="Permalink to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-firewall-options-interface-interface-adjust-mss6-number-of-bytes">
+set firewall options interface &lt;interface&gt; adjust-mss6 &lt;number-of-bytes&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-firewall-options-interface-interface-adjust-mss6-number-of-bytes" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to set the maximum segment size for IPv6 transit
+packets on a specific interface (1280-1492 bytes).</p>
+</div>
+</div>
+<section id="id2">
+<h4>Example<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h4>
+<p>Clamp outgoing MSS value in a TCP SYN packet to <cite>1280</cite> for both <cite>pppoe0</cite> and
+<cite>wg02</cite> interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall options interface pppoe0 adjust-mss6 &#39;1280&#39;
+set firewall options interface wg02 adjust-mss6 &#39;1280&#39;
+</pre></div>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>When doing your byte calculations, you might find useful this
+<a class="reference external" href="https://baturin.org/tools/encapcalc/">Visual packet size calculator</a>.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="applying-a-rule-set-to-a-zone">
+<h2>Applying a Rule-Set to a Zone<a class="headerlink" href="#applying-a-rule-set-to-a-zone" title="Permalink to this heading"></a></h2>
+<p>A named rule-set can also be applied to a zone relationship (note, zones must
+first be created):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set zone-policy zone INSIDE from OUTSIDE firewall name INSIDE-OUT
+</pre></div>
+</div>
+</section>
+<section id="how-vyos-replies-when-being-pinged">
+<h2>How VyOS replies when being pinged<a class="headerlink" href="#how-vyos-replies-when-being-pinged" title="Permalink to this heading"></a></h2>
+<p>By default, when VyOS receives an ICMP echo request packet destined for itself, it will answer with an ICMP echo reply, unless you avoid it through its firewall.</p>
+<p>With the firewall you can set rules to accept, drop or reject ICMP in, out or local traffic. You can also use the general <strong>firewall all-ping</strong> command. This command affects only to LOCAL (packets destined for your VyOS system), not to IN or OUT traffic.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>firewall all-ping</strong> affects only to LOCAL and it always behaves in the most restrictive way</p>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall all-ping enable
+</pre></div>
+</div>
+<p>When the command above is set, VyOS will answer every ICMP echo request addressed to itself, but that will only happen if no other rule is applied droping or rejecting local echo requests. In case of conflict, VyOS will not answer ICMP echo requests.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall all-ping disable
+</pre></div>
+</div>
+<p>When the comand above is set, VyOS will answer no ICMP echo request addressed to itself at all, no matter where it comes from or whether more specific rules are being applied to accept them.</p>
+</section>
+<section id="example-partial-config">
+<h2>Example Partial Config<a class="headerlink" href="#example-partial-config" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>firewall {
+   all-ping enable
+   broadcast-ping disable
+   config-trap disable
+   group {
+       network-group BAD-NETWORKS {
+           network 198.51.100.0/24
+           network 203.0.113.0/24
+       }
+       network-group GOOD-NETWORKS {
+           network 192.0.2.0/24
+       }
+       port-group BAD-PORTS {
+           port 65535
+       }
+   }
+   name FROM-INTERNET {
+       default-action accept
+       description &quot;From the Internet&quot;
+       rule 10 {
+           action accept
+           description &quot;Authorized Networks&quot;
+           protocol all
+           source {
+               group {
+                   network-group GOOD-NETWORKS
+               }
+           }
+       }
+       rule 11 {
+           action drop
+           description &quot;Bad Networks&quot;
+           protocol all
+           source {
+               group {
+                   network-group BAD-NETWORKS
+               }
+           }
+       }
+       rule 30 {
+           action drop
+           description &quot;BAD PORTS&quot;
+           destination {
+               group {
+                   port-group BAD-PORTS
+               }
+           }
+           log enable
+           protocol all
+       }
+   }
+}
+interfaces {
+   ethernet eth1 {
+       address dhcp
+       description OUTSIDE
+       duplex auto
+       firewall {
+           in {
+               name FROM-INTERNET
+           }
+       }
+   }
+}
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../cluster/index.html" class="btn btn-neutral float-left" title="Clustering" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../highavailability/index.html" class="btn btn-neutral float-right" title="High availability" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

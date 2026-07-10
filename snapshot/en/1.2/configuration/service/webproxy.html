@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webproxy &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="System" href="../system/index.html" />
+    <link rel="prev" title="TFTP" href="tftp-server.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/service/webproxy.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Service</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="broadcast-relay.html">UDP broadcast relay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conntrack-sync.html">Conntrack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-relay.html">DHCP Relay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-server.html">DHCP Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-server.html#dhcpv6-server">DHCPv6 server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dns.html">DNS Forwarding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dns.html#dynamic-dns">Dynamic DNS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LLDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mdns.html">mDNS Repeater</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pppoe-server.html">PPPoE server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="snmp.html">SNMP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ssh.html">SSH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tftp-server.html">TFTP</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Webproxy</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#filtering-by-category">Filtering by category</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#authentication">Authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adjusting-cache-size">Adjusting cache size</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bypassing-the-webproxy">Bypassing the webproxy</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Service</a></li>
+      <li class="breadcrumb-item active">Webproxy</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/service/webproxy.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="webproxy">
+<h1>Webproxy<a class="headerlink" href="#webproxy" title="Permalink to this heading"></a></h1>
+<p>The proxy service in VyOS is based on Squid3 and some related modules.</p>
+<p>Squid is a caching and forwarding HTTP web proxy. It has a wide variety of
+uses, including speeding up a web server by caching repeated requests,
+caching web, DNS and other computer network lookups for a group of people
+sharing network resources, and aiding security by filtering traffic. Although
+primarily used for HTTP and FTP, Squid includes limited support for several
+other protocols including Internet Gopher, SSL,[6] TLS and HTTPS. Squid does
+not support the SOCKS protocol.</p>
+<p>All examples here assumes that your inside ip address is <code class="docutils literal notranslate"><span class="pre">192.168.0.1</span></code>.
+Replace with your own where applicable.</p>
+<p>URL Filtering is provided by <a class="reference external" href="http://www.squidguard.org/">Squidguard</a>.</p>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># Enable proxy service
+set service webproxy listen-address 192.168.0.1
+
+# By default it will listen to port 3128. If you wan&#39;t something else you have to define that.
+set service webproxy listen-address 192.168.0.1 port 2050
+
+# By default the transparent proxy on that interface is enabled. To disable that you simply
+set service webproxy listen-address 192.168.0.1 disable-transparent
+
+# Block specific urls
+set service webproxy url-filtering squidguard local-block myspace.com
+
+# If you want to you can log these blocks
+set service webproxy url-filtering squidguard log local-block
+</pre></div>
+</div>
+<section id="options">
+<h3>Options<a class="headerlink" href="#options" title="Permalink to this heading"></a></h3>
+</section>
+</section>
+<section id="filtering-by-category">
+<h2>Filtering by category<a class="headerlink" href="#filtering-by-category" title="Permalink to this heading"></a></h2>
+<p>If you wan’t to use existing blacklists you have to create/download a database
+first. Otherwise you will not be able to commit the config changes.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# commit
+[ service webproxy ]
+Warning: no blacklists installed
+Unknown block-category [ads] for policy [default]
+
+[[service webproxy]] failed
+Commit failed
+</pre></div>
+</div>
+<ul>
+<li><p>Download/Update complete blacklist</p>
+<p><code class="code docutils literal notranslate"><span class="pre">update</span> <span class="pre">webproxy</span> <span class="pre">blacklists</span></code></p>
+</li>
+<li><p>Download/Update partial blacklist</p>
+<p><code class="code docutils literal notranslate"><span class="pre">update</span> <span class="pre">webproxy</span> <span class="pre">blacklists</span> <span class="pre">category</span> <span class="pre">ads</span></code></p>
+<p>Use tab completion to get a list of categories.</p>
+</li>
+<li><p>To auto update the blacklist files</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">webproxy</span> <span class="pre">url-filtering</span> <span class="pre">squidguard</span> <span class="pre">auto-update</span> <span class="pre">update-hour</span> <span class="pre">23</span></code></p>
+</li>
+<li><p>To configure blocking add the following to the configuration</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">webproxy</span> <span class="pre">url-filtering</span> <span class="pre">squidguard</span> <span class="pre">block-category</span> <span class="pre">ads</span></code></p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">webproxy</span> <span class="pre">url-filtering</span> <span class="pre">squidguard</span> <span class="pre">block-category</span> <span class="pre">malware</span></code></p>
+</li>
+</ul>
+</section>
+<section id="authentication">
+<h2>Authentication<a class="headerlink" href="#authentication" title="Permalink to this heading"></a></h2>
+<p>The embedded Squid proxy can use LDAP to authenticate users against a company
+wide directory. The following configuration is an example of how to use Active
+Directory as authentication backend. Queries are done via LDAP.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# show service webproxy
+ authentication {
+     children 5
+     credentials-ttl 60
+     ldap {
+         base-dn DC=example,DC=local
+         bind-dn CN=proxyuser,CN=Users,DC=example,DC=local
+         filter-expression (cn=%s)
+         password Qwert1234
+         server ldap.example.local
+         username-attribute cn
+     }
+     method ldap
+     realm &quot;VyOS Webproxy&quot;
+ }
+ cache-size 100
+ default-port 3128
+ listen-address 192.168.188.103 {
+     disable-transparent
+ }
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">base-dn</span></code> set the base directory for the search</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bind-dn</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code>: set the user, which is used for the ldap search</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">filter-expression</span></code>: set the exact filter which a authorized user match in a ldap-search. In this example every User is able to authorized.</p></li>
+</ul>
+<p>You can find more about the ldap authentication <a class="reference external" href="http://www.squid-cache.org/Versions/v3/3.2/manuals/basic_ldap_auth.html">here</a></p>
+</section>
+<section id="adjusting-cache-size">
+<h2>Adjusting cache size<a class="headerlink" href="#adjusting-cache-size" title="Permalink to this heading"></a></h2>
+<p>The size of the proxy cache can be adjusted by the user.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service webproxy cache-size
+ Possible completions:
+   &lt;0-4294967295&gt;
+                Disk cache size in MB (default 100)
+   0            Disable disk caching
+   100
+</pre></div>
+</div>
+</section>
+<section id="bypassing-the-webproxy">
+<h2>Bypassing the webproxy<a class="headerlink" href="#bypassing-the-webproxy" title="Permalink to this heading"></a></h2>
+<p>Some services don’t work correctly when being handled via a web proxy.
+So sometimes it is useful to bypass a transparent proxy:</p>
+<ul>
+<li><p>To bypass the proxy for every request that is directed to a specific
+destination:</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">webproxy</span> <span class="pre">whitelist</span> <span class="pre">destination-address</span> <span class="pre">198.51.100.33</span></code></p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">webproxy</span> <span class="pre">whitelist</span> <span class="pre">destination-address</span> <span class="pre">192.0.2.0/24</span></code></p>
+</li>
+<li><p>To bypass the proxy for every request that is coming from a specific source:</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">webproxy</span> <span class="pre">whitelist</span> <span class="pre">source-address</span> <span class="pre">192.168.1.2</span></code></p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">webproxy</span> <span class="pre">whitelist</span> <span class="pre">source-address</span> <span class="pre">192.168.2.0/24</span></code></p>
+<p>(This can be useful when a called service has many and/or often changing
+destination addresses - e.g. Netflix.)</p>
+</li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tftp-server.html" class="btn btn-neutral float-left" title="TFTP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../system/index.html" class="btn btn-neutral float-right" title="System" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

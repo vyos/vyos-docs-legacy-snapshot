@@ -1,0 +1,7 @@
+crawl/
+snapshot.new/
+r2-staging/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

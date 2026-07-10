@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2.3 &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="1.2.2" href="1.2.2.html" />
+    <link rel="prev" title="1.2.4" href="1.2.4.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/changelog/1.2.3.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Changelog</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.2.6.html">1.2.6-S1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.6.html#id1">1.2.6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.5.html">1.2.5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.4.html">1.2.4</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1.2.3</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#new-features">New features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resolved-issues">Resolved issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#internals">Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.2.html">1.2.2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.1.html">1.2.1</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Changelog</a></li>
+      <li class="breadcrumb-item active">1.2.3</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/changelog/1.2.3.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>1.2.3<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h1>
+<p>1.2.3 is a maintenance and feature backport release made in September 2019.</p>
+<section id="new-features">
+<h2>New features<a class="headerlink" href="#new-features" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>HTTP API</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1524">T1524</a> “set service dns forwarding allow-from &lt;IPv4 net|IPv6 net&gt;”
+option for limiting queries to specific client networks</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1503">T1503</a> Functions for checking if a commit is in progress</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1543">T1543</a> “set system contig-mangement commit-archive source-address”
+option</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1554">T1554</a> Intel NIC drivers now support receive side scaling and
+multiqueue</p></li>
+</ul>
+</section>
+<section id="resolved-issues">
+<h2>Resolved issues<a class="headerlink" href="#resolved-issues" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1209">T1209</a> OSPF max-metric values over 100 no longer causes commit
+errors</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1333">T1333</a> Fixes issue with DNS forwarding not performing recursive
+lookups on domain specific forwarders</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1362">T1362</a> Special characters in VRRP passwords are handled correctly</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1377">T1377</a> BGP weight is applied properly</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1420">T1420</a> Fixed permission for log files</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1425">T1425</a> Wireguard interfaces now support /31 addresses</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1428">T1428</a> Wireguard correctly handles firewall marks</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1439">T1439</a> DHCPv6 static mappings now work correctly</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1450">T1450</a> Flood ping commands now works correctly</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1460">T1460</a> Op mode “show firewall” commands now support counters longer
+than 8 digits (T1460)</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1465">T1465</a> Fixed priority inversion in VTI commands</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1468">T1468</a> Fixed remote-as check in the BGP route-reflector-client option</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1472">T1472</a> It’s now possible to re-create VRRP groups with RFC
+compatibility mode enabled</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1527">T1527</a> Fixed a typo in DHCPv6 server help strings</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1529">T1529</a> Unnumbered BGP peers now support VLAN interfaces</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1530">T1530</a> Fixed “set system syslog global archive file” command</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1531">T1531</a> Multiple fixes in cluster configuration scripts</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1537">T1537</a> Fixed missing help text for “service dns”</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1541">T1541</a> Fixed input validation in DHCPv6 relay options</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1551">T1551</a> It’s now possible to create a QinQ interface and a firewall
+assigned to it in one commit</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1559">T1559</a> URL filtering now uses correct rule database path and works
+again</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1579">T1579</a> “show log vpn ipsec” command works again</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1576">T1576</a> “show arp interface &lt;intf&gt;” command works again</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1605">T1605</a> Fixed regression in L2TP/IPsec server</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1613">T1613</a> Netflow/sFlow captures IPv6 traffic correctly</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1616">T1616</a> “renew dhcpv6” command now works from op mode</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1642">T1642</a> BGP remove-private-as option iBGP vs eBGP check works
+correctly now</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1540">T1540</a>, <a class="reference external" href="https://phabricator.vyos.net/T1360">T1360</a>, <a class="reference external" href="https://phabricator.vyos.net/T1264">T1264</a>, <a class="reference external" href="https://phabricator.vyos.net/T1623">T1623</a> Multiple
+improvements in name servers and hosts configuration handling</p></li>
+</ul>
+</section>
+<section id="internals">
+<h2>Internals<a class="headerlink" href="#internals" title="Permalink to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">/etc/resolv.conf</span></code> and <code class="docutils literal notranslate"><span class="pre">/etc/hosts</span></code> files are now managed by the
+<em>vyos-hostsd</em> service that listens on a ZMQ socket for update messages.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="1.2.4.html" class="btn btn-neutral float-left" title="1.2.4" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="1.2.2.html" class="btn btn-neutral float-right" title="1.2.2" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

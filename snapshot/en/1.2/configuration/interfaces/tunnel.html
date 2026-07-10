@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tunnel Interfaces &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="VXLAN" href="vxlan.html" />
+    <link rel="prev" title="OpenVPN" href="openvpn.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/interfaces/tunnel.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bonding.html">Bonding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bridge.html">Bridging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dummy.html">Dummy Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html">Ethernet Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#vlan-sub-interfaces-802-1q">VLAN Sub-Interfaces (802.1Q)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#qinq">QinQ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html#handling-and-troubleshooting">Handling and troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="l2tpv3.html">L2TPv3 Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="openvpn.html">OpenVPN</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Tunnel Interfaces</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ipip">IPIP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ip6ip6">IP6IP6</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ipip6">IPIP6</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#in4-sit">6in4 (SIT)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generic-routing-encapsulation-gre">Generic Routing Encapsulation (GRE)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#virtual-tunnel-interface-vti">Virtual Tunnel Interface (VTI)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="vxlan.html">VXLAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireguard.html">WireGuard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireless.html">Wireless Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#interface-addresses">Interface Addresses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Interfaces</a></li>
+      <li class="breadcrumb-item active">Tunnel Interfaces</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/interfaces/tunnel.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tunnel-interfaces">
+<span id="interfaces-tunnel"></span><h1>Tunnel Interfaces<a class="headerlink" href="#tunnel-interfaces" title="Permalink to this heading"></a></h1>
+<p>This article touches on ‘classic’ IP tunneling protocols.</p>
+<p>GRE is often seen as a one size fits all solution when it comes to classic IP tunneling protocols, and for a good reason.
+However, there are more specialized options, and many of them are supported by VyOS. There are also rather obscure GRE options that can be useful.</p>
+<p>All those protocols are grouped under ‘interfaces tunnel’ in VyOS. Let’s take a closer look at the protocols and options currently supported by VyOS.</p>
+<section id="ipip">
+<h2>IPIP<a class="headerlink" href="#ipip" title="Permalink to this heading"></a></h2>
+<p>This is one of the simplest types of tunnels, as defined by <a class="reference external" href="https://tools.ietf.org/html/rfc2003">RFC2003</a>.
+It takes an IPv4 packet and sends it as a payload of another IPv4 packet. For this reason, there are no other configuration options for this kind of tunnel.</p>
+<p>An example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun0 encapsulation ipip
+set interfaces tunnel tun0 local-ip 192.0.2.10
+set interfaces tunnel tun0 remote-ip 203.0.113.20
+set interfaces tunnel tun0 address 192.168.100.200
+</pre></div>
+</div>
+</section>
+<section id="ip6ip6">
+<h2>IP6IP6<a class="headerlink" href="#ip6ip6" title="Permalink to this heading"></a></h2>
+<p>This is the IPv6 counterpart of IPIP. I’m not aware of an RFC that defines this encapsulation specifically, but it’s a natural specific case of IPv6 encapsulation mechanisms described in <a class="reference external" href="https://tools.ietf.org/html/rfc2473">RFC2473</a>.</p>
+<p>It’s not likely that anyone will need it any time soon, but it does exist.</p>
+<p>An example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun0 encapsulation ipip
+set interfaces tunnel tun0 local-ip 2001:db8:aa::1/64
+set interfaces tunnel tun0 remote-ip 2001:db8:aa::2/64
+set interfaces tunnel tun0 address 2001:db8:bb::1/64
+</pre></div>
+</div>
+</section>
+<section id="ipip6">
+<h2>IPIP6<a class="headerlink" href="#ipip6" title="Permalink to this heading"></a></h2>
+<p>In the future this is expected to be a very useful protocol (though there are <a class="reference external" href="https://www.isc.org/downloads/aftr">other proposals</a>).</p>
+<p>As the name implies, it’s IPv4 encapsulated in IPv6, as simple as that.</p>
+<p>An example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun0 encapsulation ipip6
+set interfaces tunnel tun0 local-ip 2001:db8:aa::1/64
+set interfaces tunnel tun0 remote-ip 2001:db8:aa::2/64
+set interfaces tunnel tun0 address 192.168.70.80
+</pre></div>
+</div>
+</section>
+<section id="in4-sit">
+<h2>6in4 (SIT)<a class="headerlink" href="#in4-sit" title="Permalink to this heading"></a></h2>
+<p>6in4 uses tunneling to encapsulate IPv6 traffic over IPv4 links as defined in <a class="reference external" href="https://tools.ietf.org/html/rfc4213">RFC4213</a>.
+The 6in4 traffic is sent over IPv4 inside IPv4 packets whose IP headers have the IP protocol number set to 41.
+This protocol number is specifically designated for IPv6 encapsulation, the IPv4 packet header is immediately followed by the IPv6 packet being carried.
+The encapsulation overhead is the size of the IPv4 header of 20 bytes, therefore with an MTU of 1500 bytes, IPv6 packets of 1480 bytes can be sent without fragmentation. This tunneling technique is frequently used by IPv6 tunnel brokers like <a class="reference external" href="https://tunnelbroker.net/">Hurricane Electric</a>.</p>
+<p>An example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun0 encapsulation sit
+set interfaces tunnel tun0 local-ip 192.0.2.10
+set interfaces tunnel tun0 remote-ip 192.0.2.20
+set interfaces tunnel tun0 address 2001:db8:bb::1/64
+</pre></div>
+</div>
+<p>A full example of a Tunnelbroker.net config can be found at <a class="reference internal" href="../../configexamples/tunnelbroker-ipv6.html#examples-tunnelbroker-ipv6"><span class="std std-ref">here</span></a>.</p>
+</section>
+<section id="generic-routing-encapsulation-gre">
+<h2>Generic Routing Encapsulation (GRE)<a class="headerlink" href="#generic-routing-encapsulation-gre" title="Permalink to this heading"></a></h2>
+<p>A GRE tunnel operates at layer 3 of the OSI model and is repsented by IP protocol 47.  The
+main benefit of a GRE tunnel is that you are able to route traffic across disparate networks.
+GRE also supports multicast traffic and supports routing protocols that leverage multicast to
+form neighbor adjacencies.</p>
+<section id="configuration">
+<h3>Configuration<a class="headerlink" href="#configuration" title="Permalink to this heading"></a></h3>
+<p>A basic configuration requires a tunnel source (local-ip), a tunnel destination (remote-ip),
+an encapsulation type (gre), and an address (ipv4/ipv6).  Below is a configuration example
+taken from a VyOS router and a Cisco IOS router.  The main difference between these two
+configurations is that VyOS requires you explicitly configure the encapsulation type.
+The Cisco router defaults to ‘gre ip’ otherwise it would have to be configured as well.</p>
+<p><strong>VyOS Router:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun100 address &#39;10.0.0.1/30&#39;
+set interfaces tunnel tun100 encapsulation &#39;gre&#39;
+set interfaces tunnel tun100 local-ip &#39;198.51.100.2&#39;
+set interfaces tunnel tun100 remote-ip &#39;203.0.113.10&#39;
+</pre></div>
+</div>
+<p><strong>Cisco IOS Router:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>interface Tunnel100
+ip address 10.0.0.2 255.255.255.252
+tunnel source 203.0.113.10
+tunnel destination 198.51.100.2
+</pre></div>
+</div>
+</section>
+<section id="tunnel-keys">
+<h3>Tunnel keys<a class="headerlink" href="#tunnel-keys" title="Permalink to this heading"></a></h3>
+<p>GRE is also the only classic protocol that allows creating multiple tunnels with the same source and destination due to its support for tunnel keys. Despite its name, this feature has nothing to do with security: it’s simply an identifier that allows routers to tell one tunnel from another.</p>
+<p>An example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun0 local-ip 192.0.2.10
+set interfaces tunnel tun0 remote-ip 192.0.2.20
+set interfaces tunnel tun0 address 10.40.50.60/24
+set interfaces tunnel tun0 parameters ip key 10
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun0 local-ip 192.0.2.10
+set interfaces tunnel tun0 remote-ip 192.0.2.20
+set interfaces tunnel tun0 address 172.16.17.18/24
+set interfaces tunnel tun0 parameters ip key 20
+</pre></div>
+</div>
+</section>
+<section id="gre-bridge">
+<h3>GRE-Bridge<a class="headerlink" href="#gre-bridge" title="Permalink to this heading"></a></h3>
+<p>While normal GRE is for layer 3, GRE-Bridge is for layer 2. GRE-Bridge can encapsulate Ethernet frames, thus it can be bridged with other interfaces to create datalink layer segments that span multiple remote sites.</p>
+<p>Layer 2 GRE example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0
+set interfaces tunnel tun0 encapsulation gre-bridge
+set interfaces tunnel tun0 local-ip 192.0.2.10
+set interfaces tunnel tun0 remote-ip 192.0.2.20
+set interfaces tunnel tun0 parameters ip bridge-group bridge br0
+set interfaces ethernet eth1 bridge-group br0
+</pre></div>
+</div>
+<p>As you can see, the bridge-group option for tunnels is in a rather unusual place, different from all other interfaces.</p>
+</section>
+<section id="troubleshooting">
+<h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permalink to this heading"></a></h3>
+<p>GRE is a well defined standard that is common in most networks.  While not inherently difficult
+to configure there are a couple of things to keep in mind to make sure the configuration performs
+as expected.  A common cause for GRE tunnels to fail to come up correctly include ACL or Firewall
+configurations that are discarding IP protocol 47 or blocking your source/desintation traffic.</p>
+<p><strong>1. Confirm IP connectivity between tunnel local-ip and remote-ip:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ ping 203.0.113.10 interface 198.51.100.2 count 4
+PING 203.0.113.10 (203.0.113.10) from 198.51.100.2 : 56(84) bytes of data.
+64 bytes from 203.0.113.10: icmp_seq=1 ttl=254 time=0.807 ms
+64 bytes from 203.0.113.10: icmp_seq=2 ttl=254 time=1.50 ms
+64 bytes from 203.0.113.10: icmp_seq=3 ttl=254 time=0.624 ms
+64 bytes from 203.0.113.10: icmp_seq=4 ttl=254 time=1.41 ms
+
+--- 203.0.113.10 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3007ms
+rtt min/avg/max/mdev = 0.624/1.087/1.509/0.381 ms
+</pre></div>
+</div>
+<p><strong>2. Confirm the link type has been set to GRE:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces tunnel tun100
+tun100@NONE: &lt;POINTOPOINT,NOARP,UP,LOWER_UP&gt; mtu 1476 qdisc noqueue state UNKNOWN group default qlen 1000
+  link/gre 198.51.100.2 peer 203.0.113.10
+  inet 10.0.0.1/30 brd 10.0.0.3 scope global tun100
+     valid_lft forever preferred_lft forever
+  inet6 fe80::5efe:c612:2/64 scope link
+     valid_lft forever preferred_lft forever
+
+  RX:  bytes    packets     errors    dropped    overrun      mcast
+        2183         27          0          0          0          0
+  TX:  bytes    packets     errors    dropped    carrier collisions
+         836          9          0          0          0          0
+</pre></div>
+</div>
+<p><strong>3. Confirm IP connectivity across the tunnel:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ ping 10.0.0.2 interface 10.0.0.1 count 4
+PING 10.0.0.2 (10.0.0.2) from 10.0.0.1 : 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=255 time=1.05 ms
+64 bytes from 10.0.0.2: icmp_seq=2 ttl=255 time=1.88 ms
+64 bytes from 10.0.0.2: icmp_seq=3 ttl=255 time=1.98 ms
+64 bytes from 10.0.0.2: icmp_seq=4 ttl=255 time=1.98 ms
+
+--- 10.0.0.2 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3008ms
+rtt min/avg/max/mdev = 1.055/1.729/1.989/0.395 ms
+</pre></div>
+</div>
+</section>
+</section>
+<section id="virtual-tunnel-interface-vti">
+<h2>Virtual Tunnel Interface (VTI)<a class="headerlink" href="#virtual-tunnel-interface-vti" title="Permalink to this heading"></a></h2>
+<p>Set Virtual Tunnel Interface</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces vti vti0 address 192.168.2.249/30
+set interfaces vti vti0 address 2001:db8:2::249/64
+</pre></div>
+</div>
+<p>Results in:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# show interfaces vti
+vti vti0 {
+    address 192.168.2.249/30
+    address 2001:db8:2::249/64
+    description &quot;Description&quot;
+}
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>When using site-to-site IPsec with VTI interfaces,
+be sure to disable route autoinstall</p>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn ipsec options disable-route-autoinstall
+</pre></div>
+</div>
+<p>More details about the IPsec and VTI issue and option disable-route-autoinstall
+<a class="reference external" href="https://blog.vyos.io/vyos-1-dot-2-0-development-news-in-july">https://blog.vyos.io/vyos-1-dot-2-0-development-news-in-july</a></p>
+<p>The root cause of the problem is that for VTI tunnels to work, their traffic
+selectors have to be set to 0.0.0.0/0 for traffic to match the tunnel, even
+though actual routing decision is made according to netfilter marks. Unless
+route insertion is disabled entirely, StrongSWAN thus mistakenly inserts a
+default route through the VTI peer address, which makes all traffic routed
+to nowhere.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="openvpn.html" class="btn btn-neutral float-left" title="OpenVPN" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="vxlan.html" class="btn btn-neutral float-right" title="VXLAN" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>
