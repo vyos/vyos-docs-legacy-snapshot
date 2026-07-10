@@ -1,0 +1,31 @@
+name: Deploy legacy snapshot worker
+on:
+  workflow_dispatch:
+    inputs:
+      promote:
+        description: "false = candidate only; true = promote to production worker"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: vyos/vyos-documentation, ref: rolling, path: docsrepo }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_DOCS }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          mkdir -p docsrepo/dist/assets && cp -r snapshot/. docsrepo/dist/assets/
+          cd docsrepo/workers && npm ci
+          name="vyos-docs-legacy$( [ '${{ inputs.promote }}' = 'true' ] || echo '-candidate' )"
+          envv="$( [ '${{ inputs.promote }}' = 'true' ] && echo production || echo canary )"
+          npx wrangler deploy --config branch/wrangler.legacy.jsonc \
+            --name "$name" --var DOCS_BUILD_SHA:'${{ github.sha }}' --var DOCS_ENV:"$envv"
