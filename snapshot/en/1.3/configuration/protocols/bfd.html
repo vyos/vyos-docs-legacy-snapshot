@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFD &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="BGP" href="bgp.html" />
+    <link rel="prev" title="Protocols" href="index.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/protocols/bfd.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Protocols</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">BFD</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configure-bfd">Configure BFD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#operational-commands">Operational Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bgp.html">BGP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="igmp.html">Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="isis.html">IS-IS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mpls.html">MPLS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ospf.html">OSPF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rip.html">RIP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rpki.html">RPKI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="static.html#arp">ARP</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vrf/index.html">VRF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Protocols</a></li>
+      <li class="breadcrumb-item active">BFD</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/protocols/bfd.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="admonition error">
+<p class="admonition-title">Call for Contributions</p><p>This section needs improvements, examples and explanations.</p>
+<p>Please take a look at the Contributing Guide for our <a class="reference internal" href="../../documentation.html#documentation"><span class="std std-ref">Documentation</span></a>.</p>
+</div><section id="bfd">
+<span id="routing-bfd"></span><h1>BFD<a class="headerlink" href="#bfd" title="Link to this heading"></a></h1>
+<p><abbr title="Bidirectional Forwarding Detection">BFD</abbr> is described and extended by
+the following RFCs: <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5880.html"><strong>RFC 5880</strong></a>, <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5881.html"><strong>RFC 5881</strong></a> and <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5883.html"><strong>RFC 5883</strong></a>.</p>
+<p>In the age of very fast networks, a second of unreachability may equal millions of lost packets.
+The idea behind BFD is to detect very quickly when a peer is down and take action extremely fast.</p>
+<p>BFD sends lots of small UDP packets very quickly to ensures that the peer is still alive.</p>
+<p>This allows avoiding the timers defined in BGP and OSPF protocol to expires.</p>
+<section id="configure-bfd">
+<h2>Configure BFD<a class="headerlink" href="#configure-bfd" title="Link to this heading"></a></h2>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bfd-peer-address">
+set protocols bfd peer &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bfd-peer-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Set BFD peer IPv4 address or IPv6 address</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bfd-peer-address-echo-mode">
+set protocols bfd peer &lt;address&gt; echo-mode</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bfd-peer-address-echo-mode" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enables the echo transmission mode</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bfd-peer-address-multihop">
+set protocols bfd peer &lt;address&gt; multihop</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bfd-peer-address-multihop" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Allow this BFD peer to not be directly connected</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bfd-peer-address-source-address-address-interface-interface">
+set protocols bfd peer &lt;address&gt; source [address &lt;address&gt; | interface &lt;interface&gt;]</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bfd-peer-address-source-address-address-interface-interface" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Bind listener to specific interface/address, mandatory for IPv6</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bfd-peer-address-interval-echo-interval-10-60000">
+set protocols bfd peer &lt;address&gt; interval echo-interval &lt;10-60000&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bfd-peer-address-interval-echo-interval-10-60000" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>The minimal echo receive transmission interval that this system is
+capable of handling</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bfd-peer-address-interval-multiplier-2-255">
+set protocols bfd peer &lt;address&gt; interval multiplier &lt;2-255&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bfd-peer-address-interval-multiplier-2-255" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Remote transmission interval will be multiplied by this value</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bfd-peer-address-interval-receive-transmit-10-60000">
+set protocols bfd peer &lt;address&gt; interval [receive | transmit] &lt;10-60000&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bfd-peer-address-interval-receive-transmit-10-60000" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Interval in milliseconds</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bfd-peer-address-shutdown">
+set protocols bfd peer &lt;address&gt; shutdown</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bfd-peer-address-shutdown" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable a BFD peer</p>
+</div>
+</div>
+<section id="enable-bfd-in-bgp">
+<h3>Enable BFD in BGP<a class="headerlink" href="#enable-bfd-in-bgp" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bgp-asn-neighbor-address-bfd">
+set protocols bgp &lt;asn&gt; neighbor &lt;address&gt; bfd</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bgp-asn-neighbor-address-bfd" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable BFD on a single BGP neighbor</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-bgp-asn-peer-group-group-bfd">
+set protocols bgp &lt;asn&gt; peer-group &lt;group&gt; bfd</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-bgp-asn-peer-group-group-bfd" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable BFD on a BGP peer group</p>
+</div>
+</div>
+</section>
+<section id="enable-bfd-in-ospf">
+<h3>Enable BFD in OSPF<a class="headerlink" href="#enable-bfd-in-ospf" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-ethernet-interface-ip-ospf-bfd">
+set interfaces ethernet &lt;interface&gt; ip ospf bfd</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-ethernet-interface-ip-ospf-bfd" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable BFD for OSPF on an interface</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-ethernet-interface-ipv6-ospfv3-bfd">
+set interfaces ethernet &lt;interface&gt; ipv6 ospfv3 bfd</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-ethernet-interface-ipv6-ospfv3-bfd" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable BFD for OSPFv3 on an interface</p>
+</div>
+</div>
+</section>
+<section id="enable-bfd-in-isis">
+<h3>Enable BFD in ISIS<a class="headerlink" href="#enable-bfd-in-isis" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-name-interface-interface-bfd">
+set protocols isis &lt;name&gt; interface &lt;interface&gt; bfd</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-name-interface-interface-bfd" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable BFD for ISIS on an interface</p>
+</div>
+</div>
+</section>
+</section>
+<section id="operational-commands">
+<h2>Operational Commands<a class="headerlink" href="#operational-commands" title="Link to this heading"></a></h2>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-protocols-bfd-peer">
+show protocols bfd peer</span>
+<a class="cmdlink" href="#opcmd-show-protocols-bfd-peer" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show all BFD peers</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>BFD Peers:
+     peer 198.51.100.33 vrf default interface eth4.100
+             ID: 4182341893
+             Remote ID: 12678929647
+             Status: up
+             Uptime: 1 month(s), 16 hour(s), 29 minute(s), 38 second(s)
+             Diagnostics: ok
+             Remote diagnostics: ok
+             Local timers:
+                     Receive interval: 300ms
+                     Transmission interval: 300ms
+                     Echo transmission interval: 50ms
+             Remote timers:
+                     Receive interval: 300ms
+                     Transmission interval: 300ms
+                     Echo transmission interval: 0ms
+
+     peer 198.51.100.55 vrf default interface eth4.101
+             ID: 4618932327
+             Remote ID: 3312345688
+             Status: up
+             Uptime: 20 hour(s), 16 minute(s), 19 second(s)
+             Diagnostics: ok
+             Remote diagnostics: ok
+             Local timers:
+                     Receive interval: 300ms
+                     Transmission interval: 300ms
+                     Echo transmission interval: 50ms
+             Remote timers:
+                     Receive interval: 300ms
+                     Transmission interval: 300ms
+                     Echo transmission interval: 0ms
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Protocols" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bgp.html" class="btn btn-neutral float-right" title="BGP" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuration mode &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Configuration Guide" href="../configuration/index.html" />
+    <link rel="prev" title="Operational mode" href="operationmode.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/commandtree/configmode.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Command tree</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="operationmode.html">Operational mode</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Configuration mode</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#confirm">Confirm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#comment">Comment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#commit">Commit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#commit-confirm">Commit-confirm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#compare">Compare</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#copy">Copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#delete">Delete</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#discard">Discard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#edit">Edit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exit">Exit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load">Load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#loadkey">Loadkey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#merge">Merge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rename">Rename</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rollback">Rollback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run">Run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#save">Save</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#set">Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show">Show</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Command tree</a></li>
+      <li class="breadcrumb-item active">Configuration mode</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/commandtree/configmode.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="configuration-mode">
+<span id="commandtree-configmode"></span><h1>Configuration mode<a class="headerlink" href="#configuration-mode" title="Permalink to this heading"></a></h1>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>confirm           Confirm prior commit-confirm
+comment           Add comment to this configuration element
+commit            Commit the current set of changes
+commit-confirm    Commit the current set of changes with &#39;confirm&#39; required
+compare           Compare configuration revisions
+copy              Copy a configuration element
+delete            Delete a configuration element
+discard           Discard uncommitted changes
+edit              Edit a sub-element
+exit              Exit from this configuration level
+load              Load configuration from a file and replace running configuration
+loadkey           Load user SSH key from a file
+merge             Load configuration from a file and merge running configuration
+rename            Rename a configuration element
+rollback          Rollback to a prior config revision (requires reboot)
+run               Run an operational-mode command
+save              Save configuration to a file
+set               Set the value of a parameter or create a new element
+show              Show the configuration (default values may be suppressed)
+</pre></div>
+</div>
+<section id="confirm">
+<h2>Confirm<a class="headerlink" href="#confirm" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">confirm</span></code> command confirms the prior <code class="docutils literal notranslate"><span class="pre">commit-confirm</span></code>.</p>
+</section>
+<section id="comment">
+<h2>Comment<a class="headerlink" href="#comment" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">comment</span></code> command allow you to insert a comment above the current
+configuration section.
+The command cannot be used at the top of the configuration hierarchy, only on
+subsections. Comments need to be commited, just like other config changes.</p>
+<p>To add a comment to a section, while being already at the proper section level:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit &lt;section&gt;]
+vyos@vyos# comment &quot;Type Comment Here&quot;
+</pre></div>
+</div>
+<p>To add a comment directly to a section, from the top or a higher section:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# comment &lt;section&gt; &quot;Type Comment Here&quot;
+</pre></div>
+</div>
+<p>To remove a comment, add a blank comment to overwrite:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit &lt;section&gt;]
+vyos@vyos# comment &quot;&quot;
+</pre></div>
+</div>
+<section id="examples">
+<h3>Examples<a class="headerlink" href="#examples" title="Permalink to this heading"></a></h3>
+<p>To add a comment to the “interfaces” section:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# edit interfaces
+[edit interfaces]
+vyos@vyos# comment &quot;Here is a comment&quot;
+[edit interfaces]
+vyos@vyos# commit
+</pre></div>
+</div>
+<p>The comment would then appear like this:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# show
+ /* Here is a comment */
+  interfaces {
+      ethernet eth0 {
+  [...]
+</pre></div>
+</div>
+<p>An important thing to note is that since the comment is added on top of the
+section, it will not appear if the <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">&lt;section&gt;</span></code> command is used. With the
+above example, the <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">interfaces</span></code> command would return starting after the
+“interfaces {” line, hiding the comment:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# show interfaces
+ ethernet eth0 {
+[...]
+</pre></div>
+</div>
+<p>To add a comment to the interfaces section from the top:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# comment interfaces &quot;test&quot;
+</pre></div>
+</div>
+<p>The comment can be added to any node that already exists, even if it’s multiple
+levels lower:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# comment interfaces ethernet eth0 vif 222 address &quot;Far down comment&quot;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="commit">
+<h2>Commit<a class="headerlink" href="#commit" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">commit</span></code> command commits the proposed changes to the configuration file.
+Every changes done in the configuration session is only applied when the
+configuration is committed. To view the changes that will be applied, use the
+show command.
+To discard the changes without committing, use the <code class="docutils literal notranslate"><span class="pre">discard</span></code> command. The
+<code class="docutils literal notranslate"><span class="pre">commit</span></code> command doesn’t save the configuration, you need to manually use the
+<code class="docutils literal notranslate"><span class="pre">save</span></code> command.</p>
+<p>The confirm keyword can be added, see <code class="docutils literal notranslate"><span class="pre">commit-confirm</span></code>. A comment can be
+entered, it will appear in the commit log.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# commit
+Possible completions:
+  &lt;Enter&gt;       Commit working configuration
+  comment       Comment for commit log
+</pre></div>
+</div>
+</section>
+<section id="commit-confirm">
+<h2>Commit-confirm<a class="headerlink" href="#commit-confirm" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">commit-confirm</span></code> command commits the proposed changes to the
+configuration file and starts a timer.
+If the <code class="docutils literal notranslate"><span class="pre">confirm</span></code> command is not entered before the timer expiration, the
+configuration will be rolled back and VyOS will reboot.
+The default timer value is 10 minutes, but a custom value can be entered.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# commit-confirm
+Possible completions:
+  &lt;Enter&gt;       Commit, rollback/reboot in 10 minutes if no confirm
+  &lt;N&gt;           Commit, rollback/reboot in N minutes if no confirm
+  comment       Comment for commit log
+</pre></div>
+</div>
+</section>
+<section id="compare">
+<h2>Compare<a class="headerlink" href="#compare" title="Permalink to this heading"></a></h2>
+<p>VyOS maintains backups of previous configurations. To compare configuration
+revisions in configuration mode, use the compare command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# compare
+Possible completions:
+  &lt;Enter&gt;     Compare working &amp; active configurations
+  saved               Compare working &amp; saved configurations
+  &lt;N&gt;         Compare working with revision N
+  &lt;N&gt; &lt;M&gt;     Compare revision N with M
+
+  Revisions:
+    0 2019-03-20 20:57:22 root by boot-config-loader
+    1 2019-03-15 20:00:04 root by boot-config-loader
+    2 2019-03-05 01:58:39 vyos by cli
+    3 2019-03-05 01:54:59 vyos by cli
+    4 2019-03-05 01:53:08 vyos by cli
+    5 2019-03-05 01:52:21 vyos by cli
+    6 2019-02-24 21:01:24 root by boot-config-loader
+    7 2019-02-21 22:00:12 vyos by cli
+    8 2019-02-21 21:56:49 vyos by cli
+</pre></div>
+</div>
+</section>
+<section id="copy">
+<h2>Copy<a class="headerlink" href="#copy" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">copy</span></code> command allows you to copy a configuration object.</p>
+<p>Copy the configuration entries from a firewall name WAN rule 1 to rule 2.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit firewall name WAN]
+vyos@vyos# show
+ rule 1 {
+     action accept
+     source {
+         address 10.1.0.0/24
+     }
+ }
+[edit firewall name WAN]
+vyos@vyos# copy rule 1 to rule 2
+[edit firewall name WAN]
+vyos@vyos# show
+ rule 1 {
+     action accept
+     source {
+         address 10.1.0.0/24
+     }
+ }
++rule 2 {
++    action accept
++    source {
++        address 10.1.0.0/24
++    }
++}
+</pre></div>
+</div>
+</section>
+<section id="delete">
+<h2>Delete<a class="headerlink" href="#delete" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">delete</span></code> command is to delete a configuration entry.</p>
+<p>This example deletes the whole <code class="docutils literal notranslate"><span class="pre">service</span> <span class="pre">tftp-server</span></code> section.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete service tftp-server
+</pre></div>
+</div>
+</section>
+<section id="discard">
+<h2>Discard<a class="headerlink" href="#discard" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">discard</span></code> command removes all pending configuration changes.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# discard
+
+  Changes have been discarded
+</pre></div>
+</div>
+</section>
+<section id="edit">
+<h2>Edit<a class="headerlink" href="#edit" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">edit</span></code> command allows you to navigate down into the configuration tree.
+To get back to an upper level, use the <code class="docutils literal notranslate"><span class="pre">up</span></code> command or use the <code class="docutils literal notranslate"><span class="pre">top</span></code>
+command to get back to the upper most level.
+The <code class="docutils literal notranslate"><span class="pre">[edit]</span></code> text displays where the user is located in the configuration
+tree.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# edit interfaces
+[edit interfaces]
+vyos@vyos# edit ethernet eth0
+[edit interfaces ethernet eth0]
+</pre></div>
+</div>
+</section>
+<section id="exit">
+<h2>Exit<a class="headerlink" href="#exit" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">exit</span></code> command exits the current configuration mode. If the current
+configuration level isn’t the top-most, then the configuration level is put
+back to the top-most level.
+If the configuration level is at the top-most level, then it exits the
+configuration mode and returns to operational mode.
+The <code class="docutils literal notranslate"><span class="pre">exit</span></code> command cannot be used if uncommitted changes exists in the
+configuration file. To exit with uncommitted changes, you either need to use
+the <code class="docutils literal notranslate"><span class="pre">exit</span> <span class="pre">discard</span></code> command or you need to commit the changes before exiting.
+The <code class="docutils literal notranslate"><span class="pre">exit</span></code> command doesn’t save the configuration, only the <code class="docutils literal notranslate"><span class="pre">save</span></code> command
+does. A warning will be given when exiting with unsaved changes. Using the
+<code class="docutils literal notranslate"><span class="pre">exit</span></code> command in operational mode will logout the session.</p>
+<p>Exiting from a configuration level:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit interfaces ethernet eth0]
+vyos@vyos# exit
+[edit]
+vyos@vyos#
+</pre></div>
+</div>
+<p>Exiting from configuration mode:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# exit
+exit
+vyos@vyos:~$
+</pre></div>
+</div>
+<p>Exiting from operational mode:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ exit
+logout
+</pre></div>
+</div>
+<p>Error message when trying to exit with uncommitted changes:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# exit
+Cannot exit: configuration modified.
+Use &#39;exit discard&#39; to discard the changes and exit.
+[edit]
+vyos@vyos#
+</pre></div>
+</div>
+<p>Warning message when exiting with unsaved changes:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# exit
+Warning: configuration changes have not been saved.
+exit
+vyos@vyos:~$
+</pre></div>
+</div>
+</section>
+<section id="load">
+<h2>Load<a class="headerlink" href="#load" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">load</span></code> command loads a configuration from a local or remote file. You have
+to use <code class="docutils literal notranslate"><span class="pre">commit</span></code> to make the changes active</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;Enter&gt;                               Load from system config file
+&lt;file&gt;                                Load from file on local machine
+scp://&lt;user&gt;:&lt;passwd&gt;@&lt;host&gt;/&lt;file&gt;   Load from file on remote machine
+sftp://&lt;user&gt;:&lt;passwd&gt;@&lt;host&gt;/&lt;file&gt;  Load from file on remote machine
+ftp://&lt;user&gt;:&lt;passwd&gt;@&lt;host&gt;/&lt;file&gt;   Load from file on remote machine
+http://&lt;host&gt;/&lt;file&gt;                  Load from file on remote machine
+https://&lt;host&gt;/&lt;file&gt;                 Load from file on remote machine
+tftp://&lt;host&gt;/&lt;file&gt;                  Load from file on remote machine
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# load
+Loading configuration from &#39;/config/config.boot&#39;...
+
+Load complete.  Use &#39;commit&#39; to make changes active.
+</pre></div>
+</div>
+</section>
+<section id="loadkey">
+<h2>Loadkey<a class="headerlink" href="#loadkey" title="Permalink to this heading"></a></h2>
+<p>Copies the content of a public key to the ~/.ssh/authorized_keys file.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>loadkey &lt;username&gt; [tab]
+
+&lt;file&gt;                      Load from file on local machine
+scp://&lt;user&gt;@&lt;host&gt;/&lt;file&gt;  Load from file on remote machine
+sftp://&lt;user&gt;@&lt;host&gt;/&lt;file&gt; Load from file on remote machine
+ftp://&lt;user&gt;@&lt;host&gt;/&lt;file&gt;  Load from file on remote machine
+http://&lt;host&gt;/&lt;file&gt;        Load from file on remote machine
+tftp://&lt;host&gt;/&lt;file&gt;        Load from file on remote machine
+</pre></div>
+</div>
+</section>
+<section id="merge">
+<h2>Merge<a class="headerlink" href="#merge" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">merge</span></code> command merges the config from a local or remote file with the
+running config.</p>
+<p>In the below example exists a <code class="docutils literal notranslate"><span class="pre">default-firewall.config</span></code> file with some common
+firewall rules you saved earlier.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# show firewall
+Configuration under specified path is empty
+[edit]
+vyos@vyos# merge default-firewall.config
+Loading configuration from &#39;/config/default-firewall.config&#39;...
+
+Merge complete.  Use &#39;commit&#39; to make changes active.
+[edit]
+vyos@vyos#
+
+vyos@vyos# show firewall
++all-ping enable
++broadcast-ping disable
++config-trap disable
++ipv6-receive-redirects disable
++ipv6-src-route disable
++ip-src-route disable
++log-martians enable
++name WAN {
++    default-action drop
++    rule 1 {
++        action accept
++        source {
++            address 10.1.0.0/24
++        }
++    }
++    rule 2 {
++        action accept
++        source {
++            address 10.1.0.0/24
++        }
+......
+</pre></div>
+</div>
+</section>
+<section id="rename">
+<h2>Rename<a class="headerlink" href="#rename" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">rename</span></code> command allows you to rename or move a configuration object.</p>
+<p>See here how to move the configuration entries from vlanid 3 to 2</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit interfaces ethernet eth1]
+vyos@vyos# show
+ duplex auto
+ hw-id 08:00:27:81:c6:59
+ smp-affinity auto
+ speed auto
+ vif 3 {
+     address 10.4.4.4/32
+ }
+[edit interfaces ethernet eth1]
+vyos@vyos# rename vif 3 to vif 2
+[edit interfaces ethernet eth1]
+vyos@vyos# show
+ duplex auto
+ hw-id 08:00:27:81:c6:59
+ smp-affinity auto
+ speed auto
++vif 2 {
++    address 10.4.4.4/32
++}
+-vif 3 {
+-    address 10.4.4.4/32
+-}
+[edit interfaces ethernet eth1]
+vyos@vyos#
+</pre></div>
+</div>
+</section>
+<section id="rollback">
+<h2>Rollback<a class="headerlink" href="#rollback" title="Permalink to this heading"></a></h2>
+<p>You can <code class="docutils literal notranslate"><span class="pre">rollback</span></code> configuration using the rollback command, however this
+command will currently trigger a system reboot.
+Use the compare command to verify the configuration you want to rollback to.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# compare 1
+[edit system]
+&gt;host-name vyos-1
+[edit]
+vyos@vyos# rollback 1
+Proceed with reboot? [confirm][y]
+
+Broadcast message from root@vyos-1 (pts/0) (Tue Dec 17 21:07:45 2018):
+
+The system is going down for reboot NOW!
+[edit]
+vyos@vyos#
+</pre></div>
+</div>
+</section>
+<section id="run">
+<h2>Run<a class="headerlink" href="#run" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">run</span></code> command allows you to execute any operational mode commands without
+exiting the configuration session.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# run show interfaces
+Codes: S - State, L - Link, u - Up, D - Down, A - Admin Down
+Interface        IP Address                        S/L  Description
+---------        ----------                        ---  -----------
+eth0             10.1.1.1/24                        u/u
+</pre></div>
+</div>
+</section>
+<section id="save">
+<h2>Save<a class="headerlink" href="#save" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">save</span></code> command saves the current configuration to non-volatile storage.
+VyOS also supports saving and loading configuration remotely using SCP, FTP, or
+TFTP.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;Enter&gt;                               Save to system config file
+&lt;file&gt;                                Save to file on local machine
+scp://&lt;user&gt;:&lt;passwd&gt;@&lt;host&gt;/&lt;file&gt;   Save to file on remote machine
+sftp://&lt;user&gt;:&lt;passwd&gt;@&lt;host&gt;/&lt;file&gt;  Save to file on remote machine
+ftp://&lt;user&gt;:&lt;passwd&gt;@&lt;host&gt;/&lt;file&gt;   Save to file on remote machine
+tftp://&lt;host&gt;/&lt;file&gt;                  Save to file on remote machine
+</pre></div>
+</div>
+</section>
+<section id="set">
+<h2>Set<a class="headerlink" href="#set" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">set</span></code> command creates all configuration entries</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# set protocols static route 0.0.0.0/0 next-hop 192.168.1.1
+</pre></div>
+</div>
+</section>
+<section id="show">
+<h2>Show<a class="headerlink" href="#show" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">show</span></code> command in the configuration mode displays the configuration and
+shows the uncommitted changes.</p>
+<p>Shows the whole config, the address and description of eth1 is moving to vlan 2
+if you commit the changes.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[edit]
+vyos@vyos# show
+ interfaces {
+     dummy dum0 {
+         address 10.3.3.3/24
+     }
+     ethernet eth0 {
+         address dhcp
+         duplex auto
+         hw-id 08:00:27:2b:c0:0b
+         smp-affinity auto
+         speed auto
+     }
+     ethernet eth1 {
+-        address 10.1.1.1/32
+-        description &quot;MGMT Interface&quot;
+         duplex auto
+         hw-id 08:00:27:81:c6:59
+         smp-affinity auto
+         speed auto
++        vif 2 {
++            address 10.1.1.1/32
++            description &quot;MGMT Interface&quot;
++        }
+     }
+     loopback lo {
+     }
+ }
+ service {
+     ssh {
+         port 22
+......
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="operationmode.html" class="btn btn-neutral float-left" title="Operational mode" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../configuration/index.html" class="btn btn-neutral float-right" title="Configuration Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

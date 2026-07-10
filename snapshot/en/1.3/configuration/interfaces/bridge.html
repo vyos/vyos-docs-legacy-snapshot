@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="Dummy" href="dummy.html" />
+    <link rel="prev" title="Bond / Link Aggregation" href="bonding.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/interfaces/bridge.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bonding.html">Bond / Link Aggregation</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Bridge</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dummy.html">Dummy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html">Ethernet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="geneve.html">GENEVE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="l2tpv3.html">L2TPv3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loopback.html">Loopback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="macsec.html">MACsec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="openvpn.html">OpenVPN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pppoe.html">PPPoE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pseudo-ethernet.html">MACVLAN - Pseudo Ethernet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tunnel.html">Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vti.html">VTI - Virtual Tunnel Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vxlan.html">VXLAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireguard.html">WireGuard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireless.html">WLAN/WIFI - Wireless LAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wwan.html">WWAN - Wireless Wide-Area-Network</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vrf/index.html">VRF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Interfaces</a></li>
+      <li class="breadcrumb-item active">Bridge</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/interfaces/bridge.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bridge">
+<span id="bridge-interface"></span><h1>Bridge<a class="headerlink" href="#bridge" title="Link to this heading"></a></h1>
+<p>A Bridge is a way to connect two Ethernet segments together in a
+protocol independent way. Packets are forwarded based on Ethernet
+address, rather than IP address (like a router). Since forwarding is
+done at Layer 2, all protocols can go transparently through a bridge.
+The Linux bridge code implements a subset of the ANSI/IEEE 802.1d
+standard.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Spanning Tree Protocol is not enabled by default in VyOS.
+<a class="reference internal" href="#stp"><span class="std std-ref">STP Parameter</span></a> can be easily enabled if needed.</p>
+</div>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<section id="common-interface-configuration">
+<h3>Common interface configuration<a class="headerlink" href="#common-interface-configuration" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-address-address-dhcp-dhcpv6">
+set interfaces bridge &lt;interface&gt; address &lt;address | dhcp |  dhcpv6&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-address-address-dhcp-dhcpv6" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure interface <cite>&lt;interface&gt;</cite> with one or more interface addresses.</p>
+<ul class="simple">
+<li><p><strong>address</strong> can be specified multiple times as IPv4 and/or IPv6
+address, e.g. 192.0.2.1/24 and/or 2001:db8::1/64</p></li>
+<li><p><strong>dhcp</strong> interface address is received by DHCP from a DHCP server
+on this segment.</p></li>
+<li><p><strong>dhcpv6</strong> interface address is received by DHCPv6 from a DHCPv6
+server on this segment.</p></li>
+</ul>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 address 192.0.2.1/24
+set interfaces bridge br0 address 2001:db8::1/64
+set interfaces bridge br0 address dhcp
+set interfaces bridge br0 address dhcpv6
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-description-description">
+set interfaces bridge &lt;interface&gt; description &lt;description&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-description-description" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Set a human readable, descriptive alias for this connection. Alias is used by
+e.g. the <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">interfaces</span></code> command or SNMP based monitoring tools.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 description &#39;This is an awesome interface running on VyOS&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-disable">
+set interfaces bridge &lt;interface&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable given <cite>&lt;interface&gt;</cite>. It will be placed in administratively down
+(<code class="docutils literal notranslate"><span class="pre">A/D</span></code>) state.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 disable
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-disable-flow-control">
+set interfaces bridge &lt;interface&gt;  disable-flow-control</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-disable-flow-control" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Ethernet flow control is a mechanism for temporarily stopping the transmission
+of data on Ethernet family computer networks. The goal of this mechanism is to
+ensure zero packet loss in the presence of network congestion.</p>
+<p>The first flow control mechanism, the pause frame, was defined by the IEEE
+802.3x standard.</p>
+<p>A sending station (computer or network switch) may be transmitting data faster
+than the other end of the link can accept it. Using flow control, the
+receiving station can signal the sender requesting suspension of
+transmissions until the receiver catches up.</p>
+<p>Use this command to disable the generation of Ethernet flow control (pause
+frames).</p>
+<blockquote>
+<div><p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 disable-flow-control
+</pre></div>
+</div>
+</div></blockquote>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-disable-link-detect">
+set interfaces bridge &lt;interface&gt; disable-link-detect</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-disable-link-detect" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to direct an interface to not detect any physical state
+changes on a link, for example, when the cable is unplugged.</p>
+<p>Default is to detects physical link state changes.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 disable-link-detect
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-mac-xx-xx-xx-xx-xx-xx">
+set interfaces bridge &lt;interface&gt; mac &lt;xx:xx:xx:xx:xx:xx&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-mac-xx-xx-xx-xx-xx-xx" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure user defined <abbr title="Media Access Control">MAC</abbr> address on given
+<cite>&lt;interface&gt;</cite>.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 mac &#39;00:01:02:03:04:05&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-mtu-mtu">
+set interfaces bridge &lt;interface&gt; mtu &lt;mtu&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-mtu-mtu" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure <abbr title="Maximum Transmission Unit">MTU</abbr> on given <cite>&lt;interface&gt;</cite>. It
+is the size (in bytes) of the largest ethernet frame sent on this link.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 mtu 9000
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ip-arp-cache-timeout">
+set interfaces bridge &lt;interface&gt; ip arp-cache-timeout</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ip-arp-cache-timeout" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Once a neighbor has been found, the entry is considered to be valid for at
+least for this specifc time. An entry’s validity will be extended if it
+receives positive feedback from higher level protocols.</p>
+<p>This defaults to 30 seconds.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ip arp-cache-timeout 180
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ip-disable-arp-filter">
+set interfaces bridge &lt;interface&gt; ip disable-arp-filter</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ip-disable-arp-filter" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>If set the kernel can respond to arp requests with addresses from other
+interfaces. This may seem wrong but it usually makes sense, because it
+increases the chance of successful communication. IP addresses are owned by
+the complete host on Linux, not by particular interfaces. Only for more
+complex setups like load-balancing, does this behaviour cause problems.</p>
+<p>If not set (default) allows you to have multiple network interfaces on the
+same subnet, and have the ARPs for each interface be answered based on whether
+or not the kernel would route a packet from the ARP’d IP out that interface
+(therefore you must use source based routing for this to work).</p>
+<p>In other words it allows control of which cards (usually 1) will respond to an
+arp request.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ip disable-arp-filter
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ip-disable-forwarding">
+set interfaces bridge &lt;interface&gt; ip disable-forwarding</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ip-disable-forwarding" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure interface-specific Host/Router behaviour. If set, the interface will
+switch to host mode and IPv6 forwarding will be disabled on this interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ip disable-forwarding
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ip-enable-arp-accept">
+set interfaces bridge &lt;interface&gt; ip enable-arp-accept</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ip-enable-arp-accept" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Define behavior for gratuitous ARP frames who’s IP is not already present in
+the ARP table. If configured create new entries in the ARP table.</p>
+<p>Both replies and requests type gratuitous arp will trigger the ARP table to be
+updated, if this setting is on.</p>
+<p>If the ARP table already contains the IP address of the gratuitous arp frame,
+the arp table will be updated regardless if this setting is on or off.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ip enable-arp-accept
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ip-enable-arp-announce">
+set interfaces bridge &lt;interface&gt; ip enable-arp-announce</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ip-enable-arp-announce" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Define different restriction levels for announcing the local source IP address
+from IP packets in ARP requests sent on interface.</p>
+<p>Use any local address, configured on any interface if this is not set.</p>
+<p>If configured, try to avoid local addresses that are not in the target’s
+subnet for this interface. This mode is useful when target hosts reachable via
+this interface require the source IP address in ARP requests to be part of
+their logical network configured on the receiving interface. When we generate
+the request we will check all our subnets that include the target IP and will
+preserve the source address if it is from such subnet. If there is no such
+subnet we select source address according to the rules for level 2.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ip enable-arp-announce
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ip-enable-arp-ignore">
+set interfaces bridge &lt;interface&gt; ip enable-arp-ignore</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ip-enable-arp-ignore" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Define different modes for sending replies in response to received ARP
+requests that resolve local target IP addresses:</p>
+<p>If configured, reply only if the target IP address is local address configured
+on the incoming interface.</p>
+<p>If this option is unset (default), reply for any local target IP address,
+configured on any interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ip enable-arp-ignore
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ip-enable-proxy-arp">
+set interfaces bridge &lt;interface&gt; ip enable-proxy-arp</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ip-enable-proxy-arp" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to enable proxy Address Resolution Protocol (ARP) on this
+interface. Proxy ARP allows an Ethernet interface to respond with its own
+<abbr title="Media Access Control">MAC</abbr> address to ARP requests for destination IP
+addresses on subnets attached to other interfaces on the system. Subsequent
+packets sent to those destination IP addresses are forwarded appropriately by
+the system.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ip enable-proxy-arp
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ip-proxy-arp-pvlan">
+set interfaces bridge &lt;interface&gt; ip proxy-arp-pvlan</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ip-proxy-arp-pvlan" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Private VLAN proxy arp. Basically allow proxy arp replies back to the same
+interface (from which the ARP request/solicitation was received).</p>
+<p>This is done to support (ethernet) switch features, like <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3069.html"><strong>RFC 3069</strong></a>, where
+the individual ports are NOT allowed to communicate with each other, but they
+are allowed to talk to the upstream router. As described in <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3069.html"><strong>RFC 3069</strong></a>, it is
+possible to allow these hosts to communicate through the upstream router by
+proxy_arp’ing.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Don’t need to be used together with proxy_arp.</p>
+</div>
+<p>This technology is known by different names:</p>
+<ul class="simple">
+<li><p>In <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3069.html"><strong>RFC 3069</strong></a> it is called VLAN Aggregation</p></li>
+<li><p>Cisco and Allied Telesyn call it Private VLAN</p></li>
+<li><p>Hewlett-Packard call it Source-Port filtering or port-isolation</p></li>
+<li><p>Ericsson call it MAC-Forced Forwarding (RFC Draft)</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ip-source-validation-strict-loose-disable">
+set interfaces bridge &lt;interface&gt; ip source-validation &lt;strict | loose | disable&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ip-source-validation-strict-loose-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable policy for source validation by reversed path, as specified in
+<span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3704.html"><strong>RFC 3704</strong></a>. Current recommended practice in <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3704.html"><strong>RFC 3704</strong></a> is to enable strict
+mode to prevent IP spoofing from DDos attacks. If using asymmetric routing
+or other complicated routing, then loose mode is recommended.</p>
+<ul class="simple">
+<li><p>strict: Each incoming packet is tested against the FIB and if the interface
+is not the best reverse path the packet check will fail. By default failed
+packets are discarded.</p></li>
+<li><p>loose: Each incoming packet’s source address is also tested against the FIB
+and if the source address is not reachable via any interface the packet
+check will fail.</p></li>
+<li><p>disable: No source validation</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ipv6-address-autoconf">
+set interfaces bridge &lt;interface&gt; ipv6 address autoconf</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ipv6-address-autoconf" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><abbr title="Stateless Address Autoconfiguration">SLAAC</abbr> <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4862.html"><strong>RFC 4862</strong></a>. IPv6 hosts
+can configure themselves automatically when connected to an IPv6 network using
+the Neighbor Discovery Protocol via <abbr title="Internet Control Message Protocol version 6">ICMPv6</abbr> router discovery messages. When first connected to a
+network, a host sends a link-local router solicitation multicast request for
+its configuration parameters; routers respond to such a request with a router
+advertisement packet that contains Internet Layer configuration parameters.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method automatically disables IPv6 traffic forwarding on the
+interface in question.</p>
+</div>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ipv6 address autoconf
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ipv6-address-eui64-prefix">
+set interfaces bridge &lt;interface&gt; ipv6 address eui64 &lt;prefix&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ipv6-address-eui64-prefix" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><abbr title="64-Bit Extended Unique Identifier">EUI-64</abbr> as specified in
+<span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4291.html"><strong>RFC 4291</strong></a> allows a host to assign iteslf a unique 64-Bit IPv6 address.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ipv6 address eui64 2001:db8:beef::/64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ipv6-address-no-default-link-local">
+set interfaces bridge &lt;interface&gt; ipv6 address no-default-link-local</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ipv6-address-no-default-link-local" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Do not assign a link-local IPv6 address to this interface.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ipv6 address no-default-link-local
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-ipv6-disable-forwarding">
+set interfaces bridge &lt;interface&gt; ipv6 disable-forwarding</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-ipv6-disable-forwarding" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure interface-specific Host/Router behaviour. If set, the interface will
+switch to host mode and IPv6 forwarding will be disabled on this interface.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 ipv6 disable-forwarding
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vrf-vrf">
+set interfaces bridge &lt;interface&gt; vrf &lt;vrf&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vrf-vrf" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Place interface in given VRF instance.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>There is an entire chapter about how to configure a <a class="reference internal" href="../vrf/index.html#vrf"><span class="std std-ref">VRF</span></a>,
+please check this for additional information.</p>
+</div>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vrf red
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>DHCP(v6)</strong></p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcp-options-client-id-description">
+set interfaces bridge &lt;interface&gt; dhcp-options client-id &lt;description&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcp-options-client-id-description" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2131.html"><strong>RFC 2131</strong></a> states: The client MAY choose to explicitly provide the identifier
+through the ‘client identifier’ option. If the client supplies a ‘client
+identifier’, the client MUST use the same ‘client identifier’ in all
+subsequent messages, and the server MUST use that identifier to identify the
+client.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcp-options client-id &#39;foo-bar&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcp-options-host-name-hostname">
+set interfaces bridge &lt;interface&gt; dhcp-options host-name &lt;hostname&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcp-options-host-name-hostname" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Instead of sending the real system hostname to the DHCP server, overwrite the
+host-name with this given-value.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcp-options host-name &#39;VyOS&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcp-options-vendor-class-id-vendor-id">
+set interfaces bridge &lt;interface&gt; dhcp-options vendor-class-id &lt;vendor-id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcp-options-vendor-class-id-vendor-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>The vendor-class-id option can be used to request a specific class of vendor
+options from the server.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcp-options vendor-class-id &#39;VyOS&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcp-options-no-default-route">
+set interfaces bridge &lt;interface&gt; dhcp-options no-default-route</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcp-options-no-default-route" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Only request an address from the DHCP server but do not request a default
+gateway.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcp-options no-default-route
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-duid-duid">
+set interfaces bridge &lt;interface&gt; dhcpv6-options duid &lt;duid&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-duid-duid" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>The DHCP unique identifier (DUID) is used by a client to get an IP address
+from a DHCPv6 server. It has a 2-byte DUID type field, and a variable-length
+identifier field up to 128 bytes. Its actual length depends on its type. The
+server compares the DUID with its database and delivers configuration data
+(address, lease times, DNS servers, etc.) to the client.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 duid &#39;0e:00:00:01:00:01:27:71:db:f0:00:50:56:bf:c5:6d&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-parameters-only">
+set interfaces bridge &lt;interface&gt; dhcpv6-options parameters-only</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-parameters-only" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This statement specifies dhcp6c to only exchange informational configuration
+parameters with servers. A list of DNS server addresses is an example of such
+parameters. This statement is useful when the client does not need stateful
+configuration parameters such as IPv6 addresses or prefixes.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcpv6-options parameters-only
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-rapid-commit">
+set interfaces bridge &lt;interface&gt; dhcpv6-options rapid-commit</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-rapid-commit" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>When rapid-commit is specified, dhcp6c will include a rapid-commit option in
+solicit messages and wait for an immediate reply instead of advertisements.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcpv6-options rapid-commit
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-temporary">
+set interfaces bridge &lt;interface&gt; dhcpv6-options temporary</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-temporary" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Request only a temporary address and not form an IA_NA (Identity Association
+for Non-temporary Addresses) partnership.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcpv6-options temporary
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>DHCPv6 Prefix Delegation (PD)</strong></p>
+<p>VyOS 1.3 (equuleus) supports DHCPv6-PD (<span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3633.html"><strong>RFC 3633</strong></a>). DHCPv6 Prefix Delegation
+is supported by most ISPs who provide native IPv6 for consumers on fixed
+networks.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-pd-id-length-length">
+set interfaces bridge &lt;interface&gt; dhcpv6-options pd &lt;id&gt; length &lt;length&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-pd-id-length-length" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Some ISPs by default only delegate a /64 prefix. To request for a specific
+prefix size use this option to request for a bigger delegation for this pd
+<cite>&lt;id&gt;</cite>. This value is in the range from 32 - 64 so you could request up to a
+/32 prefix (if your ISP allows this) down to a /64 delegation.</p>
+<p>The default value corresponds to 64.</p>
+<p>To request a /56 prefix from your ISP use:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcpv6-options pd 0 length 56
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-pd-id-interface-delegatee-address-address">
+set interfaces bridge &lt;interface&gt; dhcpv6-options pd &lt;id&gt; interface &lt;delegatee&gt; address &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-pd-id-interface-delegatee-address-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specify the interface address used locally on the interfcae where the prefix
+has been delegated to. ID must be a decimal integer.</p>
+<p>It will be combined with the delegated prefix and the sla-id to form a
+complete interface address. The default is to use the EUI-64 address of the
+interface.</p>
+<p>Example: Delegate a /64 prefix to interface eth8 which will use a local
+address on this router of <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;::ffff</span></code>, as the address 65534 will
+correspond to <code class="docutils literal notranslate"><span class="pre">ffff</span></code> in hexadecimal notation.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcpv6-options pd 0 interface eth8 address 65534
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-pd-id-interface-delegatee-sla-id-id">
+set interfaces bridge &lt;interface&gt; dhcpv6-options pd &lt;id&gt; interface &lt;delegatee&gt; sla-id &lt;id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-dhcpv6-options-pd-id-interface-delegatee-sla-id-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specify the identifier value of the site-level aggregator (SLA) on the
+interface. ID must be a decimal number greater then 0 which fits in the
+length of SLA IDs (see below).</p>
+<p>Example: If ID is 1 and the client is delegated an IPv6 prefix
+2001:db8:ffff::/48, dhcp6c will combine the two values into a single IPv6
+prefix, 2001:db8:ffff:1::/64, and will configure the prefix on the specified
+interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 dhcpv6-options pd 0 interface eth8 sla-id 1
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="member-interfaces">
+<h3>Member Interfaces<a class="headerlink" href="#member-interfaces" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-member-interface-member">
+set interfaces bridge &lt;interface&gt; member interface &lt;member&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-member-interface-member" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Assign <cite>&lt;member&gt;</cite> interface to bridge <cite>&lt;interface&gt;</cite>. A completion
+helper will help you with all allowed interfaces which can be
+bridged. This includes <a class="reference internal" href="ethernet.html#ethernet-interface"><span class="std std-ref">Ethernet</span></a>,
+<a class="reference internal" href="bonding.html#bond-interface"><span class="std std-ref">Bond / Link Aggregation</span></a>, <a class="reference internal" href="l2tpv3.html#l2tpv3-interface"><span class="std std-ref">L2TPv3</span></a>, <a class="reference internal" href="openvpn.html#openvpn"><span class="std std-ref">OpenVPN</span></a>,
+<a class="reference internal" href="vxlan.html#vxlan-interface"><span class="std std-ref">VXLAN</span></a>, <a class="reference internal" href="wireless.html#wireless-interface"><span class="std std-ref">WLAN/WIFI - Wireless LAN</span></a>,
+<a class="reference internal" href="tunnel.html#tunnel-interface"><span class="std std-ref">Tunnel</span></a> and <a class="reference internal" href="geneve.html#geneve-interface"><span class="std std-ref">GENEVE</span></a>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-member-interface-member-priority-priority">
+set interfaces bridge &lt;interface&gt; member interface &lt;member&gt; priority &lt;priority&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-member-interface-member-priority-priority" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure individual bridge port <cite>&lt;priority&gt;</cite>.</p>
+<p>Each bridge has a relative priority and cost. Each interface is
+associated with a port (number) in the STP code. Each has a priority
+and a cost, that is used to decide which is the shortest path to
+forward a packet. The lowest cost path is always used unless the
+other path is down. If you have multiple bridges and interfaces then
+you may need to adjust the priorities to achieve optimum
+performance.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-member-interface-member-cost-cost">
+set interfaces bridge &lt;interface&gt; member interface &lt;member&gt; cost &lt;cost&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-member-interface-member-cost-cost" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Path <cite>&lt;cost&gt;</cite> value for Spanning Tree Protocol. Each interface in a
+bridge could have a different speed and this value is used when
+deciding which link to use. Faster interfaces should have lower
+costs.</p>
+</div>
+</div>
+</section>
+<section id="bridge-options">
+<h3>Bridge Options<a class="headerlink" href="#bridge-options" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-aging-time">
+set interfaces bridge &lt;interface&gt; aging &lt;time&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-aging-time" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>MAC address aging <cite>&lt;time</cite>&gt; in seconds (default: 300).</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-max-age-time">
+set interfaces bridge &lt;interface&gt; max-age &lt;time&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-max-age-time" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Bridge maximum aging <cite>&lt;time&gt;</cite> in seconds (default: 20).</p>
+<p>If an another bridge in the spanning tree does not send out a hello
+packet for a long period of time, it is assumed to be dead.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-igmp-querier">
+set interfaces bridge &lt;interface&gt; igmp querier</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-igmp-querier" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable IGMP querier</p>
+</div>
+</div>
+<section id="stp-parameter">
+<span id="stp"></span><h4>STP Parameter<a class="headerlink" href="#stp-parameter" title="Link to this heading"></a></h4>
+<p><abbr title="Spanning Tree Protocol">STP</abbr> is a network protocol that builds a
+loop-free logical topology for Ethernet networks. The basic function of
+STP is to prevent bridge loops and the broadcast radiation that results
+from them. Spanning tree also allows a network design to include backup
+links providing fault tolerance if an active link fails.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-stp">
+set interfaces bridge &lt;interface&gt; stp</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-stp" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable spanning tree protocol. STP is disabled by default.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-forwarding-delay-delay">
+set interfaces bridge &lt;interface&gt; forwarding-delay &lt;delay&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-forwarding-delay-delay" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Spanning Tree Protocol forwarding <cite>&lt;delay&gt;</cite> in seconds (default: 15).</p>
+<p>The forwarding delay time is the time spent in each of the listening and
+learning states before the Forwarding state is entered. This delay is
+so that when a new bridge comes onto a busy network it looks at some
+traffic before participating.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-hello-time-interval">
+set interfaces bridge &lt;interface&gt; hello-time &lt;interval&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-hello-time-interval" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Spanning Tree Protocol hello advertisement <cite>&lt;interval&gt;</cite> in seconds
+(default: 2).</p>
+<p>Periodically, a hello packet is sent out by the Root Bridge and the
+Designated Bridges. Hello packets are used to communicate information
+about the topology throughout the entire Bridged Local Area Network.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="vlan">
+<h3>VLAN<a class="headerlink" href="#vlan" title="Link to this heading"></a></h3>
+<section id="enable-vlan-aware-bridge">
+<h4>Enable VLAN-Aware Bridge<a class="headerlink" href="#enable-vlan-aware-bridge" title="Link to this heading"></a></h4>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-enable-vlan">
+set interfaces bridge &lt;interface&gt; enable-vlan</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-enable-vlan" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>To activate the VLAN aware bridge, you must activate this setting to use VLAN
+settings for the bridge</p>
+</div>
+</div>
+</section>
+<section id="vlan-options">
+<h4>VLAN Options<a class="headerlink" href="#vlan-options" title="Link to this heading"></a></h4>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is not valid to use the <cite>vif 1</cite> option for VLAN aware bridges
+because VLAN aware bridges assume that all unlabeled packets belong to
+the default VLAN 1 member and that the VLAN ID of the bridge’s parent
+interface is always 1</p>
+</div>
+<p>IEEE <a class="reference external" href="https://en.wikipedia.org/wiki/IEEE_802.1Q">802.1q</a>, often referred to as Dot1q, is the networking standard that
+supports virtual LANs (VLANs) on an IEEE 802.3 Ethernet network. The standard
+defines a system of VLAN tagging for Ethernet frames and the accompanying
+procedures to be used by bridges and switches in handling such frames.
+The standard also contains provisions for a quality-of-service prioritization
+scheme commonly known as IEEE 802.1p and defines the
+Generic Attribute Registration Protocol.</p>
+<p>Portions of the network which are VLAN-aware (i.e., IEEE <a class="reference external" href="https://en.wikipedia.org/wiki/IEEE_802.1Q">802.1q</a> conformant) can
+include VLAN tags. When a frame enters the VLAN-aware portion of the network, a
+tag is added to represent the VLAN membership. Each frame must be
+distinguishable as being within exactly one VLAN. A frame in the VLAN-aware
+portion of the network that does not contain a VLAN tag is assumed to be
+flowing on the native VLAN.</p>
+<p>The standard was developed by IEEE 802.1, a working group of the IEEE 802
+standards committee, and continues to be actively revised. One of the notable
+revisions is 802.1Q-2014 which incorporated IEEE 802.1aq
+(Shortest Path Bridging) and much of the IEEE 802.1d standard.</p>
+<p>802.1q VLAN interfaces are represented as virtual sub-interfaces in VyOS. The
+term used for this is <code class="docutils literal notranslate"><span class="pre">vif</span></code>.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Create a new VLAN interface on interface <cite>&lt;interface&gt;</cite> using the VLAN number
+provided via <cite>&lt;vlan-id&gt;</cite>.</p>
+<p>You can create multiple VLAN interfaces on a physical interface. The VLAN ID
+range is from 0 to 4094.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only 802.1Q-tagged packets are accepted on Ethernet vifs.</p>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-address-address-dhcp-dhcpv6">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; address &lt;address | dhcp |  dhcpv6&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-address-address-dhcp-dhcpv6" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure interface <cite>&lt;interface&gt;</cite> with one or more interface addresses.</p>
+<ul class="simple">
+<li><p><strong>address</strong> can be specified multiple times as IPv4 and/or IPv6
+address, e.g. 192.0.2.1/24 and/or 2001:db8::1/64</p></li>
+<li><p><strong>dhcp</strong> interface address is received by DHCP from a DHCP server
+on this segment.</p></li>
+<li><p><strong>dhcpv6</strong> interface address is received by DHCPv6 from a DHCPv6
+server on this segment.</p></li>
+</ul>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 address 192.0.2.1/24
+set interfaces bridge br0 vif 10 address 2001:db8::1/64
+set interfaces bridge br0 vif 10 address dhcp
+set interfaces bridge br0 vif 10 address dhcpv6
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-description-description">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; description &lt;description&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-description-description" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Set a human readable, descriptive alias for this connection. Alias is used by
+e.g. the <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">interfaces</span></code> command or SNMP based monitoring tools.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 description &#39;This is an awesome interface running on VyOS&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-disable">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable given <cite>&lt;interface&gt;</cite>. It will be placed in administratively down
+(<code class="docutils literal notranslate"><span class="pre">A/D</span></code>) state.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 disable
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-disable-link-detect">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; disable-link-detect</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-disable-link-detect" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to direct an interface to not detect any physical state
+changes on a link, for example, when the cable is unplugged.</p>
+<p>Default is to detects physical link state changes.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 disable-link-detect
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-mac-xx-xx-xx-xx-xx-xx">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; mac &lt;xx:xx:xx:xx:xx:xx&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-mac-xx-xx-xx-xx-xx-xx" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure user defined <abbr title="Media Access Control">MAC</abbr> address on given
+<cite>&lt;interface&gt;</cite>.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 mac &#39;00:01:02:03:04:05&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-mtu-mtu">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; mtu &lt;mtu&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-mtu-mtu" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure <abbr title="Maximum Transmission Unit">MTU</abbr> on given <cite>&lt;interface&gt;</cite>. It
+is the size (in bytes) of the largest ethernet frame sent on this link.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 mtu 9000
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-arp-cache-timeout">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ip arp-cache-timeout</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-arp-cache-timeout" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Once a neighbor has been found, the entry is considered to be valid for at
+least for this specifc time. An entry’s validity will be extended if it
+receives positive feedback from higher level protocols.</p>
+<p>This defaults to 30 seconds.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ip arp-cache-timeout 180
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-disable-arp-filter">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ip disable-arp-filter</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-disable-arp-filter" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>If set the kernel can respond to arp requests with addresses from other
+interfaces. This may seem wrong but it usually makes sense, because it
+increases the chance of successful communication. IP addresses are owned by
+the complete host on Linux, not by particular interfaces. Only for more
+complex setups like load-balancing, does this behaviour cause problems.</p>
+<p>If not set (default) allows you to have multiple network interfaces on the
+same subnet, and have the ARPs for each interface be answered based on whether
+or not the kernel would route a packet from the ARP’d IP out that interface
+(therefore you must use source based routing for this to work).</p>
+<p>In other words it allows control of which cards (usually 1) will respond to an
+arp request.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ip disable-arp-filter
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-disable-forwarding">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ip disable-forwarding</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-disable-forwarding" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure interface-specific Host/Router behaviour. If set, the interface will
+switch to host mode and IPv6 forwarding will be disabled on this interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ip disable-forwarding
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-enable-arp-accept">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ip enable-arp-accept</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-enable-arp-accept" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Define behavior for gratuitous ARP frames who’s IP is not already present in
+the ARP table. If configured create new entries in the ARP table.</p>
+<p>Both replies and requests type gratuitous arp will trigger the ARP table to be
+updated, if this setting is on.</p>
+<p>If the ARP table already contains the IP address of the gratuitous arp frame,
+the arp table will be updated regardless if this setting is on or off.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ip enable-arp-accept
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-enable-arp-announce">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ip enable-arp-announce</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-enable-arp-announce" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Define different restriction levels for announcing the local source IP address
+from IP packets in ARP requests sent on interface.</p>
+<p>Use any local address, configured on any interface if this is not set.</p>
+<p>If configured, try to avoid local addresses that are not in the target’s
+subnet for this interface. This mode is useful when target hosts reachable via
+this interface require the source IP address in ARP requests to be part of
+their logical network configured on the receiving interface. When we generate
+the request we will check all our subnets that include the target IP and will
+preserve the source address if it is from such subnet. If there is no such
+subnet we select source address according to the rules for level 2.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ip enable-arp-announce
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-enable-arp-ignore">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ip enable-arp-ignore</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-enable-arp-ignore" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Define different modes for sending replies in response to received ARP
+requests that resolve local target IP addresses:</p>
+<p>If configured, reply only if the target IP address is local address configured
+on the incoming interface.</p>
+<p>If this option is unset (default), reply for any local target IP address,
+configured on any interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ip enable-arp-ignore
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-enable-proxy-arp">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ip enable-proxy-arp</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-enable-proxy-arp" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to enable proxy Address Resolution Protocol (ARP) on this
+interface. Proxy ARP allows an Ethernet interface to respond with its own
+<abbr title="Media Access Control">MAC</abbr> address to ARP requests for destination IP
+addresses on subnets attached to other interfaces on the system. Subsequent
+packets sent to those destination IP addresses are forwarded appropriately by
+the system.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ip enable-proxy-arp
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-proxy-arp-pvlan">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ip proxy-arp-pvlan</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-proxy-arp-pvlan" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Private VLAN proxy arp. Basically allow proxy arp replies back to the same
+interface (from which the ARP request/solicitation was received).</p>
+<p>This is done to support (ethernet) switch features, like <span class="target" id="index-9"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3069.html"><strong>RFC 3069</strong></a>, where
+the individual ports are NOT allowed to communicate with each other, but they
+are allowed to talk to the upstream router. As described in <span class="target" id="index-10"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3069.html"><strong>RFC 3069</strong></a>, it is
+possible to allow these hosts to communicate through the upstream router by
+proxy_arp’ing.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Don’t need to be used together with proxy_arp.</p>
+</div>
+<p>This technology is known by different names:</p>
+<ul class="simple">
+<li><p>In <span class="target" id="index-11"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3069.html"><strong>RFC 3069</strong></a> it is called VLAN Aggregation</p></li>
+<li><p>Cisco and Allied Telesyn call it Private VLAN</p></li>
+<li><p>Hewlett-Packard call it Source-Port filtering or port-isolation</p></li>
+<li><p>Ericsson call it MAC-Forced Forwarding (RFC Draft)</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-source-validation-strict-loose-disable">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ip source-validation &lt;strict | loose | disable&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ip-source-validation-strict-loose-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable policy for source validation by reversed path, as specified in
+<span class="target" id="index-12"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3704.html"><strong>RFC 3704</strong></a>. Current recommended practice in <span class="target" id="index-13"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3704.html"><strong>RFC 3704</strong></a> is to enable strict
+mode to prevent IP spoofing from DDos attacks. If using asymmetric routing
+or other complicated routing, then loose mode is recommended.</p>
+<ul class="simple">
+<li><p>strict: Each incoming packet is tested against the FIB and if the interface
+is not the best reverse path the packet check will fail. By default failed
+packets are discarded.</p></li>
+<li><p>loose: Each incoming packet’s source address is also tested against the FIB
+and if the source address is not reachable via any interface the packet
+check will fail.</p></li>
+<li><p>disable: No source validation</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ipv6-address-autoconf">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ipv6 address autoconf</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ipv6-address-autoconf" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><abbr title="Stateless Address Autoconfiguration">SLAAC</abbr> <span class="target" id="index-14"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4862.html"><strong>RFC 4862</strong></a>. IPv6 hosts
+can configure themselves automatically when connected to an IPv6 network using
+the Neighbor Discovery Protocol via <abbr title="Internet Control Message Protocol version 6">ICMPv6</abbr> router discovery messages. When first connected to a
+network, a host sends a link-local router solicitation multicast request for
+its configuration parameters; routers respond to such a request with a router
+advertisement packet that contains Internet Layer configuration parameters.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method automatically disables IPv6 traffic forwarding on the
+interface in question.</p>
+</div>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ipv6 address autoconf
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ipv6-address-eui64-prefix">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ipv6 address eui64 &lt;prefix&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ipv6-address-eui64-prefix" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><abbr title="64-Bit Extended Unique Identifier">EUI-64</abbr> as specified in
+<span class="target" id="index-15"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4291.html"><strong>RFC 4291</strong></a> allows a host to assign iteslf a unique 64-Bit IPv6 address.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ipv6 address eui64 2001:db8:beef::/64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ipv6-address-no-default-link-local">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ipv6 address no-default-link-local</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ipv6-address-no-default-link-local" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Do not assign a link-local IPv6 address to this interface.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ipv6 address no-default-link-local
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ipv6-disable-forwarding">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; ipv6 disable-forwarding</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-ipv6-disable-forwarding" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure interface-specific Host/Router behaviour. If set, the interface will
+switch to host mode and IPv6 forwarding will be disabled on this interface.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 ipv6 disable-forwarding
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-vrf-vrf">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; vrf &lt;vrf&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-vrf-vrf" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Place interface in given VRF instance.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>There is an entire chapter about how to configure a <a class="reference internal" href="../vrf/index.html#vrf"><span class="std std-ref">VRF</span></a>,
+please check this for additional information.</p>
+</div>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 vrf red
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>DHCP(v6)</strong></p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcp-options-client-id-description">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcp-options client-id &lt;description&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcp-options-client-id-description" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><span class="target" id="index-16"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2131.html"><strong>RFC 2131</strong></a> states: The client MAY choose to explicitly provide the identifier
+through the ‘client identifier’ option. If the client supplies a ‘client
+identifier’, the client MUST use the same ‘client identifier’ in all
+subsequent messages, and the server MUST use that identifier to identify the
+client.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcp-options client-id &#39;foo-bar&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcp-options-host-name-hostname">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcp-options host-name &lt;hostname&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcp-options-host-name-hostname" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Instead of sending the real system hostname to the DHCP server, overwrite the
+host-name with this given-value.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcp-options host-name &#39;VyOS&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcp-options-vendor-class-id-vendor-id">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcp-options vendor-class-id &lt;vendor-id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcp-options-vendor-class-id-vendor-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>The vendor-class-id option can be used to request a specific class of vendor
+options from the server.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcp-options vendor-class-id &#39;VyOS&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcp-options-no-default-route">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcp-options no-default-route</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcp-options-no-default-route" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Only request an address from the DHCP server but do not request a default
+gateway.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcp-options no-default-route
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-duid-duid">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcpv6-options duid &lt;duid&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-duid-duid" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>The DHCP unique identifier (DUID) is used by a client to get an IP address
+from a DHCPv6 server. It has a 2-byte DUID type field, and a variable-length
+identifier field up to 128 bytes. Its actual length depends on its type. The
+server compares the DUID with its database and delivers configuration data
+(address, lease times, DNS servers, etc.) to the client.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 duid &#39;0e:00:00:01:00:01:27:71:db:f0:00:50:56:bf:c5:6d&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-parameters-only">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcpv6-options parameters-only</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-parameters-only" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This statement specifies dhcp6c to only exchange informational configuration
+parameters with servers. A list of DNS server addresses is an example of such
+parameters. This statement is useful when the client does not need stateful
+configuration parameters such as IPv6 addresses or prefixes.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcpv6-options parameters-only
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-rapid-commit">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcpv6-options rapid-commit</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-rapid-commit" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>When rapid-commit is specified, dhcp6c will include a rapid-commit option in
+solicit messages and wait for an immediate reply instead of advertisements.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcpv6-options rapid-commit
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-temporary">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcpv6-options temporary</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-temporary" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Request only a temporary address and not form an IA_NA (Identity Association
+for Non-temporary Addresses) partnership.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcpv6-options temporary
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>DHCPv6 Prefix Delegation (PD)</strong></p>
+<p>VyOS 1.3 (equuleus) supports DHCPv6-PD (<span class="target" id="index-17"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3633.html"><strong>RFC 3633</strong></a>). DHCPv6 Prefix Delegation
+is supported by most ISPs who provide native IPv6 for consumers on fixed
+networks.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-pd-id-length-length">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcpv6-options pd &lt;id&gt; length &lt;length&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-pd-id-length-length" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Some ISPs by default only delegate a /64 prefix. To request for a specific
+prefix size use this option to request for a bigger delegation for this pd
+<cite>&lt;id&gt;</cite>. This value is in the range from 32 - 64 so you could request up to a
+/32 prefix (if your ISP allows this) down to a /64 delegation.</p>
+<p>The default value corresponds to 64.</p>
+<p>To request a /56 prefix from your ISP use:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcpv6-options pd 0 length 56
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-pd-id-interface-delegatee-address-address">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcpv6-options pd &lt;id&gt; interface &lt;delegatee&gt; address &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-pd-id-interface-delegatee-address-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specify the interface address used locally on the interfcae where the prefix
+has been delegated to. ID must be a decimal integer.</p>
+<p>It will be combined with the delegated prefix and the sla-id to form a
+complete interface address. The default is to use the EUI-64 address of the
+interface.</p>
+<p>Example: Delegate a /64 prefix to interface eth8 which will use a local
+address on this router of <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;::ffff</span></code>, as the address 65534 will
+correspond to <code class="docutils literal notranslate"><span class="pre">ffff</span></code> in hexadecimal notation.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcpv6-options pd 0 interface eth8 address 65534
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-pd-id-interface-delegatee-sla-id-id">
+set interfaces bridge &lt;interface&gt; vif &lt;vlan-id&gt; dhcpv6-options pd &lt;id&gt; interface &lt;delegatee&gt; sla-id &lt;id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-vif-vlan-id-dhcpv6-options-pd-id-interface-delegatee-sla-id-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specify the identifier value of the site-level aggregator (SLA) on the
+interface. ID must be a decimal number greater then 0 which fits in the
+length of SLA IDs (see below).</p>
+<p>Example: If ID is 1 and the client is delegated an IPv6 prefix
+2001:db8:ffff::/48, dhcp6c will combine the two values into a single IPv6
+prefix, 2001:db8:ffff:1::/64, and will configure the prefix on the specified
+interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br0 vif 10 dhcpv6-options pd 0 interface eth8 sla-id 1
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-member-interface-member-native-vlan-vlan-id">
+set interfaces bridge &lt;interface&gt; member interface &lt;member&gt; native-vlan &lt;vlan-id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-member-interface-member-native-vlan-vlan-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Set the native VLAN ID flag of the interface. When a data packet without a
+VLAN tag enters the port, the data packet will be forced to add a tag of a
+specific vlan id. When the vlan id flag flows out, the tag of the vlan id
+will be stripped</p>
+<p>Example: Set <cite>eth0</cite> member port to be native VLAN 2</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br1 member interface eth0 native-vlan 2
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-member-interface-member-allowed-vlan-vlan-id">
+set interfaces bridge &lt;interface&gt; member interface &lt;member&gt; allowed-vlan &lt;vlan-id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-member-interface-member-allowed-vlan-vlan-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Allows specific VLAN IDs to pass through the bridge member interface. This
+can either be an individual VLAN id or a range of VLAN ids delimited by a
+hyphen.</p>
+<p>Example: Set <cite>eth0</cite> member port to be allowed VLAN 4</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br1 member interface eth0 allowed-vlan 4
+</pre></div>
+</div>
+<p>Example: Set <cite>eth0</cite> member port to be allowed VLAN 6-8</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br1 member interface eth0 allowed-vlan 6-8
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="port-mirror-span">
+<h3>Port Mirror (SPAN)<a class="headerlink" href="#port-mirror-span" title="Link to this heading"></a></h3>
+<p>SPAN port mirroring can copy the inbound/outbound traffic of the interface to
+the specified interface, usually the interface can be connected to some special
+equipment, such as behavior control system, intrusion detection system and
+traffic collector, and can copy all related traffic from this port.
+The benefit of mirroring the traffic is that the application is isolated from
+the source traffic and so application processing does not affect the traffic
+or the system performance.</p>
+<p>VyOS uses the <cite>mirror</cite> option to configure port mirroring. The configuration
+is divided into 2 different directions. Destination ports should be configured
+for different traffic directions.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-mirror-ingress-monitor-interface">
+set interfaces bridge &lt;interface&gt; mirror ingress &lt;monitor-interface&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-mirror-ingress-monitor-interface" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure port mirroring for <cite>interface</cite> inbound traffic and copy the
+traffic to <cite>monitor-interface</cite></p>
+<p>Example: Mirror the inbound traffic of <cite>br1</cite> port to <cite>eth3</cite></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br1 mirror ingress eth3
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-bridge-interface-mirror-egress-monitor-interface">
+set interfaces bridge &lt;interface&gt; mirror egress &lt;monitor-interface&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-bridge-interface-mirror-egress-monitor-interface" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure port mirroring for <cite>interface</cite> outbound traffic and copy the
+traffic to <cite>monitor-interface</cite></p>
+<p>Example: Mirror the outbound traffic of <cite>br1</cite> port to <cite>eth3</cite></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br1 mirror egress eth3
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
+<section id="create-a-basic-bridge">
+<h3>Create a basic bridge<a class="headerlink" href="#create-a-basic-bridge" title="Link to this heading"></a></h3>
+<p>Creating a bridge interface is very simple. In this example, we will
+have:</p>
+<ul class="simple">
+<li><p>A bridge named <cite>br100</cite></p></li>
+<li><p>Member interfaces <cite>eth1</cite> and VLAN 10 on interface <cite>eth2</cite></p></li>
+<li><p>Enable STP</p></li>
+<li><p>Bridge answers on IP address 192.0.2.1/24 and 2001:db8::ffff/64</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br100 address 192.0.2.1/24
+set interfaces bridge br100 address 2001:db8::ffff/64
+set interfaces bridge br100 member interface eth1
+set interfaces bridge br100 member interface eth2.10
+set interfaces bridge br100 stp
+</pre></div>
+</div>
+<p>This results in the active configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# show interfaces bridge br100
+ address 192.0.2.1/24
+ address 2001:db8::ffff/64
+ member {
+     interface eth1 {
+     }
+     interface eth2.10 {
+     }
+ }
+ stp
+</pre></div>
+</div>
+</section>
+<section id="using-vlan-aware-bridge">
+<h3>Using VLAN aware Bridge<a class="headerlink" href="#using-vlan-aware-bridge" title="Link to this heading"></a></h3>
+<p>An example of creating a VLAN-aware bridge is as follows:</p>
+<ul class="simple">
+<li><p>A bridge named <cite>br100</cite></p></li>
+<li><p>The member interface <cite>eth1</cite> is a trunk that allows VLAN 10 to pass</p></li>
+<li><p>VLAN 10 on member interface <cite>eth2</cite> (ACCESS mode)</p></li>
+<li><p>Enable STP</p></li>
+<li><p>Bridge answers on IP address 192.0.2.1/24 and 2001:db8::ffff/64</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces bridge br100 enable-vlan
+set interfaces bridge br100 member interface eth1 allowed-vlan 10
+set interfaces bridge br100 member interface eth2 native-vlan 10
+set interfaces bridge br100 vif 10 address 192.0.2.1/24
+set interfaces bridge br100 vif 10 address 2001:db8::ffff/64
+set interfaces bridge br100 stp
+</pre></div>
+</div>
+<p>This results in the active configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# show interfaces bridge br100
+ enable-vlan
+ member {
+     interface eth1 {
+         allowed-vlan 10
+     }
+     interface eth2 {
+         native-vlan 10
+     }
+ }
+ stp
+ vif 10 {
+     address 192.0.2.1/24
+     address 2001:db8::ffff/64
+ }
+</pre></div>
+</div>
+</section>
+<section id="using-the-operation-mode-command-to-view-bridge-information">
+<h3>Using the operation mode command to view Bridge Information<a class="headerlink" href="#using-the-operation-mode-command-to-view-bridge-information" title="Link to this heading"></a></h3>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-bridge">
+show bridge</span>
+<a class="cmdlink" href="#opcmd-show-bridge" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>The <cite>show bridge</cite> operational command can be used to display
+configured bridges:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show bridge
+bridge name     bridge id               STP enabled     interfaces
+br100           8000.0050569d11df       yes             eth1
+                                                      eth2.10
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-bridge-name-spanning-tree">
+show bridge &lt;name&gt; spanning-tree</span>
+<a class="cmdlink" href="#opcmd-show-bridge-name-spanning-tree" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show bridge <cite>&lt;name&gt;</cite> STP configuration.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show bridge br100 spanning-tree
+br100
+ bridge id              8000.0050569d11df
+ designated root        8000.0050569d11df
+ root port                 0                    path cost                  0
+ max age                  20.00                 bridge max age            20.00
+ hello time                2.00                 bridge hello time          2.00
+ forward delay            14.00                 bridge forward delay      14.00
+ ageing time             300.00
+ hello timer               0.06                 tcn timer                  0.00
+ topology change timer     0.00                 gc timer                 242.02
+ flags
+
+eth1 (1)
+ port id                8001                    state                  disabled
+ designated root        8000.0050569d11df       path cost                100
+ designated bridge      8000.0050569d11df       message age timer          0.00
+ designated port        8001                    forward delay timer        0.00
+ designated cost           0                    hold timer                 0.00
+ flags
+
+eth2.10 (2)
+ port id                8002                    state                  disabled
+ designated root        8000.0050569d11df       path cost                100
+ designated bridge      8000.0050569d11df       message age timer          0.00
+ designated port        8002                    forward delay timer        0.00
+ designated cost           0                    hold timer                 0.00
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bonding.html" class="btn btn-neutral float-left" title="Bond / Link Aggregation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dummy.html" class="btn btn-neutral float-right" title="Dummy" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

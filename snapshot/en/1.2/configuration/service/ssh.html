@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSH &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="TFTP" href="tftp-server.html" />
+    <link rel="prev" title="SNMP" href="snmp.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/service/ssh.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Service</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="broadcast-relay.html">UDP broadcast relay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conntrack-sync.html">Conntrack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-relay.html">DHCP Relay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-server.html">DHCP Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-server.html#dhcpv6-server">DHCPv6 server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dns.html">DNS Forwarding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dns.html#dynamic-dns">Dynamic DNS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LLDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mdns.html">mDNS Repeater</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pppoe-server.html">PPPoE server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="snmp.html">SNMP</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">SSH</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configuration">Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tftp-server.html">TFTP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="webproxy.html">Webproxy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Service</a></li>
+      <li class="breadcrumb-item active">SSH</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/service/ssh.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ssh">
+<h1>SSH<a class="headerlink" href="#ssh" title="Permalink to this heading"></a></h1>
+<p>Secure Shell (<a class="reference internal" href="#ssh">SSH</a>) is a cryptographic network protocol for operating network
+services securely over an unsecured network.[1] The standard TCP port for SSH
+is 22. The best known example application is for remote login to computer
+systems by users.</p>
+<p>SSH provides a secure channel over an unsecured network in a client-server
+architecture, connecting an SSH client application with an SSH server. Common
+applications include remote command-line login and remote command execution,
+but any network service can be secured with SSH. The protocol specification
+distinguishes between two major versions, referred to as SSH-1 and SSH-2.</p>
+<p>The most visible application of the protocol is for access to shell accounts
+on Unix-like operating systems, but it sees some limited use on Windows as
+well. In 2015, Microsoft announced that they would include native support for
+SSH in a future release.</p>
+<p>SSH was designed as a replacement for Telnet and for unsecured remote shell
+protocols such as the Berkeley rlogin, rsh, and rexec protocols.
+Those protocols send information, notably passwords, in plaintext,
+rendering them susceptible to interception and disclosure using packet
+analysis. The encryption used by SSH is intended to provide confidentiality
+and integrity of data over an unsecured network, such as the Internet.</p>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Permalink to this heading"></a></h2>
+<p>Enabling SSH only requires you to add <code class="docutils literal notranslate"><span class="pre">service</span> <span class="pre">ssh</span> <span class="pre">port</span> <span class="pre">NN</span></code>, where ‘NN’ is
+the port you want SSH to listen on. By default, SSH runs on port 22.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service ssh port 22
+</pre></div>
+</div>
+<section id="options">
+<h3>Options<a class="headerlink" href="#options" title="Permalink to this heading"></a></h3>
+<ul>
+<li><p>Listening address - Specify the IPv4/IPv6 listening address for connection
+requests. Multiple <code class="docutils literal notranslate"><span class="pre">listen-address</span></code> nodes can be defined.</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">ssh</span> <span class="pre">listen-address</span> <span class="pre">&lt;address&gt;</span></code></p>
+</li>
+<li><p>Allow <code class="docutils literal notranslate"><span class="pre">root</span></code> login, this can be set to allow <code class="docutils literal notranslate"><span class="pre">root</span></code> logins on SSH
+connections, however it is not advisable to use this setting as this bears
+serious security risks. The default system user possesses all required
+privileges.</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">ssh</span> <span class="pre">allow-root</span></code></p>
+</li>
+<li><p>Allowed ciphers - A number of allowed ciphers can be specified, use multiple
+occurrences to allow multiple ciphers.</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">ssh</span> <span class="pre">ciphers</span> <span class="pre">&lt;cipher&gt;</span></code></p>
+<p>Available ciphers:</p>
+</li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>3des-cbc</cite></p></li>
+<li><p><cite>aes128-cbc</cite></p></li>
+<li><p><cite>aes192-cbc</cite></p></li>
+<li><p><cite>aes256-cbc</cite></p></li>
+<li><p><cite>aes128-ctr</cite></p></li>
+<li><p><cite>aes192-ctr</cite></p></li>
+<li><p><cite>aes256-ctr</cite></p></li>
+<li><p><cite>arcfour128</cite></p></li>
+<li><p><cite>arcfour256</cite></p></li>
+<li><p><cite>arcfour</cite></p></li>
+<li><p><cite>blowfish-cbc</cite></p></li>
+<li><p><cite>cast128-cbc</cite></p></li>
+</ul>
+</div></blockquote>
+<ul>
+<li><p>Disable password authentication - If SSH key authentication is set up,
+password-based user authentication can be disabled. This hardens security!</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">ssh</span> <span class="pre">disable-password-authentication</span></code></p>
+</li>
+<li><p>Disable host validation - Disable the host validation through reverse DNS
+lookups.</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">ssh</span> <span class="pre">disable-host-validation</span></code></p>
+</li>
+<li><p>MAC algorithms - Specifies the available MAC (message authentication code)
+algorithms. The MAC algorithm is used in protocol version 2 for data
+integrity protection. Multiple algorithms can be entered.</p>
+<p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">ssh</span> <span class="pre">macs</span> <span class="pre">&lt;macs&gt;</span></code></p>
+<p>Supported MACs:</p>
+</li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>hmac-md5</cite></p></li>
+<li><p><cite>hmac-md5-96</cite></p></li>
+<li><p><cite>hmac-ripemd160</cite></p></li>
+<li><p><cite>hmac-sha1</cite></p></li>
+<li><p><cite>hmac-sha1-96</cite></p></li>
+<li><p><cite>hmac-sha2-256</cite></p></li>
+<li><p><cite>hmac-sha2-512</cite></p></li>
+<li><p><cite>umac-64&#64;openssh.com</cite></p></li>
+<li><p><cite>umac-128&#64;openssh.com</cite></p></li>
+<li><p><cite>hmac-md5-etm&#64;openssh.com</cite></p></li>
+<li><p><cite>hmac-md5-96-etm&#64;openssh.com</cite></p></li>
+<li><p><cite>hmac-ripemd160-etm&#64;openssh.com</cite></p></li>
+<li><p><cite>hmac-sha1-etm&#64;openssh.com</cite></p></li>
+<li><p><cite>hmac-sha1-96-etm&#64;openssh.com</cite></p></li>
+<li><p><cite>hmac-sha2-256-etm&#64;openssh.com</cite></p></li>
+<li><p><cite>hmac-sha2-512-etm&#64;openssh.com</cite></p></li>
+<li><p><cite>umac-64-etm&#64;openssh.com</cite></p></li>
+<li><p><cite>umac-128-etm&#64;openssh.com</cite></p></li>
+</ul>
+</div></blockquote>
+<section id="key-authentication">
+<h4>Key Authentication<a class="headerlink" href="#key-authentication" title="Permalink to this heading"></a></h4>
+<p>It is highly recommended to use SSH Key authentication. By default there is
+only one user (<code class="docutils literal notranslate"><span class="pre">vyos</span></code>), and you can assign any number of keys to that user.
+You can generate a ssh key with the <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code> command on your local
+machine, which will (by default) save it as <code class="docutils literal notranslate"><span class="pre">~/.ssh/id_rsa.pub</span></code> which is in
+three parts:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">ssh-rsa</span> <span class="pre">AAAAB3NzaC1yc2EAAAADAQABAA...VByBD5lKwEWB</span> <span class="pre">username&#64;host.example.com</span></code></p>
+</div></blockquote>
+<p>Only the type (<code class="docutils literal notranslate"><span class="pre">ssh-rsa</span></code>) and the key (<code class="docutils literal notranslate"><span class="pre">AAAB3N...</span></code>) are used. Note that
+the key will usually be several hundred characters long, and you will need to
+copy and paste it. Some terminal emulators may accidentally split this over
+several lines. Be attentive when you paste it that it only pastes as a single
+line. The third part is simply an identifier, and is for your own reference.</p>
+<p><strong>Assign SSH Key to user</strong></p>
+<p>Under the user (in this example, <code class="docutils literal notranslate"><span class="pre">vyos</span></code>), add the public key and the type.
+The <cite>identifier</cite> is simply a string that is relevant to you.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login user vyos authentication public-keys &#39;identifier&#39; key &quot;AAAAB3Nz....&quot;
+set system login user vyos authentication public-keys &#39;identifier&#39; type ssh-rsa&quot;
+</pre></div>
+</div>
+<p>You can assign multiple keys to the same user by changing the identifier. In
+the following example, both Unicron and xrobau will be able to SSH into VyOS
+as the <code class="docutils literal notranslate"><span class="pre">vyos</span></code> user using their own keys.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login user vyos authentication public-keys &#39;Unicron&#39; key &quot;AAAAB3Nz....&quot;
+set system login user vyos authentication public-keys &#39;Unicron&#39; type ssh-rsa
+set system login user vyos authentication public-keys &#39;xrobau&#39; key &quot;AAAAQ39x....&quot;
+set system login user vyos authentication public-keys &#39;xrobau&#39; type ssh-rsa
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="snmp.html" class="btn btn-neutral float-left" title="SNMP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tftp-server.html" class="btn btn-neutral float-right" title="TFTP" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Running VyOS in Virtual Environments" href="virtual/index.html" />
+    <link rel="prev" title="Installation and Image Management" href="index.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/installation/install.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Installation and Image Management</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#hardware-requirements">Hardware requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#download">Download</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#registered-subscribers">Registered Subscribers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#building-from-source">Building from source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rolling-release">Rolling Release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#download-verification">Download Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#live-installation">Live installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#permanent-installation">Permanent installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pxe-boot">PXE Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#client-boot">Client Boot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#known-issues">Known Issues</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#black-screen-on-install">Black screen on install</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="virtual/index.html">Running VyOS in Virtual Environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cloud/index.html">Running VyOS in Cloud Environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vyos-on-baremetal.html">Running on Bare Metal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update.html">Update VyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="image.html">Image Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migrate-from-vyatta.html">Migrate from Vyatta Core</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Installation and Image Management</a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/installation/install.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<span id="id1"></span><h1>Installation<a class="headerlink" href="#installation" title="Permalink to this heading"></a></h1>
+<p>VyOS installation requires to download a VyOS .iso file. That file is
+a live install image that lets you boot a live VyOS. From that live
+system you can proceed to the permanent installation on a hard drive or
+any other type of storage.</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">Comparison of VyOS image releases</span><a class="headerlink" href="#id6" title="Permalink to this table"></a></caption>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 31%" />
+<col style="width: 12%" />
+<col style="width: 24%" />
+<col style="width: 14%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Release Type</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Release Cycle</p></th>
+<th class="head"><p>Intended Use</p></th>
+<th class="head"><p>Access to Images</p></th>
+<th class="head"><p>Access to Source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Nightly
+(Current)</strong></p></td>
+<td><p>Automatically built from the current branch.
+Always up to date with cutting edge development
+but guaranteed to contain bugs.</p></td>
+<td><p>Every night</p></td>
+<td><p>Developing VyOS, testing new
+features, experimenting.</p></td>
+<td><p>Everyone</p></td>
+<td><p>Everyone</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Nightly
+(Beta)</strong></p></td>
+<td><p>Automatically built from the development branch
+and released alongside snapshots. Most likely
+contains bugs.</p></td>
+<td><p>Every night</p></td>
+<td><p>Developing and testing the latest
+major version under development.</p></td>
+<td><p>Everyone</p></td>
+<td><p>Everyone</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Snapshot</strong></p></td>
+<td><p>A particularly stable release frozen from nightly
+each month after manual testing. Still contains
+experimental code.</p></td>
+<td><p>Every month until
+RC comes out</p></td>
+<td><p>Home labs and simple networks that
+call for new features.</p></td>
+<td><p>Everyone</p></td>
+<td><p>Everyone</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Release
+Candidate</strong></p></td>
+<td><p>Rather stable. All development focuses on testing
+and hunting down remaining bugs following the
+feature freeze.</p></td>
+<td><p>Irregularly until
+EPA comes out</p></td>
+<td><p>Labs, small offices and non-critical
+production systems backed by a
+high-availability setup.</p></td>
+<td><p>Everyone</p></td>
+<td><p>Everyone</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Early
+Production
+Access</strong></p></td>
+<td><p>Highly stable with no known bugs. Needs to be
+tested repeatedly under different conditions
+before it can become the final release.</p></td>
+<td><p>Irregularly until
+LTS comes out</p></td>
+<td><p>Non-critical production environments,
+preparing for the LTS release.</p></td>
+<td><p>Everyone</p></td>
+<td><p>Everyone</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Long-Term
+Support</strong></p></td>
+<td><p>Guaranteed to be stable and carefully maintained
+for several years after the release. No features
+are introduced but security updates are released
+in a timely manner.</p></td>
+<td><p>Every major
+version</p></td>
+<td><p>Large-scale enterprise networks,
+internet service providers,
+critical production environments
+that call for minimum downtime.</p></td>
+<td><p>Subscribers,
+contributors,
+non-profits,
+emergency services,
+academic institutions</p></td>
+<td><p>Everyone</p></td>
+</tr>
+</tbody>
+</table>
+<section id="hardware-requirements">
+<h2>Hardware requirements<a class="headerlink" href="#hardware-requirements" title="Permalink to this heading"></a></h2>
+<p>The minimum system requirements are 512 MiB RAM and 2 GiB storage.
+Depending on your use you might need additional RAM and CPU resources e.g.
+when having multiple BGP full tables in your system.</p>
+</section>
+<section id="download">
+<h2>Download<a class="headerlink" href="#download" title="Permalink to this heading"></a></h2>
+<section id="registered-subscribers">
+<h3>Registered Subscribers<a class="headerlink" href="#registered-subscribers" title="Permalink to this heading"></a></h3>
+<p>Registered subscribers can log into <a class="reference external" href="https://support.vyos.io/">https://support.vyos.io/</a> to have access to
+a variety of different downloads via the “Downloads” link. These downloads
+include LTS (Long-Term-Support) and associated hot-fix releases, early public
+access releases, pre-built VM images, as well as device specific installation
+ISOs.</p>
+<figure class="align-default">
+<img alt="../_images/vyos-downloads.png" src="../_images/vyos-downloads.png" />
+</figure>
+</section>
+<section id="building-from-source">
+<h3>Building from source<a class="headerlink" href="#building-from-source" title="Permalink to this heading"></a></h3>
+<p>Non-subscribers can always get the LTS release by building it from source.
+Instruction can be found in the <a class="reference internal" href="../contributing/build-vyos.html#build"><span class="std std-ref">Building VyOS</span></a> section of this manual. VyOS
+source code repository is available for everyone at
+<a class="reference external" href="https://github.com/vyos/vyos-build">https://github.com/vyos/vyos-build</a>.</p>
+</section>
+<section id="rolling-release">
+<h3>Rolling Release<a class="headerlink" href="#rolling-release" title="Permalink to this heading"></a></h3>
+<p>Everyone can download bleeding-edge VyOS rolling images from:
+<a class="reference external" href="https://downloads.vyos.io/">https://downloads.vyos.io/</a></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Rolling releases contain all the latest enhancements and fixes. This
+means that there will be new bugs of course. If you think you hit a bug
+please follow the guide at <a class="reference internal" href="../contributing/issues-features.html#issues-features"><span class="std std-ref">Issues and Feature requests</span></a>. To improve VyOS we depend on
+your feedback!</p>
+</div>
+<p>The following link will always fetch the most recent VyOS build for AMD64
+systems from the current branch:
+<a class="reference external" href="https://downloads.vyos.io/rolling/current/amd64/vyos-rolling-latest.iso">https://downloads.vyos.io/rolling/current/amd64/vyos-rolling-latest.iso</a></p>
+</section>
+<section id="download-verification">
+<h3>Download Verification<a class="headerlink" href="#download-verification" title="Permalink to this heading"></a></h3>
+<p>LTS images are signed by VyOS lead package-maintainer private key. With
+the official public key, the authenticity of the package can be
+verified. <abbr title="GNU Privacy Guard">GPG</abbr> is used for verification.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This subsection only applies to LTS images, for
+Rolling images please jump to <a class="reference internal" href="#live-installation"><span class="std std-ref">Live installation</span></a>.</p>
+</div>
+<section id="preparing-for-the-verification">
+<h4>Preparing for the verification<a class="headerlink" href="#preparing-for-the-verification" title="Permalink to this heading"></a></h4>
+<p>First, install GPG or another OpenPGP implementation. On most GNU+Linux
+distributions it is installed by default as package managers use it to
+verify package signatures. If not pre-installed, it will need to be
+downloaded and installed.</p>
+<p>The official VyOS public key can be retrieved in a number of ways. Skip
+to <a class="reference internal" href="#gpg-verification"><span class="std std-ref">GPG verification</span></a> if the key is already present.</p>
+<p>It can be retrieved directly from a key server:</p>
+<p><code class="docutils literal notranslate"><span class="pre">gpg</span> <span class="pre">--recv-keys</span> <span class="pre">FD220285A0FE6D7E</span></code></p>
+<p>Or it can be accessed via a web browser:</p>
+<p><a class="reference external" href="https://pgp.mit.edu/pks/lookup?op=get&amp;search=0xFD220285A0FE6D7E">https://pgp.mit.edu/pks/lookup?op=get&amp;search=0xFD220285A0FE6D7E</a></p>
+<p>Or from the following block:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>-----BEGIN PGP PUBLIC KEY BLOCK-----
+Version: GnuPG v1.4.12 (GNU/Linux)
+
+mQINBFXKsiIBEACyid9PR/v56pSRG8VgQyRwvzoI7rLErZ8BCQA2WFxA6+zNy+6G
++0E/6XAOzE+VHli+wtJpiVJwAh+wWuqzOmv9css2fdJxpMW87pJAS2i3EVVVf6ab
+wU848JYLGzc9y7gZrnT1m2fNh4MXkZBNDp780WpOZx8roZq5X+j+Y5hk5KcLiBn/
+lh9Zoh8yzrWDSXQsz0BGoAbVnLUEWyo0tcRcHuC0eLx6oNG/IHvd/+kxWB1uULHU
+SlB/6vcx56lLqgzywkmhP01050ZDyTqrFRIfrvw6gLQaWlgR3lB93txvF/sz87Il
+VblV7e6HEyVUQxedDS8ikOyzdb5r9a6Zt/j8ZPSntFNM6OcKAI7U1nDD3FVOhlVn
+7lhUiNc+/qjC+pR9CrZjr/BTWE7Zpi6/kzeH4eAkfjyALj18oC5udJDjXE5daTL3
+k9difHf74VkZm29Cy9M3zPckOZpsGiBl8YQsf+RXSBMDVYRKZ1BNNLDofm4ZGijK
+mriXcaY+VIeVB26J8m8y0zN4/ZdioJXRcy72c1KusRt8e/TsqtC9UFK05YpzRm5R
+/nwxDFYb7EdY/vHUFOmfwXLaRvyZtRJ9LwvRUAqgRbbRZg3ET/tn6JZk8hqx3e1M
+IxuskOB19t5vWyAo/TLGIFw44SErrq9jnpqgclTSRgFjcjHEm061r4vjoQARAQAB
+tDZWeU9TIE1haW50YWluZXJzIChWeU9TIFJlbGVhc2UpIDxtYWludGFpbmVyc0B2
+eW9zLm5ldD6JAjgEEwECACIFAlXKsiICGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4B
+AheAAAoJEP0iAoWg/m1+xbgP+QEDYZi5dA4IPY+vU1L95Bavju2m2o35TSUDPg5B
+jfAGuhbsNUceU+l/yUlxjpKEmvshyW3GHR5QzUaKGup/ZDBo1CBxZNhpSlFida2E
+KAYTx4vHk3MRXcntiAj/hIJwRtzCUp5UQIqHoU8dmHoHOkKEP+zhJuR6E2s+WwDr
+nTwE6eRa0g/AHY+chj2Je6flpPm2CKoTfUE7a2yBBU3wPq3rGtsQgVxPAxHRZz7A
+w4AjH3NM1Uo3etuiDnGkJAuoKKb1J4X3w2QlbwlR4cODLKhJXHIufwaGtRwEin9S
+1l2bL8V3gy2Hv3D2t9TQZuR5NUHsibJRXLSa8WnSCcc6Bij5aqfdpYB+YvKH/rIm
+GvYPmLZDfKGkx0JE4/qtfFjiPJ5VE7BxNyliEw/rnQsxWAGPqLlL61SD8w5jGkw3
+CinwO3sccTVcPz9b6A1RsbBVhTJJX5lcPn1lkOEVwQ7l8bRhOKCMe0P53qEDcLCd
+KcXNnAFbVes9u+kfUQ4oxS0G2JS9ISVNmune+uv+JR7KqSdOuRYlyXA9uTjgWz4y
+Cs7RS+CpkJFqrqOtS1rmuDW9Ea4PA8ygGlisM5d/AlVkniHz/2JYtgetiLCj9mfE
+MzQpgnldNSPumKqJ3wwmCNisE+lXQ5UXCaoaeqF/qX1ykybQn41LQ+0xT5Uvy7sL
+9IwGuQINBFXKsiIBEACg2mP3QYkXdgWTK5JyTGyttE6bDC9uqsK8dc1J66Tjd5Ly
+Be0amO+88GHXa0o5Smwk2QNoxsRR41G/D/eAeGsuOEYnePROEr3tcLnDjo4KLgQ+
+H69zRPn77sdP3A34Jgp+QIzByJWM7Cnim31quQP3qal2QdpGJcT/jDJWdticN76a
+Biaz+HN13LyvZM+DWhUDttbjAJc+TEwF9YzIrU+3AzkTRDWkRh4kNIQxjlpNzvho
+9V75riVqg2vtgPwttPEhOLb0oMzy4ADdfezrfVvvMb4M4kY9npu4MlSkNTM97F/I
+QKy90JuSUIjE05AO+PDXJF4Fd5dcpmukLV/2nV0WM2LAERpJUuAgkZN6pNUFVISR
++nSfgR7wvqeDY9NigHrJqJbSEgaBUs6RTk5hait2wnNKLJajlu3aQ2/QfRT/kG3h
+ClKUz3Ju7NCURmFE6mfsdsVrlIsEjHr/dPbXRswXgC9FLlXpWgAEDYi9Wdxxz8o9
+JDWrVYdKRGG+OpLFh8AP6QL3YnZF+p1oxGUQ5ugXauAJ9YS55pbzaUFP8oOO2P1Q
+BeYnKRs1GcMI8KWtE/fze9C9gZ7Dqju7ZFEyllM4v3lzjhT8muMSAhw41J22mSx6
+VRkQVRIAvPDFES45IbB6EEGhDDg4pD2az8Q7i7Uc6/olEmpVONSOZEEPsQe/2wAR
+AQABiQIfBBgBAgAJBQJVyrIiAhsMAAoJEP0iAoWg/m1+niUQAKTxwJ9PTAfB+XDk
+3qH3n+T49O2wP3fhBI0EGhJp9Xbx29G7qfEeqcQm69/qSq2/0HQOc+w/g8yy71jA
+6rPuozCraoN7Im09rQ2NqIhPK/1w5ZvgNVC0NtcMigX9MiSARePKygAHOPHtrhyO
+rJQyu8E3cV3VRT4qhqIqXs8Ydc9vL3ZrJbhcHQuSLdZxM1k+DahCJgwWabDCUizm
+sVP3epAP19FP8sNtHi0P1LC0kq6/0qJot+4iBiRwXMervCD5ExdOm2ugvSgghdYN
+BikFHvmsCxbZAQjykQ6TMn+vkmcEz4fGAn4L7Nx4paKEtXaAFO8TJmFjOlGUthEm
+CtHDKjCTh9WV4pwG2WnXuACjnJcs6LcK377EjWU25H4y1ff+NDIUg/DWfSS85iIc
+UgkOlQO6HJy0O96L5uxn7VJpXNYFa20lpfTVZv7uu3BC3RW/FyOYsGtSiUKYq6cb
+CMxGTfFxGeynwIlPRlH68BqH6ctR/mVdo+5UIWsChSnNd1GreIEI6p2nBk3mc7jZ
+7pTEHpjarwOjs/S/lK+vLW53CSFimmW4lw3MwqiyAkxl0tHAT7QMHH9Rgw2HF/g6
+XD76fpFdMT856dsuf+j2uuJFlFe5B1fERBzeU18MxML0VpDmGFEaxxypfACeI/iu
+8vzPzaWHhkOkU8/J/Ci7+vNtUOZb
+=Ld8S
+-----END PGP PUBLIC KEY BLOCK-----
+</pre></div>
+</div>
+<p>Store the key in a new text file and import it into GPG via: <code class="docutils literal notranslate"><span class="pre">gpg</span> <span class="pre">--import</span>
+<span class="pre">file_with_the_public_key</span></code></p>
+<p>The import can be verified with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ gpg --list-keys
+...
+pub   rsa4096 2015-08-12 [SC]
+    0694A9230F5139BF834BA458FD220285A0FE6D7E
+uid           [ unknown] VyOS Maintainers (VyOS Release) &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7f121e16110b1e16111a0d0c3f0906100c51111a0b">[email&#160;protected]</a>&gt;
+sub   rsa4096 2015-08-12 [E]
+</pre></div>
+</div>
+</section>
+<section id="gpg-verification">
+<span id="id2"></span><h4>GPG verification<a class="headerlink" href="#gpg-verification" title="Permalink to this heading"></a></h4>
+<p>With the public key imported, the signature for the desired image needs
+to be downloaded.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The signature can be downloaded by appending <cite>.asc</cite> to the URL of the
+downloaded VyOS image. That small <em>.asc</em> file is the signature for the
+associated image.</p>
+</div>
+<p>Finally, verify the authenticity of the downloaded image:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ gpg2 --verify vyos-1.2.1-amd64.iso.asc  vyos-1.2.1-amd64.iso
+gpg: Signature made So 14 Apr 12:58:07 2019 CEST
+gpg:                using RSA key FD220285A0FE6D7E
+gpg: Good signature from &quot;VyOS Maintainers (VyOS Release) &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="eb868a82859f8a82858e9998ab9d928498c5858e9f">[email&#160;protected]</a>&gt;&quot; [unknown]
+Primary key fingerprint: 0694 A923 0F51 39BF 834B  A458 FD22 0285 A0FE 6D7E
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="live-installation">
+<span id="id3"></span><h2>Live installation<a class="headerlink" href="#live-installation" title="Permalink to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A permanent VyOS installation always requires to go first
+through a live installation.</p>
+</div>
+<p>VyOS, as other GNU+Linux distributions, can be tested without installing
+it in your hard drive. <strong>With your downloaded VyOS .iso file you can
+create a bootable USB drive that will let you boot into a fully
+functional VyOS system</strong>. Once you have tested it, you can either decide
+to begin a <a class="reference internal" href="#permanent-installation"><span class="std std-ref">Permanent installation</span></a> in your hard drive or power
+your system off, remove the USB drive, and leave everything as it was.</p>
+<p>If you have a GNU+Linux system, you can create your VyOS bootable USB
+stick with with the <code class="docutils literal notranslate"><span class="pre">dd</span></code> command:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Open your terminal emulator.</p></li>
+<li><p>Find out the device name of your USB drive (you can use the <code class="docutils literal notranslate"><span class="pre">lsblk</span></code>
+command)</p></li>
+<li><p>Unmount the USB drive. Replace X in the example below with the
+letter of your device and keep the asterisk (wildcard) to unmount
+all partitions.</p></li>
+</ol>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ umount /dev/sdX*
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>Write the image (your VyOS .iso file) to the USB drive.
+Note that here you want to use the device name (e.g. /dev/sdb), not
+the partition name (e.g. /dev/sdb1).</p></li>
+</ol>
+<blockquote>
+<div><p><strong>Warning</strong>: This will destroy all data on the USB drive!</p>
+</div></blockquote>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># dd if=/path/to/vyos.iso of=/dev/sdX bs=8M; sync
+</pre></div>
+</div>
+<ol class="arabic simple" start="5">
+<li><p>Wait until you get the outcome (bytes copied). Be patient, in some
+computers it might take more than one minute.</p></li>
+<li><p>Once <code class="docutils literal notranslate"><span class="pre">dd</span></code> has finished, pull the USB drive out and plug it into
+the powered-off computer where you want to install (or test) VyOS.</p></li>
+<li><p>Power the computer on, making sure it boots from the USB drive (you
+might need to select booting device or change booting settings).</p></li>
+<li><p>Once VyOS is completely loaded, enter the default credentials
+(login: vyos, password: vyos).</p></li>
+</ol>
+</div></blockquote>
+<p>If you find difficulties with this method, prefer to use a GUI program,
+or have a different operating system, there are other programs you can
+use to create a bootable USB drive, like <a class="reference external" href="https://www.balena.io/etcher/">balenaEtcher</a> (for GNU/Linux,
+macOS and Windows), <a class="reference external" href="https://rufus.ie/">Rufus</a> (for Windows) and <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_tools_to_create_Live_USB_systems">many others</a>. You can
+follow their instructions to create a bootable USB drive from an .iso
+file.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The default username and password for the live system is <em>vyos</em>.</p>
+</div>
+</section>
+<section id="permanent-installation">
+<span id="id4"></span><h2>Permanent installation<a class="headerlink" href="#permanent-installation" title="Permalink to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Before a permanent installation, VyOS requires a <a class="reference internal" href="#live-installation"><span class="std std-ref">Live installation</span></a>.</p>
+</div>
+<p>Unlike general purpose Linux distributions, VyOS uses “image installation” that
+mimics the user experience of traditional hardware routers and allows keeping
+multiple VyOS versions installed simultaneously. This makes it possible to
+switch to a previous version if something breaks or misbehaves after an image
+upgrade.</p>
+<p>Every version is contained in its own squashfs image that is mounted in a union
+filesystem together with a directory for mutable data such as configurations,
+keys, or custom scripts.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Older versions (prior to VyOS 1.1) used to support non-image
+installation (<code class="docutils literal notranslate"><span class="pre">install</span> <span class="pre">system</span></code> command). Support for this has been removed
+from VyOS 1.2 and newer releases. Older releases can still be upgraded via
+the general <code class="docutils literal notranslate"><span class="pre">add</span> <span class="pre">system</span> <span class="pre">image</span> <span class="pre">&lt;image_path&gt;</span></code> upgrade command (consult
+<a class="reference internal" href="image.html#image-mgmt"><span class="std std-ref">Image Management</span></a> for further information).</p>
+</div>
+<p>In order to proceed with a permanent installation:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>Log into the VyOS live system (use the default credentials: vyos,
+vyos)</p></li>
+<li><p>Run the <code class="docutils literal notranslate"><span class="pre">install</span> <span class="pre">image</span></code> command and follow the wizard:</p></li>
+</ol>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ install image
+Welcome to the VyOS install program.  This script
+will walk you through the process of installing the
+VyOS image to a local hard drive.
+Would you like to continue? (Yes/No) [Yes]: Yes
+Probing drives: OK
+Looking for pre-existing RAID groups...none found.
+The VyOS image will require a minimum 2000MB root.
+Would you like me to try to partition a drive automatically
+or would you rather partition it manually with parted?  If
+you have already setup your partitions, you may skip this step
+
+Partition (Auto/Parted/Skip) [Auto]:
+
+I found the following drives on your system:
+ sda    4294MB
+
+Install the image on? [sda]:
+
+This will destroy all data on /dev/sda.
+Continue? (Yes/No) [No]: Yes
+
+How big of a root partition should I create? (2000MB - 4294MB) [4294]MB:
+
+Creating filesystem on /dev/sda1: OK
+Done!
+Mounting /dev/sda1...
+What would you like to name this image? [1.2.0-rolling+201809210337]:
+OK.  This image will be named: 1.2.0-rolling+201809210337
+Copying squashfs image...
+Copying kernel and initrd images...
+Done!
+I found the following configuration files:
+    /opt/vyatta/etc/config.boot.default
+Which one should I copy to sda? [/opt/vyatta/etc/config.boot.default]:
+
+Copying /opt/vyatta/etc/config.boot.default to sda.
+Enter password for administrator account
+Enter password for user &#39;vyos&#39;:
+Retype password for user &#39;vyos&#39;:
+I need to install the GRUB boot loader.
+I found the following drives on your system:
+ sda    4294MB
+
+Which drive should GRUB modify the boot partition on? [sda]:
+
+Setting up grub: OK
+Done!
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>After the installation is completed, remove the live USB stick or
+CD.</p></li>
+<li><p>Reboot the system.</p></li>
+</ol>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ reboot
+Proceed with reboot? (Yes/No) [No] Yes
+</pre></div>
+</div>
+<p>You will boot now into a permanent VyOS system.</p>
+</div></blockquote>
+</section>
+<section id="pxe-boot">
+<h2>PXE Boot<a class="headerlink" href="#pxe-boot" title="Permalink to this heading"></a></h2>
+<p>VyOS can also be installed through PXE. This is a more complex
+installation method which allows deploying VyOS through the network.</p>
+<p><strong>Requirements</strong></p>
+<ul class="simple">
+<li><p>Clients (where VyOS is to be installed) with a PXE-enabled NIC</p></li>
+<li><p>DHCP Server</p></li>
+<li><p>TFTP Server</p></li>
+<li><p>Webserver (HTTP) - optional, but we will use it to speed up installation</p></li>
+<li><p>VyOS ISO image to be installed (do not use images prior to VyOS 1.2.3)</p></li>
+<li><p>Files <em>pxelinux.0</em> and <em>ldlinux.c32</em> <a class="reference external" href="https://kernel.org/pub/linux/utils/boot/syslinux/">from the Syslinux distribution</a></p></li>
+</ul>
+<section id="configuration">
+<h3>Configuration<a class="headerlink" href="#configuration" title="Permalink to this heading"></a></h3>
+<section id="step-1-dhcp">
+<h4>Step 1: DHCP<a class="headerlink" href="#step-1-dhcp" title="Permalink to this heading"></a></h4>
+<p>Configure a DHCP server to provide the client with:</p>
+<ul class="simple">
+<li><p>An IP address</p></li>
+<li><p>The TFTP server address (DHCP option 66). Sometimes referred as <em>boot server</em></p></li>
+<li><p>The <em>bootfile name</em> (DHCP option 67), which is <em>pxelinux.0</em></p></li>
+</ul>
+<p>In this example we configured an existent VyOS as the DHCP server:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# show service dhcp-server
+ shared-network-name mydhcp {
+     subnet 192.168.1.0/24 {
+         bootfile-name pxelinux.0
+         bootfile-server 192.168.1.50
+         default-router 192.168.1.50
+         range 0 {
+             start 192.168.1.70
+             stop 192.168.1.100
+         }
+     }
+ }
+</pre></div>
+</div>
+</section>
+<section id="step-2-tftp">
+<span id="install-from-tftp"></span><h4>Step 2: TFTP<a class="headerlink" href="#step-2-tftp" title="Permalink to this heading"></a></h4>
+<p>Configure a TFTP server so that it serves the following:</p>
+<ul class="simple">
+<li><p>The <em>pxelinux.0</em> file from the Syslinux distribution</p></li>
+<li><p>The <em>ldlinux.c32</em> file from the Syslinux distribution</p></li>
+<li><p>The kernel of the VyOS software you want to deploy. That is the
+<em>vmlinuz</em> file inside the <em>/live</em> directory of the extracted
+contents from the ISO file.</p></li>
+<li><p>The initial ramdisk of the VyOS ISO you want to deploy. That is the
+<em>initrd.img</em> file inside the <em>/live</em> directory of the extracted
+contents from the ISO file. Do not use an empty (0 bytes) initrd.img
+file you might find, the correct file may have a longer name.</p></li>
+<li><p>A directory named pxelinux.cfg which must contain the configuration
+file. We will use the <a class="reference external" href="https://wiki.syslinux.org/wiki/index.php?title=Config">configuration</a> file shown below, which we named
+<a class="reference external" href="https://wiki.syslinux.org/wiki/index.php?title=PXELINUX#Configuration">default</a>.</p></li>
+</ul>
+<p>In the example we configured our existent VyOS as the TFTP server too:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# show service tftp-server
+ directory /config/tftpboot
+ listen-address 192.168.1.50
+</pre></div>
+</div>
+<p>Example of the contents of the TFTP server:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# ls -hal /config/tftpboot/
+total 29M
+drwxr-sr-x 3 tftp tftp      4.0K Oct 14 00:23 .
+drwxrwsr-x 9 root vyattacfg 4.0K Oct 18 00:05 ..
+-r--r--r-- 1 root vyattacfg  25M Oct 13 23:24 initrd.img-4.19.54-amd64-vyos
+-rwxr-xr-x 1 root vyattacfg 120K Oct 13 23:44 ldlinux.c32
+-rw-r--r-- 1 root vyattacfg  46K Oct 13 23:24 pxelinux.0
+drwxr-xr-x 2 root vyattacfg 4.0K Oct 14 01:10 pxelinux.cfg
+-r--r--r-- 1 root vyattacfg 3.7M Oct 13 23:24 vmlinuz
+
+vyos@vyos# ls -hal /config/tftpboot/pxelinux.cfg
+total 12K
+drwxr-xr-x 2 root vyattacfg 4.0K Oct 14 01:10 .
+drwxr-sr-x 3 tftp tftp      4.0K Oct 14 00:23 ..
+-rw-r--r-- 1 root root       191 Oct 14 01:10 default
+</pre></div>
+</div>
+<p>Example of simple (no menu) configuration file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# cat /config/tftpboot/pxelinux.cfg/default
+DEFAULT VyOS123
+
+LABEL VyOS123
+ KERNEL vmlinuz
+ APPEND initrd=initrd.img-4.19.54-amd64-vyos boot=live nopersistence noautologin nonetworking fetch=http://address:8000/filesystem.squashfs
+</pre></div>
+</div>
+</section>
+<section id="step-3-http">
+<h4>Step 3: HTTP<a class="headerlink" href="#step-3-http" title="Permalink to this heading"></a></h4>
+<p>We also need to provide the <em>filesystem.squashfs</em> file. That is a heavy
+file and TFTP is slow, so you could send it through HTTP to speed up the
+transfer. That is how it is done in our example, you can find that in
+the configuration file above.</p>
+<p><strong>First</strong> run a web server - you can use a simple one like
+<a class="reference external" href="https://docs.python.org/2/library/simplehttpserver.html">Python’s SimpleHTTPServer</a> and start serving the <cite>filesystem.squashfs</cite>
+file. The file can be found inside the <cite>/live</cite> directory of the
+extracted contents of the ISO file.</p>
+<p><strong>Second</strong>, edit the configuration file of the <a class="reference internal" href="#install-from-tftp"><span class="std std-ref">Step 2: TFTP</span></a>
+so that it shows the correct URL at
+<code class="docutils literal notranslate"><span class="pre">fetch=http://&lt;address_of_your_HTTP_server&gt;/filesystem.squashfs</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Do not change the name of the <em>filesystem.squashfs</em> file. If
+you are working with different versions, you can create different
+directories instead.</p>
+</div>
+<p>And <strong>third</strong>, restart the TFTP service. If you are using VyOS as your
+TFTP Server, you can restart the service with
+<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">service</span> <span class="pre">tftpd-hpa</span> <span class="pre">restart</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Make sure the available directories and files in both TFTP
+and HTTP server have the right permissions to be accessed from the
+booting clients.</p>
+</div>
+</section>
+</section>
+<section id="client-boot">
+<h3>Client Boot<a class="headerlink" href="#client-boot" title="Permalink to this heading"></a></h3>
+<p>Finally, turn on your PXE-enabled client or clients. They will
+automatically get an IP address from the DHCP server and start booting
+into VyOS live from the files automatically taken from the TFTP and HTTP
+servers.</p>
+<p>Once finished you will be able to proceed with the <code class="docutils literal notranslate"><span class="pre">install</span> <span class="pre">image</span></code>
+command as in a regular VyOS installation.</p>
+</section>
+</section>
+<section id="known-issues">
+<h2>Known Issues<a class="headerlink" href="#known-issues" title="Permalink to this heading"></a></h2>
+<p>This is a list of known issues that can arise during installation.</p>
+<section id="black-screen-on-install">
+<h3>Black screen on install<a class="headerlink" href="#black-screen-on-install" title="Permalink to this heading"></a></h3>
+<p>GRUB attempts to redirect all output to a serial port for ease of installation
+on headless hosts. This appears to cause a hard lockup on some hardware that
+lacks a serial port, with the result being a black screen after selecting the
+<cite>Live system</cite> option from the installation image.</p>
+<p>The workaround is to type <cite>e</cite> when the boot menu appears and edit the GRUB boot
+options. Specifically, remove the:</p>
+<p><cite>console=ttyS0,115200</cite></p>
+<p>option, and type CTRL-X to boot.</p>
+<p>Installation can be continued as outlined above.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Installation and Image Management" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="virtual/index.html" class="btn btn-neutral float-right" title="Running VyOS in Virtual Environments" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

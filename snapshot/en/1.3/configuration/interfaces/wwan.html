@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WWAN - Wireless Wide-Area-Network &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="WAN load balancing" href="../loadbalancing/index.html" />
+    <link rel="prev" title="WLAN/WIFI - Wireless LAN" href="wireless.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/interfaces/wwan.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bonding.html">Bond / Link Aggregation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bridge.html">Bridge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dummy.html">Dummy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ethernet.html">Ethernet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="geneve.html">GENEVE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="l2tpv3.html">L2TPv3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loopback.html">Loopback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="macsec.html">MACsec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="openvpn.html">OpenVPN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pppoe.html">PPPoE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pseudo-ethernet.html">MACVLAN - Pseudo Ethernet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tunnel.html">Tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vti.html">VTI - Virtual Tunnel Interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vxlan.html">VXLAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireguard.html">WireGuard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireless.html">WLAN/WIFI - Wireless LAN</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">WWAN - Wireless Wide-Area-Network</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#operation">Operation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example">Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#supported-modules">Supported Modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#firmware-update">Firmware Update</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vrf/index.html">VRF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Interfaces</a></li>
+      <li class="breadcrumb-item active">WWAN - Wireless Wide-Area-Network</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/interfaces/wwan.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="wwan-wireless-wide-area-network">
+<span id="wwan-interface"></span><h1>WWAN - Wireless Wide-Area-Network<a class="headerlink" href="#wwan-wireless-wide-area-network" title="Link to this heading"></a></h1>
+<p>The Wireless Wide-Area-Network interface provides access (through a wireless
+modem/wwan) to wireless networks provided by various cellular providers.</p>
+<p>VyOS uses the <cite>interfaces wwan</cite> subsystem for configuration.</p>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<section id="common-interface-configuration">
+<h3>Common interface configuration<a class="headerlink" href="#common-interface-configuration" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-address-address-dhcp-dhcpv6">
+set interfaces wwan &lt;interface&gt; address &lt;address | dhcp |  dhcpv6&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-address-address-dhcp-dhcpv6" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure interface <cite>&lt;interface&gt;</cite> with one or more interface addresses.</p>
+<ul class="simple">
+<li><p><strong>address</strong> can be specified multiple times as IPv4 and/or IPv6
+address, e.g. 192.0.2.1/24 and/or 2001:db8::1/64</p></li>
+<li><p><strong>dhcp</strong> interface address is received by DHCP from a DHCP server
+on this segment.</p></li>
+<li><p><strong>dhcpv6</strong> interface address is received by DHCPv6 from a DHCPv6
+server on this segment.</p></li>
+</ul>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 address 192.0.2.1/24
+set interfaces wwan wwan0 address 2001:db8::1/64
+set interfaces wwan wwan0 address dhcp
+set interfaces wwan wwan0 address dhcpv6
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-description-description">
+set interfaces wwan &lt;interface&gt; description &lt;description&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-description-description" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Set a human readable, descriptive alias for this connection. Alias is used by
+e.g. the <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">interfaces</span></code> command or SNMP based monitoring tools.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 description &#39;This is an awesome interface running on VyOS&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-disable">
+set interfaces wwan &lt;interface&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable given <cite>&lt;interface&gt;</cite>. It will be placed in administratively down
+(<code class="docutils literal notranslate"><span class="pre">A/D</span></code>) state.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 disable
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-disable-link-detect">
+set interfaces wwan &lt;interface&gt; disable-link-detect</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-disable-link-detect" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to direct an interface to not detect any physical state
+changes on a link, for example, when the cable is unplugged.</p>
+<p>Default is to detects physical link state changes.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 disable-link-detect
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-mtu-mtu">
+set interfaces wwan &lt;interface&gt; mtu &lt;mtu&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-mtu-mtu" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure <abbr title="Maximum Transmission Unit">MTU</abbr> on given <cite>&lt;interface&gt;</cite>. It
+is the size (in bytes) of the largest ethernet frame sent on this link.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 mtu 9000
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ip-arp-cache-timeout">
+set interfaces wwan &lt;interface&gt; ip arp-cache-timeout</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ip-arp-cache-timeout" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Once a neighbor has been found, the entry is considered to be valid for at
+least for this specifc time. An entry’s validity will be extended if it
+receives positive feedback from higher level protocols.</p>
+<p>This defaults to 30 seconds.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ip arp-cache-timeout 180
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ip-disable-arp-filter">
+set interfaces wwan &lt;interface&gt; ip disable-arp-filter</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ip-disable-arp-filter" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>If set the kernel can respond to arp requests with addresses from other
+interfaces. This may seem wrong but it usually makes sense, because it
+increases the chance of successful communication. IP addresses are owned by
+the complete host on Linux, not by particular interfaces. Only for more
+complex setups like load-balancing, does this behaviour cause problems.</p>
+<p>If not set (default) allows you to have multiple network interfaces on the
+same subnet, and have the ARPs for each interface be answered based on whether
+or not the kernel would route a packet from the ARP’d IP out that interface
+(therefore you must use source based routing for this to work).</p>
+<p>In other words it allows control of which cards (usually 1) will respond to an
+arp request.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ip disable-arp-filter
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ip-disable-forwarding">
+set interfaces wwan &lt;interface&gt; ip disable-forwarding</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ip-disable-forwarding" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure interface-specific Host/Router behaviour. If set, the interface will
+switch to host mode and IPv6 forwarding will be disabled on this interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ip disable-forwarding
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ip-enable-arp-accept">
+set interfaces wwan &lt;interface&gt; ip enable-arp-accept</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ip-enable-arp-accept" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Define behavior for gratuitous ARP frames who’s IP is not already present in
+the ARP table. If configured create new entries in the ARP table.</p>
+<p>Both replies and requests type gratuitous arp will trigger the ARP table to be
+updated, if this setting is on.</p>
+<p>If the ARP table already contains the IP address of the gratuitous arp frame,
+the arp table will be updated regardless if this setting is on or off.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ip enable-arp-accept
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ip-enable-arp-announce">
+set interfaces wwan &lt;interface&gt; ip enable-arp-announce</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ip-enable-arp-announce" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Define different restriction levels for announcing the local source IP address
+from IP packets in ARP requests sent on interface.</p>
+<p>Use any local address, configured on any interface if this is not set.</p>
+<p>If configured, try to avoid local addresses that are not in the target’s
+subnet for this interface. This mode is useful when target hosts reachable via
+this interface require the source IP address in ARP requests to be part of
+their logical network configured on the receiving interface. When we generate
+the request we will check all our subnets that include the target IP and will
+preserve the source address if it is from such subnet. If there is no such
+subnet we select source address according to the rules for level 2.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ip enable-arp-announce
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ip-enable-arp-ignore">
+set interfaces wwan &lt;interface&gt; ip enable-arp-ignore</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ip-enable-arp-ignore" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Define different modes for sending replies in response to received ARP
+requests that resolve local target IP addresses:</p>
+<p>If configured, reply only if the target IP address is local address configured
+on the incoming interface.</p>
+<p>If this option is unset (default), reply for any local target IP address,
+configured on any interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ip enable-arp-ignore
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ip-enable-proxy-arp">
+set interfaces wwan &lt;interface&gt; ip enable-proxy-arp</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ip-enable-proxy-arp" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to enable proxy Address Resolution Protocol (ARP) on this
+interface. Proxy ARP allows an Ethernet interface to respond with its own
+<abbr title="Media Access Control">MAC</abbr> address to ARP requests for destination IP
+addresses on subnets attached to other interfaces on the system. Subsequent
+packets sent to those destination IP addresses are forwarded appropriately by
+the system.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ip enable-proxy-arp
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ip-proxy-arp-pvlan">
+set interfaces wwan &lt;interface&gt; ip proxy-arp-pvlan</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ip-proxy-arp-pvlan" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Private VLAN proxy arp. Basically allow proxy arp replies back to the same
+interface (from which the ARP request/solicitation was received).</p>
+<p>This is done to support (ethernet) switch features, like <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3069.html"><strong>RFC 3069</strong></a>, where
+the individual ports are NOT allowed to communicate with each other, but they
+are allowed to talk to the upstream router. As described in <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3069.html"><strong>RFC 3069</strong></a>, it is
+possible to allow these hosts to communicate through the upstream router by
+proxy_arp’ing.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Don’t need to be used together with proxy_arp.</p>
+</div>
+<p>This technology is known by different names:</p>
+<ul class="simple">
+<li><p>In <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3069.html"><strong>RFC 3069</strong></a> it is called VLAN Aggregation</p></li>
+<li><p>Cisco and Allied Telesyn call it Private VLAN</p></li>
+<li><p>Hewlett-Packard call it Source-Port filtering or port-isolation</p></li>
+<li><p>Ericsson call it MAC-Forced Forwarding (RFC Draft)</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ip-source-validation-strict-loose-disable">
+set interfaces wwan &lt;interface&gt; ip source-validation &lt;strict | loose | disable&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ip-source-validation-strict-loose-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Enable policy for source validation by reversed path, as specified in
+<span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3704.html"><strong>RFC 3704</strong></a>. Current recommended practice in <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3704.html"><strong>RFC 3704</strong></a> is to enable strict
+mode to prevent IP spoofing from DDos attacks. If using asymmetric routing
+or other complicated routing, then loose mode is recommended.</p>
+<ul class="simple">
+<li><p>strict: Each incoming packet is tested against the FIB and if the interface
+is not the best reverse path the packet check will fail. By default failed
+packets are discarded.</p></li>
+<li><p>loose: Each incoming packet’s source address is also tested against the FIB
+and if the source address is not reachable via any interface the packet
+check will fail.</p></li>
+<li><p>disable: No source validation</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ipv6-address-autoconf">
+set interfaces wwan &lt;interface&gt; ipv6 address autoconf</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ipv6-address-autoconf" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><abbr title="Stateless Address Autoconfiguration">SLAAC</abbr> <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4862.html"><strong>RFC 4862</strong></a>. IPv6 hosts
+can configure themselves automatically when connected to an IPv6 network using
+the Neighbor Discovery Protocol via <abbr title="Internet Control Message Protocol version 6">ICMPv6</abbr> router discovery messages. When first connected to a
+network, a host sends a link-local router solicitation multicast request for
+its configuration parameters; routers respond to such a request with a router
+advertisement packet that contains Internet Layer configuration parameters.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method automatically disables IPv6 traffic forwarding on the
+interface in question.</p>
+</div>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ipv6 address autoconf
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ipv6-address-eui64-prefix">
+set interfaces wwan &lt;interface&gt; ipv6 address eui64 &lt;prefix&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ipv6-address-eui64-prefix" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><abbr title="64-Bit Extended Unique Identifier">EUI-64</abbr> as specified in
+<span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4291.html"><strong>RFC 4291</strong></a> allows a host to assign iteslf a unique 64-Bit IPv6 address.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ipv6 address eui64 2001:db8:beef::/64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ipv6-address-no-default-link-local">
+set interfaces wwan &lt;interface&gt; ipv6 address no-default-link-local</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ipv6-address-no-default-link-local" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Do not assign a link-local IPv6 address to this interface.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ipv6 address no-default-link-local
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-ipv6-disable-forwarding">
+set interfaces wwan &lt;interface&gt; ipv6 disable-forwarding</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-ipv6-disable-forwarding" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure interface-specific Host/Router behaviour. If set, the interface will
+switch to host mode and IPv6 forwarding will be disabled on this interface.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 ipv6 disable-forwarding
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-vrf-vrf">
+set interfaces wwan &lt;interface&gt; vrf &lt;vrf&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-vrf-vrf" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Place interface in given VRF instance.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>There is an entire chapter about how to configure a <a class="reference internal" href="../vrf/index.html#vrf"><span class="std std-ref">VRF</span></a>,
+please check this for additional information.</p>
+</div>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 vrf red
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>DHCP(v6)</strong></p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcp-options-client-id-description">
+set interfaces wwan &lt;interface&gt; dhcp-options client-id &lt;description&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcp-options-client-id-description" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2131.html"><strong>RFC 2131</strong></a> states: The client MAY choose to explicitly provide the identifier
+through the ‘client identifier’ option. If the client supplies a ‘client
+identifier’, the client MUST use the same ‘client identifier’ in all
+subsequent messages, and the server MUST use that identifier to identify the
+client.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcp-options client-id &#39;foo-bar&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcp-options-host-name-hostname">
+set interfaces wwan &lt;interface&gt; dhcp-options host-name &lt;hostname&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcp-options-host-name-hostname" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Instead of sending the real system hostname to the DHCP server, overwrite the
+host-name with this given-value.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcp-options host-name &#39;VyOS&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcp-options-vendor-class-id-vendor-id">
+set interfaces wwan &lt;interface&gt; dhcp-options vendor-class-id &lt;vendor-id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcp-options-vendor-class-id-vendor-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>The vendor-class-id option can be used to request a specific class of vendor
+options from the server.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcp-options vendor-class-id &#39;VyOS&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcp-options-no-default-route">
+set interfaces wwan &lt;interface&gt; dhcp-options no-default-route</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcp-options-no-default-route" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Only request an address from the DHCP server but do not request a default
+gateway.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcp-options no-default-route
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-duid-duid">
+set interfaces wwan &lt;interface&gt; dhcpv6-options duid &lt;duid&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-duid-duid" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>The DHCP unique identifier (DUID) is used by a client to get an IP address
+from a DHCPv6 server. It has a 2-byte DUID type field, and a variable-length
+identifier field up to 128 bytes. Its actual length depends on its type. The
+server compares the DUID with its database and delivers configuration data
+(address, lease times, DNS servers, etc.) to the client.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 duid &#39;0e:00:00:01:00:01:27:71:db:f0:00:50:56:bf:c5:6d&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-parameters-only">
+set interfaces wwan &lt;interface&gt; dhcpv6-options parameters-only</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-parameters-only" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This statement specifies dhcp6c to only exchange informational configuration
+parameters with servers. A list of DNS server addresses is an example of such
+parameters. This statement is useful when the client does not need stateful
+configuration parameters such as IPv6 addresses or prefixes.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcpv6-options parameters-only
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-rapid-commit">
+set interfaces wwan &lt;interface&gt; dhcpv6-options rapid-commit</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-rapid-commit" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>When rapid-commit is specified, dhcp6c will include a rapid-commit option in
+solicit messages and wait for an immediate reply instead of advertisements.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcpv6-options rapid-commit
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-temporary">
+set interfaces wwan &lt;interface&gt; dhcpv6-options temporary</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-temporary" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Request only a temporary address and not form an IA_NA (Identity Association
+for Non-temporary Addresses) partnership.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcpv6-options temporary
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>DHCPv6 Prefix Delegation (PD)</strong></p>
+<p>VyOS 1.3 (equuleus) supports DHCPv6-PD (<span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3633.html"><strong>RFC 3633</strong></a>). DHCPv6 Prefix Delegation
+is supported by most ISPs who provide native IPv6 for consumers on fixed
+networks.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-pd-id-length-length">
+set interfaces wwan &lt;interface&gt; dhcpv6-options pd &lt;id&gt; length &lt;length&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-pd-id-length-length" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Some ISPs by default only delegate a /64 prefix. To request for a specific
+prefix size use this option to request for a bigger delegation for this pd
+<cite>&lt;id&gt;</cite>. This value is in the range from 32 - 64 so you could request up to a
+/32 prefix (if your ISP allows this) down to a /64 delegation.</p>
+<p>The default value corresponds to 64.</p>
+<p>To request a /56 prefix from your ISP use:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcpv6-options pd 0 length 56
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-pd-id-interface-delegatee-address-address">
+set interfaces wwan &lt;interface&gt; dhcpv6-options pd &lt;id&gt; interface &lt;delegatee&gt; address &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-pd-id-interface-delegatee-address-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specify the interface address used locally on the interfcae where the prefix
+has been delegated to. ID must be a decimal integer.</p>
+<p>It will be combined with the delegated prefix and the sla-id to form a
+complete interface address. The default is to use the EUI-64 address of the
+interface.</p>
+<p>Example: Delegate a /64 prefix to interface eth8 which will use a local
+address on this router of <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;::ffff</span></code>, as the address 65534 will
+correspond to <code class="docutils literal notranslate"><span class="pre">ffff</span></code> in hexadecimal notation.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcpv6-options pd 0 interface eth8 address 65534
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-pd-id-interface-delegatee-sla-id-id">
+set interfaces wwan &lt;interface&gt; dhcpv6-options pd &lt;id&gt; interface &lt;delegatee&gt; sla-id &lt;id&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-dhcpv6-options-pd-id-interface-delegatee-sla-id-id" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specify the identifier value of the site-level aggregator (SLA) on the
+interface. ID must be a decimal number greater then 0 which fits in the
+length of SLA IDs (see below).</p>
+<p>Example: If ID is 1 and the client is delegated an IPv6 prefix
+2001:db8:ffff::/48, dhcp6c will combine the two values into a single IPv6
+prefix, 2001:db8:ffff:1::/64, and will configure the prefix on the specified
+interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 dhcpv6-options pd 0 interface eth8 sla-id 1
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="wirelessmodem-wwan-options">
+<h3>WirelessModem (WWAN) options<a class="headerlink" href="#wirelessmodem-wwan-options" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-interfaces-wwan-interface-apn-apn">
+set interfaces wwan &lt;interface&gt; apn &lt;apn&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-interfaces-wwan-interface-apn-apn" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Every WWAN connection requires an <abbr title="Access Point Name">APN</abbr> which is
+used by the client to dial into the ISPs network. This is a mandatory
+parameter. Contact your Service Provider for correct APN.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="operation">
+<h2>Operation<a class="headerlink" href="#operation" title="Link to this heading"></a></h2>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface">
+show interfaces wwan &lt;interface&gt;</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show detailed information on given <cite>&lt;interface&gt;</cite></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0
+wwan0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc pfifo_fast state UNKNOWN group default qlen 1000
+    link/ether 02:c2:f3:00:01:02 brd ff:ff:ff:ff:ff:ff
+    inet 10.155.144.12/30 brd 10.155.144.15 scope global dynamic wwan0
+       valid_lft 7012sec preferred_lft 7012sec
+    inet6 fe80::c2:f3ff:fe00:0102/64 scope link
+       valid_lft forever preferred_lft forever
+
+    RX:  bytes  packets  errors  dropped  overrun       mcast
+           640        2       0        0        0           0
+    TX:  bytes  packets  errors  dropped  carrier  collisions
+          3229       16       0        0        0           0
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-summary">
+show interfaces wwan &lt;interface&gt; summary</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-summary" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show detailed information summary on given <cite>&lt;interface&gt;</cite></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 summary
+  --------------------------------
+  General  |            dbus path: /org/freedesktop/ModemManager1/Modem/0
+           |            device id: 79f4e9cc2e9fc8d4a3b8c8f6327c2e363170194d
+  --------------------------------
+  Hardware |         manufacturer: Sierra Wireless, Incorporated
+           |                model: MC7710
+           |             revision: SWI9200X_03.05.29.03ap r6485 CNSHZ-ED-XP0031 2014/12/02 17:53:15
+           |         h/w revision: 1.0
+           |            supported: gsm-umts, lte
+           |              current: gsm-umts, lte
+           |         equipment id: 358xxxxxxxxxxxx
+  --------------------------------
+  System   |               device: /sys/devices/pci0000:00/0000:00:13.0/usb3/3-1/3-1.3
+           |              drivers: qcserial, qmi_wwan
+           |               plugin: Generic
+           |         primary port: cdc-wdm0
+           |                ports: ttyUSB0 (qcdm), ttyUSB2 (at), cdc-wdm0 (qmi), wwan0 (net)
+  --------------------------------
+  Numbers  |                  own: 4917xxxxxxxx
+  --------------------------------
+  Status   |                 lock: sim-pin2
+           |       unlock retries: sim-pin (3), sim-pin2 (3), sim-puk (10), sim-puk2 (10)
+           |                state: connected
+           |          power state: on
+           |          access tech: lte
+           |       signal quality: 63% (recent)
+  --------------------------------
+  Modes    |            supported: allowed: 2g; preferred: none
+           |                       allowed: 3g; preferred: none
+           |                       allowed: 4g; preferred: none
+           |                       allowed: 2g, 3g; preferred: 3g
+           |                       allowed: 2g, 3g; preferred: 2g
+           |                       allowed: 2g, 4g; preferred: 4g
+           |                       allowed: 2g, 4g; preferred: 2g
+           |                       allowed: 3g, 4g; preferred: 3g
+           |                       allowed: 3g, 4g; preferred: 4g
+           |                       allowed: 2g, 3g, 4g; preferred: 4g
+           |                       allowed: 2g, 3g, 4g; preferred: 3g
+           |                       allowed: 2g, 3g, 4g; preferred: 2g
+           |              current: allowed: 2g, 3g, 4g; preferred: 2g
+  --------------------------------
+  Bands    |            supported: egsm, dcs, pcs, utran-1, utran-8, eutran-1, eutran-3,
+           |                       eutran-7, eutran-8, eutran-20
+           |              current: egsm, dcs, pcs, utran-1, utran-8, eutran-1, eutran-3,
+           |                       eutran-7, eutran-8, eutran-20
+  --------------------------------
+  IP       |            supported: ipv4, ipv6, ipv4v6
+  --------------------------------
+  3GPP     |                 imei: 358xxxxxxxxxxxx
+           |          operator id: 26201
+           |        operator name: Telekom.de
+           |         registration: home
+  --------------------------------
+  3GPP EPS | ue mode of operation: ps-1
+  --------------------------------
+  SIM      |            dbus path: /org/freedesktop/ModemManager1/SIM/0
+  --------------------------------
+  Bearer   |            dbus path: /org/freedesktop/ModemManager1/Bearer/0
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-capabilities">
+show interfaces wwan &lt;interface&gt; capabilities</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-capabilities" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show WWAN module hardware capabilities.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 capabilities
+Max TX channel rate: &#39;50000000&#39;
+Max RX channel rate: &#39;100000000&#39;
+Data Service: &#39;simultaneous-cs-ps&#39;
+SIM: &#39;supported&#39;
+Networks: &#39;gsm, umts, lte&#39;
+Bands: &#39;gsm-dcs-1800, gsm-900-extended, gsm-900-primary, gsm-pcs-1900, wcdma-2100, wcdma-900&#39;
+LTE bands: &#39;1, 3, 7, 8, 20&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-firmware">
+show interfaces wwan &lt;interface&gt; firmware</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-firmware" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show WWAN module firmware.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 firmware
+Model: MC7710
+Boot version: SWI9200X_03.05.29.03bt r6485 CNSHZ-ED-XP0031 2014/12/02 17:33:08
+AMSS version: SWI9200X_03.05.29.03ap r6485 CNSHZ-ED-XP0031 2014/12/02 17:53:15
+SKU ID: unknown
+Package ID: unknown
+Carrier ID: 0
+Config version: unknown
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-imei">
+show interfaces wwan &lt;interface&gt; imei</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-imei" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show WWAN module IMEI.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 imei
+ESN: &#39;0&#39;
+IMEI: &#39;358xxxxxxxxxxxx&#39;
+MEID: &#39;unknown&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-imsi">
+show interfaces wwan &lt;interface&gt; imsi</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-imsi" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show WWAN module IMSI.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 imsi
+IMSI: &#39;262xxxxxxxxxxxx&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-model">
+show interfaces wwan &lt;interface&gt; model</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-model" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show WWAN module model.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 model
+Model: &#39;MC7710&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-msisdn">
+show interfaces wwan &lt;interface&gt; msisdn</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-msisdn" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show WWAN module MSISDN.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 msisdn
+MSISDN: &#39;4917xxxxxxxx&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-revision">
+show interfaces wwan &lt;interface&gt; revision</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-revision" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show WWAN module hardware revision.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 revision
+Revision: &#39;SWI9200X_03.05.29.03ap r6485 CNSHZ-ED-XP0031 2014/12/02 17:53:15&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-signal">
+show interfaces wwan &lt;interface&gt; signal</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-signal" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show WWAN module signal strength.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 signal
+LTE:
+RSSI: &#39;-74 dBm&#39;
+RSRQ: &#39;-7 dB&#39;
+RSRP: &#39;-100 dBm&#39;
+SNR: &#39;13.0 dB&#39;
+Radio Interface:   &#39;lte&#39;
+Active Band Class: &#39;eutran-3&#39;
+Active Channel:    &#39;1300&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-interfaces-wwan-interface-sim">
+show interfaces wwan &lt;interface&gt; sim</span>
+<a class="cmdlink" href="#opcmd-show-interfaces-wwan-interface-sim" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Show WWAN module SIM card information.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces wwan wwan0 sim
+Provisioning applications:
+Primary GW:   slot &#39;1&#39;, application &#39;1&#39;
+Primary 1X:   session doesn&#39;t exist
+Secondary GW: session doesn&#39;t exist
+Secondary 1X: session doesn&#39;t exist
+Slot [1]:
+Card state: &#39;present&#39;
+UPIN state: &#39;not-initialized&#39;
+UPIN retries: &#39;0&#39;
+UPUK retries: &#39;0&#39;
+Application [1]:
+Application type:  &#39;usim (2)&#39;
+Application state: &#39;ready&#39;
+Application ID:
+A0:00:00:00:87:10:02:FF:49:94:20:89:03:10:00:00
+Personalization state: &#39;ready&#39;
+UPIN replaces PIN1: &#39;no&#39;
+PIN1 state: &#39;disabled&#39;
+PIN1 retries: &#39;3&#39;
+PUK1 retries: &#39;10&#39;
+PIN2 state: &#39;enabled-not-verified&#39;
+PIN2 retries: &#39;3&#39;
+PUK2 retries: &#39;10&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+<p>The following example is based on a Sierra Wireless MC7710 miniPCIe card (only
+the form factor in reality it runs UBS) and Deutsche Telekom as ISP. The card
+is assembled into a <a class="reference internal" href="../../installation/vyos-on-baremetal.html#pc-engines-apu4"><span class="std std-ref">PC Engines APU4</span></a>.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces wwan wwan0 apn &#39;internet.telekom&#39;
+set interfaces wwan wwan0 address &#39;dhcp&#39;
+</pre></div>
+</div>
+</section>
+<section id="supported-modules">
+<h2>Supported Modules<a class="headerlink" href="#supported-modules" title="Link to this heading"></a></h2>
+<p>The following hardware modules have been tested successfully in an
+<a class="reference internal" href="../../installation/vyos-on-baremetal.html#pc-engines-apu4"><span class="std std-ref">PC Engines APU4</span></a> board:</p>
+<ul class="simple">
+<li><p>Sierra Wireless AirPrime MC7304 miniPCIe card (LTE)</p></li>
+<li><p>Sierra Wireless AirPrime MC7430 miniPCIe card (LTE)</p></li>
+<li><p>Sierra Wireless AirPrime MC7455 miniPCIe card (LTE)</p></li>
+<li><p>Sierra Wireless AirPrime MC7710 miniPCIe card (LTE)</p></li>
+<li><p>Huawei ME909u-521 miniPCIe card (LTE)</p></li>
+<li><p>Huawei ME909s-120 miniPCIe card (LTE)</p></li>
+</ul>
+</section>
+<section id="firmware-update">
+<h2>Firmware Update<a class="headerlink" href="#firmware-update" title="Link to this heading"></a></h2>
+<p>All available WWAN cards have a build in, reprogrammable firmware. Most of the
+vendors provide a regular update to the firmware used in the baseband chip.</p>
+<p>As VyOS makes use of the QMI interface to connect to the WWAN modem cards, also
+the firmware can be reprogrammed.</p>
+<p>To update the firmware, VyOS also ships the <cite>qmi-firmware-update</cite> binary. To
+upgrade the firmware of an e.g. Sierra Wireless MC7710 module to the firmware
+provided in the file <code class="docutils literal notranslate"><span class="pre">9999999_9999999_9200_03.05.14.00_00_generic_000.000_001_SPKG_MC.cwe</span></code>
+use the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>qmi-firmware-update<span class="w"> </span>--update<span class="w"> </span>-d<span class="w"> </span><span class="m">1199</span>:68a2<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>9999999_9999999_9200_03.05.14.00_00_generic_000.000_001_SPKG_MC.cwe
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="wireless.html" class="btn btn-neutral float-left" title="WLAN/WIFI - Wireless LAN" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../loadbalancing/index.html" class="btn btn-neutral float-right" title="WAN load balancing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

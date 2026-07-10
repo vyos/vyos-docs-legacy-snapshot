@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zone-Policy example &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="VyOS BGP ipv6 unnumbered with extended nexthop" href="bgp-ipv6-unnumbered.html" />
+    <link rel="prev" title="DHCP Relay through GRE-Bridge" href="dhcp-relay-through-gre-bridge.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configexamples/zone-policy.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Configuration Blueprints</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dhcp-relay-through-gre-bridge.html">DHCP Relay through GRE-Bridge</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Zone-Policy example</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#native-ipv4-and-ipv6">Native IPv4 and IPv6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#zones-basics">Zones Basics</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bgp-ipv6-unnumbered.html">VyOS BGP ipv6 unnumbered with extended nexthop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ospf-unnumbered.html">VyOS OSPF unnumbered with ecmp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-bgp.html">Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-dual-bgp.html">Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tunnelbroker-ipv6.html">VyOS Tunnelbroker.net IPv6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wan-load-balancing.html">WAN Load Balancer examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dmvpn.html">VyOS DMVPN Hub</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Configuration Blueprints</a></li>
+      <li class="breadcrumb-item active">Zone-Policy example</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/configexamples/zone-policy.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="zone-policy-example">
+<span id="examples-zone-policy"></span><h1>Zone-Policy example<a class="headerlink" href="#zone-policy-example" title="Permalink to this heading"></a></h1>
+<section id="native-ipv4-and-ipv6">
+<h2>Native IPv4 and IPv6<a class="headerlink" href="#native-ipv4-and-ipv6" title="Permalink to this heading"></a></h2>
+<p>We have three networks.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>WAN - 172.16.10.0/24, 2001:0DB8:0:9999::0/64
+LAN - 192.168.100.0/24, 2001:0DB8:0:AAAA::0/64
+DMZ - 192.168.200.0/24, 2001:0DB8:0:BBBB::0/64
+</pre></div>
+</div>
+<p>This specific example is for a router on a stick, but is very easily adapted
+for however many NICs you have.</p>
+<p>[<a class="reference external" href="http://imgur.com/Alz1J.png">http://imgur.com/Alz1J.png</a> Topology Image]</p>
+<p>The VyOS interface is assigned the .1/:1 address of their respective networks.
+WAN is on VLAN 10, LAN on VLAN 20, and DMZ on VLAN 30.</p>
+<p>It will look something like this:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>interfaces {
+    ethernet eth0 {
+        duplex auto
+        hw-id 00:0c:29:6e:2a:92
+        smp_affinity auto
+        speed auto
+        vif 10 {
+            address 172.16.10.1/24
+            address 2001:db8:0:9999::1/64
+        }
+        vif 20 {
+            address 192.168.100.1/24
+            address 2001:db8:0:AAAA::1/64
+        }
+        vif 30 {
+            address 192.168.200.1/24
+            address 2001:db8:0:BBBB::1/64
+        }
+    }
+    loopback lo {
+    }
+}
+</pre></div>
+</div>
+</section>
+<section id="zones-basics">
+<h2>Zones Basics<a class="headerlink" href="#zones-basics" title="Permalink to this heading"></a></h2>
+<p>Each interface is assigned to a zone. The interface can be physical or virtual
+such as tunnels (VPN, pptp, gre, etc) and are treated exactly the same.</p>
+<p>Traffic flows from zone A to zone B. That flow is what I refer to as a
+zone-pair-direction. eg. A-&gt;B and B-&gt;A are two zone-pair-destinations.</p>
+<p>Ruleset are created per zone-pair-direction.</p>
+<p>I name rule sets to indicate which zone-pair-direction they represent. eg.
+ZoneA-ZoneB or ZoneB-ZoneA. LAN-DMZ, DMZ-LAN.</p>
+<p>In VyOS, you have to have unique Ruleset names. In the event of overlap, I
+add a “-6” to the end of v6 rulesets. eg. LAN-DMZ, LAN-DMZ-6. This allows for
+each auto-completion and uniqueness.</p>
+<p>In this example we have 4 zones. LAN, WAN, DMZ, Local. The local zone is the
+firewall itself.</p>
+<p>If your computer is on the LAN and you need to SSH into your VyOS box, you
+would need a rule to allow it in the LAN-Local ruleset. If you want to access
+a webpage from your VyOS box, you need a rule to allow it in the Local-LAN
+ruleset.</p>
+<p>In rules, it is good to keep them named consistently. As the number of rules
+you have grows, the more consistency you have, the easier your life will be.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Rule 1 - State Established, Related
+Rule 2 - State Invalid
+Rule 100 - ICMP
+Rule 200 - Web
+Rule 300 - FTP
+Rule 400 - NTP
+Rule 500 - SMTP
+Rule 600 - DNS
+Rule 700 - DHCP
+Rule 800 - SSH
+Rule 900 - IMAPS
+</pre></div>
+</div>
+<p>The first two rules are to deal with the idiosyncrasies of VyOS and iptables.</p>
+<p>Zones and Rulesets both have a default action statement. When using
+Zone-Policies, the default action is set by the zone-policy statement and is
+represented by rule 10000.</p>
+<p>It is good practice to log both accepted and denied traffic. It can save you
+significant headaches when trying to troubleshoot a connectivity issue.</p>
+<p>To add logging to the default rule, do:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall name &lt;ruleSet&gt; enable-default-log
+</pre></div>
+</div>
+<p>By default, iptables does not allow traffic for established session to return,
+so you must explicitly allow this. I do this by adding two rules to every
+ruleset. 1 allows established and related state packets through and rule 2
+drops and logs invalid state packets. We place the established/related rule at
+the top because the vast majority of traffic on a network is established and
+the invalid rule to prevent invalid state packets from mistakenly being matched
+against other rules. Having the most matched rule listed first reduces CPU load
+in high volume environments. Note: I have filed a bug to have this added as a
+default action as well.</p>
+<p>‘’It is important to note, that you do not want to add logging to the
+established state rule as you will be logging both the inbound and outbound
+packets for each session instead of just the initiation of the session.
+Your logs will be massive in a very short period of time.’’</p>
+<p>In VyOS you must have the interfaces created before you can apply it to the
+zone and the rulesets must be created prior to applying it to a zone-policy.</p>
+<p>I create/configure the interfaces first. Build out the rulesets for each
+zone-pair-direction which includes at least the three state rules. Then I setup
+the zone-policies.</p>
+<p>Zones do not allow for a default action of accept; either drop or reject.
+It is important to remember this because if you apply an interface to a zone
+and commit, any active connections will be dropped. Specifically, if you are
+SSH’d into VyOS and add local or the interface you are connecting through to a
+zone and do not have rulesets in place to allow SSH and established sessions,
+you will not be able to connect.</p>
+<p>The following are the rules that were created for this example
+(may not be complete), both in IPv4 and IPv6. If there is no IP specified,
+then the source/destination address is not explicit.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>WAN – DMZ:192.168.200.200 – tcp/80
+WAN – DMZ:192.168.200.200 – tcp/443
+WAN – DMZ:192.168.200.200 – tcp/25
+WAN – DMZ:192.168.200.200 – tcp/53
+WAN – DMZ:2001:0DB8:0:BBBB::200 – tcp/80
+WAN – DMZ:2001:0DB8:0:BBBB::200 – tcp/443
+WAN – DMZ:2001:0DB8:0:BBBB::200 – tcp/25
+WAN – DMZ:2001:0DB8:0:BBBB::200 – tcp/53
+
+DMZ - Local - tcp/53
+DMZ - Local - tcp/123
+DMZ - Local - tcp/67,68
+
+LAN - Local - tcp/53
+LAN - Local - tcp/123
+LAN - Local - tcp/67,68
+LAN:192.168.100.10 - Local - tcp/22
+LAN:2001:0DB8:0:AAAA::10 - Local - tcp/22
+
+LAN - WAN - tcp/80
+LAN - WAN - tcp/443
+LAN - WAN - tcp/22
+LAN - WAN - tcp/20,21
+
+DMZ - WAN - tcp/80
+DMZ - WAN - tcp/443
+DMZ - WAN - tcp/22
+DMZ - WAN - tcp/20,21
+DMZ - WAN - tcp/53
+DMZ - WAN - udp/53
+
+Local - WAN - tcp/80
+Local - WAN - tcp/443
+Local - WAN - tcp/20,21
+
+Local - DMZ - tcp/25
+Local - DMZ - tcp/67,68
+Local - DMZ - tcp/53
+Local - DMZ - udp/53
+
+Local - LAN - tcp/67,68
+
+LAN - DMZ - tcp/80
+LAN - DMZ - tcp/443
+LAN - DMZ - tcp/993
+LAN:2001:0DB8:0:AAAA::10 - DMZ:2001:0DB8:0:BBBB::200 - tcp/22
+LAN:192.168.100.10 - DMZ:192.168.200.200 - tcp/22
+</pre></div>
+</div>
+<p>Since we have 4 zones, we need to setup the following rulesets.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Lan-wan
+Lan-local
+Lan-dmz
+Wan-lan
+Wan-local
+Wan-dmz
+Local-lan
+Local-wan
+Local-dmz
+Dmz-lan
+Dmz-wan
+Dmz-local
+</pre></div>
+</div>
+<p>Even if the two zones will never communicate, it is a good idea to create the
+zone-pair-direction rulesets and set enable-default-log. This will allow you to
+log attempts to access the networks. Without it, you will never see the
+connection attempts.</p>
+<p>This is an example of the three base rules.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>name wan-lan {
+  default-action drop
+  enable-default-log
+  rule 1 {
+    action accept
+    state {
+      established enable
+      related enable
+    }
+  }
+  rule 2 {
+    action drop
+    log enable
+    state {
+      invalid enable
+    }
+  }
+}
+</pre></div>
+</div>
+<p>Here is an example of an IPv6 DMZ-WAN ruleset.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ipv6-name dmz-wan-6 {
+  default-action drop
+  enable-default-log
+  rule 1 {
+    action accept
+    state {
+      established enable
+      related enable
+    }
+  }
+  rule 2 {
+    action drop
+    log enable
+    state {
+      invalid enable
+  }
+  rule 100 {
+    action accept
+    log enable
+    protocol ipv6-icmp
+  }
+  rule 200 {
+    action accept
+    destination {
+      port 80,443
+    }
+    log enable
+    protocol tcp
+  }
+  rule 300 {
+    action accept
+    destination {
+      port 20,21
+    }
+    log enable
+    protocol tcp
+  }
+  rule 500 {
+    action accept
+    destination {
+      port 25
+    }
+    log enable
+    protocol tcp
+    source {
+      address 2001:db8:0:BBBB::200
+    }
+  }
+  rule 600 {
+    action accept
+    destination {
+      port 53
+    }
+    log enable
+    protocol tcp_udp
+    source {
+      address 2001:db8:0:BBBB::200
+    }
+  }
+  rule 800 {
+    action accept
+    destination {
+    port 22
+    }
+    log enable
+    protocol tcp
+  }
+}
+</pre></div>
+</div>
+<p>Once you have all of your rulesets built, then you need to create your
+zone-policy.</p>
+<p>Start by setting the interface and default action for each zone.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set zone-policy zone dmz default-action drop
+set zone-policy zone dmz interface eth0.30
+</pre></div>
+</div>
+<p>In this case, we are setting the v6 ruleset that represents traffic sourced
+from the LAN, destined for the DMZ.
+Because the zone-policy firewall syntax is a little awkward, I keep it straight
+by thinking of it backwards.</p>
+<blockquote>
+<div><p>set zone-policy zone dmz from lan firewall ipv6-name lan-dmz-6</p>
+</div></blockquote>
+<p>dmz-lan policy is lan-dmz. You can get a rhythm to it when you build out a bunch at one time.</p>
+<p>In the end, you will end up with something like this config. I took out everything but the Firewall, Interfaces, and zone-policy sections. It is long enough as is.
+== IPv6 Tunnel ==</p>
+<p>If you are using a IPv6 tunnel from HE.net or someone else, the basis is the same except you have two WAN interface. One for v4 and one for v6.</p>
+<p>You would have 5 zones instead of just 4 and you would configure your v6 ruleset between your tunnel interface and your LAN/DMZ zones instead of to the WAN.</p>
+<p>LAN, WAN, DMZ, local and TUN (tunnel)</p>
+<p>v6 pairs would be:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>lan-tun
+lan-local
+lan-dmz
+tun-lan
+tun-local
+tun-dmz
+local-lan
+local-tun
+local-dmz
+dmz-lan
+dmz-tun
+dmz-local
+</pre></div>
+</div>
+<p>Notice, none go to WAN since WAN wouldn’t have a v6 address on it.</p>
+<p>You would have to add a couple of rules on your wan-local ruleset to allow protocol 41 in.</p>
+<p>Something like:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rule 400 {
+  action accept
+  destination {
+    address 172.16.10.1
+  }
+  log enable
+  protocol 41
+  source {
+    address ip.of.tunnel.broker
+  }
+}
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dhcp-relay-through-gre-bridge.html" class="btn btn-neutral float-left" title="DHCP Relay through GRE-Bridge" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bgp-ipv6-unnumbered.html" class="btn btn-neutral float-right" title="VyOS BGP ipv6 unnumbered with extended nexthop" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

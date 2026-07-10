@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMVPN &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="PPTP-Server" href="pptp.html" />
+    <link rel="prev" title="GRE/IPsec" href="ipsec.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/vpn/dmvpn.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">VPN</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="l2tp.html">L2TP over IPsec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="site2site_ipsec.html">Site-to-Site</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipsec.html">GRE/IPsec</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">DMVPN</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#hub-configuration">HUB Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hub-on-aws-configuration-specifics">HUB on AWS Configuration Specifics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spoke-configuration">SPOKE Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pptp.html">PPTP-Server</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">VPN</a></li>
+      <li class="breadcrumb-item active">DMVPN</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/vpn/dmvpn.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dmvpn">
+<span id="vpn-dmvpn"></span><h1>DMVPN<a class="headerlink" href="#dmvpn" title="Permalink to this heading"></a></h1>
+<p><strong>D</strong> ynamic <strong>M</strong> ultipoint <strong>V</strong> irtual <strong>P</strong> rivate <strong>N</strong> etworking</p>
+<p>DMVPN is a dynamic VPN technology originally developed by Cisco. While their
+implementation was somewhat proprietary, the underlying technologies are
+actually standard based. The three technologies are:</p>
+<ul class="simple">
+<li><p><strong>NHRP</strong> - NBMA Next Hop Resolution Protocol <a class="reference external" href="https://tools.ietf.org/html/rfc2332">RFC2332</a></p></li>
+<li><p><strong>mGRE</strong> - Multipoint Generic Routing Encapsulation / mGRE <a class="reference external" href="https://tools.ietf.org/html/rfc1702">RFC1702</a></p></li>
+<li><p><strong>IPSec</strong> - IP Security (too many RFCs to list, but start with <a class="reference external" href="https://tools.ietf.org/html/rfc4301">RFC4301</a>)</p></li>
+</ul>
+<p>NHRP provides the dynamic tunnel endpoint discovery mechanism (endpoint
+registration, and endpoint discovery/lookup), mGRE provides the tunnel
+encapsulation itself, and the IPSec protocols handle the key exchange, and
+crypto mechanism.</p>
+<p>In short, DMVPN provides the capability for creating a dynamic-mesh VPN
+network without having to pre-configure (static) all possible tunnel end-point
+peers.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>DMVPN only automates the tunnel endpoint discovery and setup. A
+complete solution also incorporates the use of a routing protocol. BGP is
+particularly well suited for use with DMVPN.</p>
+</div>
+<p>Baseline Configuration:</p>
+<p><strong>STEPS:</strong></p>
+<ol class="arabic simple">
+<li><p>Create tunnel config (<cite>interfaces tunnel</cite>)</p></li>
+<li><p>Create nhrp (<cite>protocols nhrp</cite>)</p></li>
+<li><p>Create ipsec vpn (optional, but recommended for security) (<cite>vpn ipsec</cite>)</p></li>
+</ol>
+<p>The tunnel will be set to mGRE if <cite>gre</cite> is set for encapsulation, and no
+<cite>remote-ip</cite> is set. If the public ip is provided by DHCP the tunnel <cite>local-ip</cite>
+can be set to “0.0.0.0”. If you do set the <cite>remote-ip</cite> directive at any point,
+the interface will need to be <cite>deleted</cite> from the config and recreated without
+the <cite>remote-ip</cite> config ever being set.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../_images/vpn_dmvpn_topology01.png"><img alt="Baseline DMVPN topology" src="../../_images/vpn_dmvpn_topology01.png" style="width: 721.2px; height: 516.8000000000001px;" /></a>
+<figcaption>
+<p><span class="caption-text">Baseline DMVPN topology</span><a class="headerlink" href="#id1" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<section id="hub-configuration">
+<h2>HUB Configuration<a class="headerlink" href="#hub-configuration" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>interfaces
+    tunnel &lt;tunN&gt; {
+        address &lt;ipv4&gt;
+        encapsulation gre
+        local-ip &lt;public ip&gt;
+        multicast enable
+        description &lt;txt&gt;
+        parameters {
+            ip {
+                &lt;usual IP options&gt;
+            }
+        }
+    }
+}
+protocols {
+    nhrp {
+        tunnel &lt;tunN&gt; {
+            cisco-authentication &lt;key phrase&gt;
+            holding-time &lt;seconds&gt;
+            multicast dynamic
+            redirect
+        }
+    }
+}
+vpn {
+    ipsec {
+        esp-group &lt;text&gt; {
+            lifetime &lt;30-86400&gt;
+            mode tunnel
+            pfs enable
+            proposal &lt;1-65535&gt; {
+                encryption aes256
+                hash sha1
+            }
+            proposal &lt;1-65535&gt; {
+                encryption 3des
+                hash md5
+            }
+        }
+        ike-group &lt;text&gt; {
+            key-exchange ikev1
+            lifetime &lt;30-86400&gt;
+            proposal &lt;1-65535&gt; {
+                encryption aes256
+                hash sha1
+            }
+            proposal &lt;1-65535&gt; {
+                encryption aes128
+                hash sha1
+            }
+        }
+        ipsec-interfaces {
+            interface &lt;ethN&gt;
+        }
+        profile &lt;text&gt; {
+            authentication {
+                mode pre-shared-secret
+                pre-shared-secret &lt;key phrase&gt;
+            }
+            bind {
+                tunnel &lt;tunN&gt;
+            }
+            esp-group &lt;text&gt;
+            ike-group &lt;text&gt;
+        }
+    }
+}
+</pre></div>
+</div>
+<p>HUB Example Configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;198.51.100.41/30&#39;
+set interfaces ethernet eth1 address &#39;192.168.1.1/24&#39;
+set system host-name &#39;HUB&#39;
+
+set interfaces tunnel tun0 address 10.0.0.1/24
+set interfaces tunnel tun0 encapsulation gre
+set interfaces tunnel tun0 local-ip 198.51.100.41
+set interfaces tunnel tun0 multicast enable
+set interfaces tunnel tun0 parameters ip key 1
+
+set protocols nhrp tunnel tun0 cisco-authentication SECRET
+set protocols nhrp tunnel tun0 holding-time  300
+set protocols nhrp tunnel tun0 multicast dynamic
+set protocols nhrp tunnel tun0 redirect
+
+set vpn ipsec ipsec-interfaces interface eth0
+set vpn ipsec ike-group IKE-HUB proposal 1
+set vpn ipsec ike-group IKE-HUB proposal 1 encryption aes256
+set vpn ipsec ike-group IKE-HUB proposal 1 hash sha1
+set vpn ipsec ike-group IKE-HUB proposal 2 encryption aes128
+set vpn ipsec ike-group IKE-HUB proposal 2 hash sha1
+set vpn ipsec ike-group IKE-HUB lifetime 3600
+set vpn ipsec esp-group ESP-HUB proposal 1 encryption aes256
+set vpn ipsec esp-group ESP-HUB proposal 1 hash sha1
+set vpn ipsec esp-group ESP-HUB proposal 2 encryption 3des
+set vpn ipsec esp-group ESP-HUB proposal 2 hash md5
+set vpn ipsec esp-group ESP-HUB lifetime 1800
+set vpn ipsec esp-group ESP-HUB pfs dh-group2
+
+set vpn ipsec profile NHRPVPN
+set vpn ipsec profile NHRPVPN authentication mode pre-shared-secret
+set vpn ipsec profile NHRPVPN authentication pre-shared-secret SECRET
+set vpn ipsec profile NHRPVPN bind tunnel tun0
+set vpn ipsec profile NHRPVPN esp-group ESP-HUB
+set vpn ipsec profile NHRPVPN ike-group IKE-HUB
+
+set protocols static route 0.0.0.0/0 next-hop 1.1.1.2
+set protocols static route 192.168.2.0/24 next-hop 10.0.0.2
+set protocols static route 192.168.3.0/24 next-hop 10.0.0.3
+</pre></div>
+</div>
+</section>
+<section id="hub-on-aws-configuration-specifics">
+<h2>HUB on AWS Configuration Specifics<a class="headerlink" href="#hub-on-aws-configuration-specifics" title="Permalink to this heading"></a></h2>
+<p>Setting this up on AWS will require a “Custom Protocol Rule” for protocol
+number “47” (GRE) Allow Rule in TWO places. Firstly on the VPC Network ACL, and
+secondly on the security group network ACL attached to the EC2 instance. This
+has been tested as working for the offical AMI image on the AWS Marketplace.
+(Locate the correct VPC and security group by navigating through the details
+pane below your EC2 instance in the AWS console)</p>
+</section>
+<section id="spoke-configuration">
+<h2>SPOKE Configuration<a class="headerlink" href="#spoke-configuration" title="Permalink to this heading"></a></h2>
+<p>SPOKE1 Configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>interfaces
+    tunnel &lt;tunN&gt; {
+        address &lt;ipv4&gt;
+        encapsulation gre
+        local-ip &lt;public ip&gt;
+        multicast enable
+        description &lt;txt&gt;
+        parameters {
+            ip {
+                &lt;usual IP options&gt;
+            }
+        }
+    }
+}
+protocols {
+    nhrp {
+        tunnel &lt;tunN&gt; {
+            cisco-authentication &lt;key phrase&gt;
+            map &lt;ipv4/net&gt; {
+                nbma-address &lt;ipv4&gt;
+                register
+            }
+            holding-time &lt;seconds&gt;
+            multicast nhs
+            redirect
+            shortcut
+        }
+    }
+}
+vpn {
+    ipsec {
+        esp-group &lt;text&gt; {
+            lifetime &lt;30-86400&gt;
+            mode tunnel
+            pfs enable
+            proposal &lt;1-65535&gt; {
+                encryption aes256
+                hash sha1
+            }
+            proposal &lt;1-65535&gt; {
+                encryption 3des
+                hash md5
+            }
+        }
+        ike-group &lt;text&gt; {
+            key-exchange ikev1
+            lifetime &lt;30-86400&gt;
+            proposal &lt;1-65535&gt; {
+                encryption aes256
+                hash sha1
+            }
+            proposal &lt;1-65535&gt; {
+                encryption aes128
+                hash sha1
+            }
+        }
+        ipsec-interfaces {
+            interface &lt;ethN&gt;
+        }
+        profile &lt;text&gt; {
+            authentication {
+                mode pre-shared-secret
+                pre-shared-secret &lt;key phrase&gt;
+            }
+            bind {
+                tunnel &lt;tunN&gt;
+            }
+            esp-group &lt;text&gt;
+            ike-group &lt;text&gt;
+        }
+    }
+}
+</pre></div>
+</div>
+<p>SPOKE1 Example Configuration</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;dhcp&#39;
+set interfaces ethernet eth1 address &#39;192.168.2.1/24&#39;
+set system host-name &#39;SPOKE1&#39;
+
+set interfaces tunnel tun0 address 10.0.0.2/24
+set interfaces tunnel tun0 encapsulation gre
+set interfaces tunnel tun0 local-ip 0.0.0.0
+set interfaces tunnel tun0 multicast enable
+set interfaces tunnel tun0 parameters ip key 1
+
+set protocols nhrp tunnel tun0 cisco-authentication &#39;SECRET&#39;
+set protocols nhrp tunnel tun0 map 10.0.0.1/24 nbma-address 198.51.100.41
+set protocols nhrp tunnel tun0 map 10.0.0.1/24 &#39;register&#39;
+set protocols nhrp tunnel tun0 multicast &#39;nhs&#39;
+set protocols nhrp tunnel tun0 &#39;redirect&#39;
+set protocols nhrp tunnel tun0 &#39;shortcut&#39;
+
+set vpn ipsec ipsec-interfaces interface eth0
+set vpn ipsec ike-group IKE-SPOKE proposal 1
+set vpn ipsec ike-group IKE-SPOKE proposal 1 encryption aes256
+set vpn ipsec ike-group IKE-SPOKE proposal 1 hash sha1
+set vpn ipsec ike-group IKE-SPOKE proposal 2 encryption aes128
+set vpn ipsec ike-group IKE-SPOKE proposal 2 hash sha1
+set vpn ipsec ike-group IKE-SPOKE lifetime 3600
+set vpn ipsec esp-group ESP-SPOKE proposal 1 encryption aes256
+set vpn ipsec esp-group ESP-SPOKE proposal 1 hash sha1
+set vpn ipsec esp-group ESP-SPOKE proposal 2 encryption 3des
+set vpn ipsec esp-group ESP-SPOKE proposal 2 hash md5
+set vpn ipsec esp-group ESP-SPOKE lifetime 1800
+set vpn ipsec esp-group ESP-SPOKE pfs dh-group2
+
+set vpn ipsec profile NHRPVPN
+set vpn ipsec profile NHRPVPN authentication mode pre-shared-secret
+set vpn ipsec profile NHRPVPN authentication pre-shared-secret SECRET
+set vpn ipsec profile NHRPVPN bind tunnel tun0
+set vpn ipsec profile NHRPVPN esp-group ESP-SPOKE
+set vpn ipsec profile NHRPVPN ike-group IKE-SPOKE
+
+set protocols static route 192.168.1.0/24 next-hop 10.0.0.1
+set protocols static route 192.168.3.0/24 next-hop 10.0.0.3
+</pre></div>
+</div>
+<p>SPOKE2 Configuration</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>interfaces
+    tunnel &lt;tunN&gt; {
+        address &lt;ipv4&gt;
+        encapsulation gre
+        local-ip &lt;public ip&gt;
+        multicast enable
+        description &lt;txt&gt;
+        parameters {
+            ip {
+                &lt;usual IP options&gt;
+            }
+        }
+    }
+}
+protocols {
+    nhrp {
+        tunnel &lt;tunN&gt; {
+            cisco-authentication &lt;key phrase&gt;
+            map &lt;ipv4/net&gt; {
+                nbma-address &lt;ipv4&gt;
+                register
+            }
+            holding-time &lt;seconds&gt;
+            multicast nhs
+            redirect
+            shortcut
+        }
+    }
+}
+vpn {
+    ipsec {
+        esp-group &lt;text&gt; {
+            lifetime &lt;30-86400&gt;
+            mode tunnel
+            pfs enable
+            proposal &lt;1-65535&gt; {
+                encryption aes256
+                hash sha1
+            }
+            proposal &lt;1-65535&gt; {
+                encryption 3des
+                hash md5
+            }
+        }
+        ike-group &lt;text&gt; {
+            key-exchange ikev1
+            lifetime &lt;30-86400&gt;
+            proposal &lt;1-65535&gt; {
+                encryption aes256
+                hash sha1
+            }
+            proposal &lt;1-65535&gt; {
+                encryption aes128
+                hash sha1
+            }
+        }
+        ipsec-interfaces {
+            interface &lt;ethN&gt;
+        }
+        profile &lt;text&gt; {
+            authentication {
+                mode pre-shared-secret
+                pre-shared-secret &lt;key phrase&gt;
+            }
+            bind {
+                tunnel &lt;tunN&gt;
+            }
+            esp-group &lt;text&gt;
+            ike-group &lt;text&gt;
+        }
+    }
+}
+</pre></div>
+</div>
+<p>SPOKE2 Example Configuration</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;dhcp&#39;
+set interfaces ethernet eth1 address &#39;192.168.3.1/24&#39;
+set system host-name &#39;SPOKE2&#39;
+
+set interfaces tunnel tun0 address 10.0.0.3/24
+set interfaces tunnel tun0 encapsulation gre
+set interfaces tunnel tun0 local-ip 0.0.0.0
+set interfaces tunnel tun0 multicast enable
+set interfaces tunnel tun0 parameters ip key 1
+
+set protocols nhrp tunnel tun0 cisco-authentication SECRET
+set protocols nhrp tunnel tun0 map 10.0.0.1/24 nbma-address 198.51.100.41
+set protocols nhrp tunnel tun0 map 10.0.0.1/24 register
+set protocols nhrp tunnel tun0 multicast nhs
+set protocols nhrp tunnel tun0 redirect
+set protocols nhrp tunnel tun0 shortcut
+
+set vpn ipsec ipsec-interfaces interface eth0
+set vpn ipsec ike-group IKE-SPOKE proposal 1
+set vpn ipsec ike-group IKE-SPOKE proposal 1 encryption aes256
+set vpn ipsec ike-group IKE-SPOKE proposal 1 hash sha1
+set vpn ipsec ike-group IKE-SPOKE proposal 2 encryption aes128
+set vpn ipsec ike-group IKE-SPOKE proposal 2 hash sha1
+set vpn ipsec ike-group IKE-SPOKE lifetime 3600
+set vpn ipsec esp-group ESP-SPOKE proposal 1 encryption aes256
+set vpn ipsec esp-group ESP-SPOKE proposal 1 hash sha1
+set vpn ipsec esp-group ESP-SPOKE proposal 2 encryption 3des
+set vpn ipsec esp-group ESP-SPOKE proposal 2 hash md5
+set vpn ipsec esp-group ESP-SPOKE lifetime 1800
+set vpn ipsec esp-group ESP-SPOKE pfs dh-group2
+
+set vpn ipsec profile NHRPVPN
+set vpn ipsec profile NHRPVPN authentication mode pre-shared-secret
+set vpn ipsec profile NHRPVPN authentication pre-shared-secret SECRET
+set vpn ipsec profile NHRPVPN bind tunnel tun0
+set vpn ipsec profile NHRPVPN esp-group ESP-SPOKE
+set vpn ipsec profile NHRPVPN ike-group IKE-SPOKE
+
+set protocols static route 192.168.1.0/24 next-hop 10.0.0.1
+set protocols static route 192.168.2.0/24 next-hop 10.0.0.2
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ipsec.html" class="btn btn-neutral float-left" title="GRE/IPsec" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pptp.html" class="btn btn-neutral float-right" title="PPTP-Server" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

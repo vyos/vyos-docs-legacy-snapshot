@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAT &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="NPTv6" href="nptv6.html" />
+    <link rel="prev" title="WAN load balancing" href="../loadbalancing/index.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/nat/index.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">NAT</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="nptv6.html">NPTv6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#different-nat-types">Different NAT Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nat-routing-firewall-interaction">NAT, Routing, Firewall Interaction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nat-ruleset">NAT Ruleset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#traffic-filters">Traffic Filters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#address-conversion">Address Conversion</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-examples">Configuration Examples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#avoiding-leaky-nat">Avoiding “leaky” NAT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hairpin-nat-nat-reflection">Hairpin NAT/NAT Reflection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">Destination NAT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#to-1-nat">1-to-1 NAT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nat-before-vpn">NAT before VPN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vrf/index.html">VRF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+      <li class="breadcrumb-item active">NAT</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/nat/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="nat">
+<span id="id1"></span><h1>NAT<a class="headerlink" href="#nat" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nptv6.html">NPTv6</a></li>
+</ul>
+</div>
+<p><abbr title="Network Address Translation">NAT</abbr> is a common method of
+remapping one IP address space into another by modifying network address
+information in the IP header of packets while they are in transit across
+a traffic routing device. The technique was originally used as a
+shortcut to avoid the need to readdress every host when a network was
+moved. It has become a popular and essential tool in conserving global
+address space in the face of IPv4 address exhaustion. One
+Internet-routable IP address of a NAT gateway can be used for an entire
+private network.</p>
+<p>IP masquerading is a technique that hides an entire IP address space,
+usually consisting of private IP addresses, behind a single IP address
+in another, usually public address space. The hidden addresses are
+changed into a single (public) IP address as the source address of the
+outgoing IP packets so they appear as originating not from the hidden
+host but from the routing device itself. Because of the popularity of
+this technique to conserve IPv4 address space, the term NAT has become
+virtually synonymous with IP masquerading.</p>
+<p>As network address translation modifies the IP address information in
+packets, NAT implementations may vary in their specific behavior in
+various addressing cases and their effect on network traffic. The
+specifics of NAT behavior are not commonly documented by vendors of
+equipment containing NAT implementations.</p>
+<p>The computers on an internal network can use any of the addresses set
+aside by the <abbr title="Internet Assigned Numbers Authority">IANA</abbr> for
+private addressing (see <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc1918.html"><strong>RFC 1918</strong></a>). These reserved IP addresses are
+not in use on the Internet, so an external machine will not directly
+route to them. The following addresses are reserved for private use:</p>
+<ul class="simple">
+<li><p>10.0.0.0 to 10.255.255.255 (CIDR: 10.0.0.0/8)</p></li>
+<li><p>172.16.0.0 to 172.31.255.255 (CIDR: 172.16.0.0/12)</p></li>
+<li><p>192.168.0.0 to 192.168.255.255 (CIDR: 192.168.0.0/16)</p></li>
+</ul>
+<p>If an ISP deploys a <abbr title="Carrier-grade NAT">CGN</abbr>, and uses
+<span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc1918.html"><strong>RFC 1918</strong></a> address space to number customer gateways, the risk of
+address collision, and therefore routing failures, arises when the
+customer network already uses an <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc1918.html"><strong>RFC 1918</strong></a> address space.</p>
+<p>This prompted some ISPs to develop a policy within the <abbr title="American Registry for Internet Numbers">ARIN</abbr> to allocate new private
+address space for CGNs, but ARIN deferred to the IETF before
+implementing the policy indicating that the matter was not a typical
+allocation issue but a reservation of addresses for technical purposes
+(per <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2860.html"><strong>RFC 2860</strong></a>).</p>
+<p>IETF published <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6598.html"><strong>RFC 6598</strong></a>, detailing a shared address space for use in
+ISP CGN deployments that can handle the same network prefixes occurring
+both on inbound and outbound interfaces. ARIN returned address space to
+the <abbr title="Internet Assigned Numbers Authority">IANA</abbr> for this
+allocation.</p>
+<p>The allocated address block is 100.64.0.0/10.</p>
+<p>Devices evaluating whether an IPv4 address is public must be updated to
+recognize the new address space. Allocating more private IPv4 address
+space for NAT devices might prolong the transition to IPv6.</p>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<section id="different-nat-types">
+<h3>Different NAT Types<a class="headerlink" href="#different-nat-types" title="Link to this heading"></a></h3>
+<section id="snat">
+<span id="source-nat"></span><h4>SNAT<a class="headerlink" href="#snat" title="Link to this heading"></a></h4>
+<p><abbr title="Source Network Address Translation">SNAT</abbr> is the most common
+form of <abbr title="Network Address Translation">NAT</abbr> and is typically
+referred to simply as NAT. To be more correct, what most people refer
+to as <abbr title="Network Address Translation">NAT</abbr> is actually the process
+of <abbr title="Port Address Translation">PAT</abbr>, or NAT overload. SNAT is
+typically used by internal users/private hosts to access the Internet
+- the source address is translated and thus kept private.</p>
+</section>
+<section id="dnat">
+<span id="destination-nat"></span><h4>DNAT<a class="headerlink" href="#dnat" title="Link to this heading"></a></h4>
+<p><abbr title="Destination Network Address Translation">DNAT</abbr> changes the
+destination address of packets passing through the router, while
+<a class="reference internal" href="#source-nat"><span class="std std-ref">SNAT</span></a> changes the source address of packets. DNAT is
+typically used when an external (public) host needs to initiate a
+session with an internal (private) host. A customer needs to access a
+private service behind the routers public IP. A connection is
+established with the routers public IP address on a well known port and
+thus all traffic for this port is rewritten to address the internal
+(private) host.</p>
+</section>
+<section id="bidirectional-nat">
+<span id="id2"></span><h4>Bidirectional NAT<a class="headerlink" href="#bidirectional-nat" title="Link to this heading"></a></h4>
+<p>This is a common scenario where both <a class="reference internal" href="#source-nat"><span class="std std-ref">SNAT</span></a> and
+<a class="reference internal" href="#destination-nat"><span class="std std-ref">DNAT</span></a> are configured at the same time. It’s commonly
+used then internal (private) hosts need to establish a connection with
+external resources and external systems need to access internal
+(private) resources.</p>
+</section>
+</section>
+<section id="nat-routing-firewall-interaction">
+<h3>NAT, Routing, Firewall Interaction<a class="headerlink" href="#nat-routing-firewall-interaction" title="Link to this heading"></a></h3>
+<p>There is a very nice picture/explanation in the Vyatta documentation
+which should be rewritten here.</p>
+</section>
+<section id="nat-ruleset">
+<h3>NAT Ruleset<a class="headerlink" href="#nat-ruleset" title="Link to this heading"></a></h3>
+<p><abbr title="Network Address Translation">NAT</abbr> is configured entirely on a
+series of so called <cite>rules</cite>. Rules are numbered and evaluated by the
+underlying OS in numerical order! The rule numbers can be changes by
+utilizing the <code class="docutils literal notranslate"><span class="pre">rename</span></code> and <code class="docutils literal notranslate"><span class="pre">copy</span></code> commands.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Changes to the NAT system only affect newly established
+connections. Already established connections are not affected.</p>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>When designing your NAT ruleset leave some space between
+consecutive rules for later extension. Your ruleset could start with
+numbers 10, 20, 30. You thus can later extend the ruleset and place
+new rules between existing ones.</p>
+</div>
+<p>Rules will be created for both <a class="reference internal" href="#source-nat"><span class="std std-ref">SNAT</span></a> and
+<a class="reference internal" href="#destination-nat"><span class="std std-ref">DNAT</span></a>.</p>
+<p>For <a class="reference internal" href="#bidirectional-nat"><span class="std std-ref">Bidirectional NAT</span></a> a rule for both <a class="reference internal" href="#source-nat"><span class="std std-ref">SNAT</span></a> and
+<a class="reference internal" href="#destination-nat"><span class="std std-ref">DNAT</span></a> needs to be created.</p>
+</section>
+<section id="traffic-filters">
+<span id="id3"></span><h3>Traffic Filters<a class="headerlink" href="#traffic-filters" title="Link to this heading"></a></h3>
+<p>Traffic Filters are used to control which packets will have the defined
+NAT rules applied. Five different filters can be applied within a NAT
+rule.</p>
+<ul>
+<li><p><strong>outbound-interface</strong> - applicable only to <a class="reference internal" href="#source-nat"><span class="std std-ref">SNAT</span></a>. It
+configures the interface which is used for the outside traffic that
+this translation rule applies to.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat source rule 20 outbound-interface eth0
+</pre></div>
+</div>
+</li>
+<li><p><strong>inbound-interface</strong> - applicable only to <a class="reference internal" href="#destination-nat"><span class="std std-ref">DNAT</span></a>. It
+configures the interface which is used for the inside traffic the
+translation rule applies to.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat destination rule 20 inbound-interface eth1
+</pre></div>
+</div>
+</li>
+<li><p><strong>protocol</strong> - specify which types of protocols this translation rule
+applies to. Only packets matching the specified protocol are NATed.
+By default this applies to <cite>all</cite> protocols.</p>
+<p>Example:</p>
+<ul class="simple">
+<li><p>Set SNAT rule 20 to only NAT TCP and UDP packets</p></li>
+<li><p>Set DNAT rule 20 to only NAT UDP packets</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat source rule 20 protocol tcp_udp
+set nat destination rule 20 protocol udp
+</pre></div>
+</div>
+</li>
+<li><p><strong>source</strong> - specifies which packets the NAT translation rule applies
+to based on the packets source IP address and/or source port. Only
+matching packets are considered for NAT.</p>
+<p>Example:</p>
+<ul class="simple">
+<li><p>Set SNAT rule 20 to only NAT packets arriving from the 192.0.2.0/24
+network</p></li>
+<li><p>Set SNAT rule 30 to only NAT packets arriving from the 203.0.113.0/24
+network with a source port of 80 and 443</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat source rule 20 source address 192.0.2.0/24
+set nat source rule 30 source address 203.0.113.0/24
+set nat source rule 30 source port 80,443
+</pre></div>
+</div>
+</li>
+<li><p><strong>destination</strong> - specify which packets the translation will be
+applied to, only based on the destination address and/or port number
+configured.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If no destination is specified the rule will match on any
+destination address and port.</p>
+</div>
+<p>Example:</p>
+<ul class="simple">
+<li><p>Configure SNAT rule (40) to only NAT packets with a destination
+address of 192.0.2.1.</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat source rule 40 destination address 192.0.2.1
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="address-conversion">
+<h3>Address Conversion<a class="headerlink" href="#address-conversion" title="Link to this heading"></a></h3>
+<p>Every NAT rule has a translation command defined. The address defined
+for the translation is the address used when the address information in
+a packet is replaced.</p>
+<section id="source-address">
+<h4>Source Address<a class="headerlink" href="#source-address" title="Link to this heading"></a></h4>
+<p>For <a class="reference internal" href="#source-nat"><span class="std std-ref">SNAT</span></a> rules the packets source address will be replaced
+with the address specified in the translation command. A port
+translation can also be specified and is part of the translation
+address.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The translation address must be set to one of the available
+addresses on the configured <cite>outbound-interface</cite> or it must be set to
+<cite>masquerade</cite> which will use the primary IP address of the
+<cite>outbound-interface</cite> as its translation address.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using NAT for a large number of host systems it
+recommended that a minimum of 1 IP address is used to NAT every 256
+private host systems. This is due to the limit of 65,000 port numbers
+available for unique translations and a reserving an average of
+200-300 sessions per host system.</p>
+</div>
+<p>Example:</p>
+<ul class="simple">
+<li><p>Define a discrete source IP address of 100.64.0.1 for SNAT rule 20</p></li>
+<li><p>Use address <cite>masquerade</cite> (the interfaces primary address) on rule 30</p></li>
+<li><p>For a large amount of private machines behind the NAT your address
+pool might to be bigger. Use any address in the range 100.64.0.10 -
+100.64.0.20 on SNAT rule 40 when doing the translation</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat source rule 20 translation address 100.64.0.1
+set nat source rule 30 translation address &#39;masquerade&#39;
+set nat source rule 40 translation address 100.64.0.10-100.64.0.20
+</pre></div>
+</div>
+</section>
+<section id="destination-address">
+<h4>Destination Address<a class="headerlink" href="#destination-address" title="Link to this heading"></a></h4>
+<p>For <a class="reference internal" href="#destination-nat"><span class="std std-ref">DNAT</span></a> rules the packets destination address will be
+replaced by the specified address in the <cite>translation address</cite> command.</p>
+<p>Example:</p>
+<ul class="simple">
+<li><p>DNAT rule 10 replaces the destination address of an inbound packet
+with 192.0.2.10</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat destination rule 10 translation address 192.0.2.10
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="configuration-examples">
+<h2>Configuration Examples<a class="headerlink" href="#configuration-examples" title="Link to this heading"></a></h2>
+<p>To setup SNAT, we need to know:</p>
+<ul class="simple">
+<li><p>The internal IP addresses we want to translate</p></li>
+<li><p>The outgoing interface to perform the translation on</p></li>
+<li><p>The external IP address to translate to</p></li>
+</ul>
+<p>In the example used for the Quick Start configuration above, we
+demonstrate the following configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat source rule 100 outbound-interface &#39;eth0&#39;
+set nat source rule 100 source address &#39;192.168.0.0/24&#39;
+set nat source rule 100 translation address &#39;masquerade&#39;
+</pre></div>
+</div>
+<p>Which generates the following configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rule 100 {
+    outbound-interface eth0
+    source {
+        address 192.168.0.0/24
+    }
+    translation {
+        address masquerade
+    }
+}
+</pre></div>
+</div>
+<p>In this example, we use <strong>masquerade</strong> as the translation address
+instead of an IP address. The <strong>masquerade</strong> target is effectively an
+alias to say “use whatever IP address is on the outgoing interface”,
+rather than a statically configured IP address. This is useful if you
+use DHCP for your outgoing interface and do not know what the external
+address will be.</p>
+<p>When using NAT for a large number of host systems it recommended that a
+minimum of 1 IP address is used to NAT every 256 host systems. This is
+due to the limit of 65,000 port numbers available for unique
+translations and a reserving an average of 200-300 sessions per host
+system.</p>
+<p>Example: For an ~8,000 host network a source NAT pool of 32 IP addresses
+is recommended.</p>
+<p>A pool of addresses can be defined by using a hyphen between two IP
+addresses:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat source rule 100 translation address &#39;203.0.113.32-203.0.113.63&#39;
+</pre></div>
+</div>
+<section id="avoiding-leaky-nat">
+<span id="avoidng-leaky-nat"></span><h3>Avoiding “leaky” NAT<a class="headerlink" href="#avoiding-leaky-nat" title="Link to this heading"></a></h3>
+<p>Linux netfilter will not NAT traffic marked as INVALID. This often
+confuses people into thinking that Linux (or specifically VyOS) has a
+broken NAT implementation because non-NATed traffic is seen leaving an
+external interface. This is actually working as intended, and a packet
+capture of the “leaky” traffic should reveal that the traffic is either
+an additional TCP “RST”, “FIN,ACK”, or “RST,ACK” sent by client systems
+after Linux netfilter considers the connection closed. The most common
+is the additional TCP RST some host implementations send after
+terminating a connection (which is implementation-specific).</p>
+<p>In other words, connection tracking has already observed the connection
+be closed and has transition the flow to INVALID to prevent attacks from
+attempting to reuse the connection.</p>
+<p>You can avoid the “leaky” behavior by using a firewall policy that drops
+“invalid” state packets.</p>
+<p>Having control over the matching of INVALID state traffic, e.g. the
+ability to selectively log, is an important troubleshooting tool for
+observing broken protocol behavior. For this reason, VyOS does not
+globally drop invalid state traffic, instead allowing the operator to
+make the determination on how the traffic is handled.</p>
+</section>
+<section id="hairpin-nat-nat-reflection">
+<span id="hairpin-nat-reflection"></span><h3>Hairpin NAT/NAT Reflection<a class="headerlink" href="#hairpin-nat-nat-reflection" title="Link to this heading"></a></h3>
+<p>A typical problem with using NAT and hosting public servers is the
+ability for internal systems to reach an internal server using it’s
+external IP address. The solution to this is usually the use of
+split-DNS to correctly point host systems to the internal address when
+requests are made internally. Because many smaller networks lack DNS
+infrastructure, a work-around is commonly deployed to facilitate the
+traffic by NATing the request from internal hosts to the source address
+of the internal interface on the firewall.</p>
+<p>This technique is commonly referred to as NAT Reflection or Hairpin NAT.</p>
+<p>Example:</p>
+<ul class="simple">
+<li><p>Redirect Microsoft RDP traffic from the outside (WAN, external) world
+via <a class="reference internal" href="#destination-nat"><span class="std std-ref">DNAT</span></a> in rule 100 to the internal, private host
+192.0.2.40.</p></li>
+<li><p>Redirect Microsoft RDP traffic from the internal (LAN, private)
+network via <a class="reference internal" href="#destination-nat"><span class="std std-ref">DNAT</span></a> in rule 110 to the internal,
+private host 192.0.2.40. We also need a <a class="reference internal" href="#source-nat"><span class="std std-ref">SNAT</span></a> rule 110 for
+the reverse path of the traffic. The internal network 192.0.2.0/24 is
+reachable via interface <cite>eth0.10</cite>.</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat destination rule 100 description &#39;Regular destination NAT from external&#39;
+set nat destination rule 100 destination port &#39;3389&#39;
+set nat destination rule 100 inbound-interface &#39;pppoe0&#39;
+set nat destination rule 100 protocol &#39;tcp&#39;
+set nat destination rule 100 translation address &#39;192.0.2.40&#39;
+
+set nat destination rule 110 description &#39;NAT Reflection: INSIDE&#39;
+set nat destination rule 110 destination port &#39;3389&#39;
+set nat destination rule 110 inbound-interface &#39;eth0.10&#39;
+set nat destination rule 110 protocol &#39;tcp&#39;
+set nat destination rule 110 translation address &#39;192.0.2.40&#39;
+
+set nat source rule 110 description &#39;NAT Reflection: INSIDE&#39;
+set nat source rule 110 destination address &#39;192.0.2.0/24&#39;
+set nat source rule 110 outbound-interface &#39;eth0.10&#39;
+set nat source rule 110 protocol &#39;tcp&#39;
+set nat source rule 110 source address &#39;192.0.2.0/24&#39;
+set nat source rule 110 translation address &#39;masquerade&#39;
+</pre></div>
+</div>
+<p>Which results in a configuration of:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# show nat
+ destination {
+     rule 100 {
+         description &quot;Regular destination NAT from external&quot;
+         destination {
+             port 3389
+         }
+         inbound-interface pppoe0
+         protocol tcp
+         translation {
+             address 192.0.2.40
+         }
+     }
+     rule 110 {
+         description &quot;NAT Reflection: INSIDE&quot;
+         destination {
+             port 3389
+         }
+         inbound-interface eth0.10
+         protocol tcp
+         translation {
+             address 192.0.2.40
+         }
+     }
+ }
+ source {
+     rule 110 {
+         description &quot;NAT Reflection: INSIDE&quot;
+         destination {
+             address 192.0.2.0/24
+         }
+         outbound-interface eth0.10
+         protocol tcp
+         source {
+             address 192.0.2.0/24
+         }
+         translation {
+             address masquerade
+         }
+     }
+ }
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>Destination NAT<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>DNAT is typically referred to as a <strong>Port Forward</strong>. When using VyOS as
+a NAT router and firewall, a common configuration task is to redirect
+incoming traffic to a system behind the firewall.</p>
+<p>In this example, we will be using the example Quick Start configuration
+above as a starting point.</p>
+<p>To setup a destination NAT rule we need to gather:</p>
+<ul class="simple">
+<li><p>The interface traffic will be coming in on;</p></li>
+<li><p>The protocol and port we wish to forward;</p></li>
+<li><p>The IP address of the internal system we wish to forward traffic to.</p></li>
+</ul>
+<p>In our example, we will be forwarding web server traffic to an internal
+web server on 192.168.0.100. HTTP traffic makes use of the TCP protocol
+on port 80. For other common port numbers, see:
+<a class="reference external" href="https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers">https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers</a></p>
+<p>Our configuration commands would be:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat destination rule 10 description &#39;Port Forward: HTTP to 192.168.0.100&#39;
+set nat destination rule 10 destination port &#39;80&#39;
+set nat destination rule 10 inbound-interface &#39;eth0&#39;
+set nat destination rule 10 protocol &#39;tcp&#39;
+set nat destination rule 10 translation address &#39;192.168.0.100&#39;
+</pre></div>
+</div>
+<p>Which would generate the following NAT destination configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>nat {
+    destination {
+        rule 10 {
+            description &quot;Port Forward: HTTP to 192.168.0.100&quot;
+            destination {
+                port 80
+            }
+            inbound-interface eth0
+            protocol tcp
+            translation {
+                address 192.168.0.100
+            }
+        }
+    }
+}
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If forwarding traffic to a different port than it is arriving
+on, you may also configure the translation port using
+<cite>set nat destination rule [n] translation port</cite>.</p>
+</div>
+<p>This establishes our Port Forward rule, but if we created a firewall
+policy it will likely block the traffic.</p>
+<p>It is important to note that when creating firewall rules that the DNAT
+translation occurs <strong>before</strong> traffic traverses the firewall. In other
+words, the destination address has already been translated to
+192.168.0.100.</p>
+<p>So in our firewall policy, we want to allow traffic coming in on the
+outside interface, destined for TCP port 80 and the IP address of
+192.168.0.100.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall name OUTSIDE-IN rule 20 action &#39;accept&#39;
+set firewall name OUTSIDE-IN rule 20 destination address &#39;192.168.0.100&#39;
+set firewall name OUTSIDE-IN rule 20 destination port &#39;80&#39;
+set firewall name OUTSIDE-IN rule 20 protocol &#39;tcp&#39;
+set firewall name OUTSIDE-IN rule 20 state new &#39;enable&#39;
+</pre></div>
+</div>
+<p>This would generate the following configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rule 20 {
+    action accept
+    destination {
+        address 192.168.0.100
+        port 80
+    }
+    protocol tcp
+    state {
+        new enable
+    }
+}
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you have configured the <cite>INSIDE-OUT</cite> policy, you will need to add
+additional rules to permit inbound NAT traffic.</p>
+</div>
+</section>
+<section id="to-1-nat">
+<h3>1-to-1 NAT<a class="headerlink" href="#to-1-nat" title="Link to this heading"></a></h3>
+<p>Another term often used for DNAT is <strong>1-to-1 NAT</strong>. For a 1-to-1 NAT
+configuration, both DNAT and SNAT are used to NAT all traffic from an
+external IP address to an internal IP address and vice-versa.</p>
+<p>Typically, a 1-to-1 NAT rule omits the destination port (all ports) and
+replaces the protocol with either <strong>all</strong> or <strong>ip</strong>.</p>
+<p>Then a corresponding SNAT rule is created to NAT outgoing traffic for
+the internal IP to a reserved external IP. This dedicates an external IP
+address to an internal IP address and is useful for protocols which
+don’t have the notion of ports, such as GRE.</p>
+<p>Here’s an extract of a simple 1-to-1 NAT configuration with one internal
+and one external interface:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;192.168.1.1/24&#39;
+set interfaces ethernet eth0 description &#39;Inside interface&#39;
+set interfaces ethernet eth1 address &#39;192.0.2.30/24&#39;
+set interfaces ethernet eth1 description &#39;Outside interface&#39;
+set nat destination rule 2000 description &#39;1-to-1 NAT example&#39;
+set nat destination rule 2000 destination address &#39;192.0.2.30&#39;
+set nat destination rule 2000 inbound-interface &#39;eth1&#39;
+set nat destination rule 2000 translation address &#39;192.168.1.10&#39;
+set nat source rule 2000 description &#39;1-to-1 NAT example&#39;
+set nat source rule 2000 outbound-interface &#39;eth1&#39;
+set nat source rule 2000 source address &#39;192.168.1.10&#39;
+set nat source rule 2000 translation address &#39;192.0.2.30&#39;
+</pre></div>
+</div>
+<p>Firewall rules are written as normal, using the internal IP address as
+the source of outbound rules and the destination of inbound rules.</p>
+</section>
+<section id="nat-before-vpn">
+<h3>NAT before VPN<a class="headerlink" href="#nat-before-vpn" title="Link to this heading"></a></h3>
+<p>Some application service providers (ASPs) operate a VPN gateway to
+provide access to their internal resources, and require that a
+connecting organisation translate all traffic to the service provider
+network to a source address provided by the ASP.</p>
+<section id="example-network">
+<h4>Example Network<a class="headerlink" href="#example-network" title="Link to this heading"></a></h4>
+<p>Here’s one example of a network environment for an ASP.
+The ASP requests that all connections from this company should come from
+172.29.41.89 - an address that is assigned by the ASP and not in use at
+the customer site.</p>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../_images/nat_before_vpn_topology.png"><img alt="NAT before VPN Topology" src="../../_images/nat_before_vpn_topology.png" style="width: 899.0px; height: 271.0px;" /></a>
+<figcaption>
+<p><span class="caption-text">NAT before VPN Topology</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="configuration">
+<h4>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h4>
+<p>The required configuration can be broken down into 4 major pieces:</p>
+<ul class="simple">
+<li><p>A dummy interface for the provider-assigned IP;</p></li>
+<li><p>NAT (specifically, Source NAT);</p></li>
+<li><p>IPSec IKE and ESP Groups;</p></li>
+<li><p>IPSec VPN tunnels.</p></li>
+</ul>
+<section id="dummy-interface">
+<h5>Dummy interface<a class="headerlink" href="#dummy-interface" title="Link to this heading"></a></h5>
+<p>The dummy interface allows us to have an equivalent of the Cisco IOS
+Loopback interface - a router-internal interface we can use for IP
+addresses the router must know about, but which are not actually
+assigned to a real network.</p>
+<p>We only need a single step for this interface:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces dummy dum0 address &#39;172.29.41.89/32&#39;
+</pre></div>
+</div>
+</section>
+<section id="nat-configuration">
+<h5>NAT Configuration<a class="headerlink" href="#nat-configuration" title="Link to this heading"></a></h5>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat source rule 110 description &#39;Internal to ASP&#39;
+set nat source rule 110 destination address &#39;172.27.1.0/24&#39;
+set nat source rule 110 outbound-interface &#39;any&#39;
+set nat source rule 110 source address &#39;192.168.43.0/24&#39;
+set nat source rule 110 translation address &#39;172.29.41.89&#39;
+set nat source rule 120 description &#39;Internal to ASP&#39;
+set nat source rule 120 destination address &#39;10.125.0.0/16&#39;
+set nat source rule 120 outbound-interface &#39;any&#39;
+set nat source rule 120 source address &#39;192.168.43.0/24&#39;
+set nat source rule 120 translation address &#39;172.29.41.89&#39;
+</pre></div>
+</div>
+</section>
+<section id="ipsec-ike-and-esp">
+<h5>IPSec IKE and ESP<a class="headerlink" href="#ipsec-ike-and-esp" title="Link to this heading"></a></h5>
+<p>The ASP has documented their IPSec requirements:</p>
+<ul class="simple">
+<li><p>IKE Phase:</p>
+<ul>
+<li><p>aes256 Encryption</p></li>
+<li><p>sha256 Hashes</p></li>
+</ul>
+</li>
+<li><p>ESP Phase:</p>
+<ul>
+<li><p>aes256 Encryption</p></li>
+<li><p>sha256 Hashes</p></li>
+<li><p>DH Group 14</p></li>
+</ul>
+</li>
+</ul>
+<p>Additionally, we want to use VPNs only on our eth1 interface (the
+external interface in the image above)</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn ipsec ike-group my-ike ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group my-ike key-exchange &#39;ikev1&#39;
+set vpn ipsec ike-group my-ike lifetime &#39;7800&#39;
+set vpn ipsec ike-group my-ike proposal 1 dh-group &#39;14&#39;
+set vpn ipsec ike-group my-ike proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group my-ike proposal 1 hash &#39;sha256&#39;
+
+set vpn ipsec esp-group my-esp compression &#39;disable&#39;
+set vpn ipsec esp-group my-esp lifetime &#39;3600&#39;
+set vpn ipsec esp-group my-esp mode &#39;tunnel&#39;
+set vpn ipsec esp-group my-esp pfs &#39;disable&#39;
+set vpn ipsec esp-group my-esp proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group my-esp proposal 1 hash &#39;sha256&#39;
+
+set vpn ipsec ipsec-interfaces interface &#39;eth1&#39;
+</pre></div>
+</div>
+</section>
+<section id="ipsec-vpn-tunnels">
+<h5>IPSec VPN Tunnels<a class="headerlink" href="#ipsec-vpn-tunnels" title="Link to this heading"></a></h5>
+<p>We’ll use the IKE and ESP groups created above for this VPN. Because we
+need access to 2 different subnets on the far side, we will need two
+different tunnels. If you changed the names of the ESP group and IKE
+group in the previous step, make sure you use the correct names here
+too.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn ipsec site-to-site peer 198.51.100.243 authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 authentication pre-shared-secret &#39;PASSWORD IS HERE&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 connection-type &#39;initiate&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 default-esp-group &#39;my-esp&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 ike-group &#39;my-ike&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 ikev2-reauth &#39;inherit&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 local-address &#39;203.0.113.46&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 tunnel 0 local prefix &#39;172.29.41.89/32&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 tunnel 0 remote prefix &#39;172.27.1.0/24&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 tunnel 1 local prefix &#39;172.29.41.89/32&#39;
+set vpn ipsec site-to-site peer 198.51.100.243 tunnel 1 remote prefix &#39;10.125.0.0/16&#39;
+</pre></div>
+</div>
+</section>
+<section id="testing-and-validation">
+<h5>Testing and Validation<a class="headerlink" href="#testing-and-validation" title="Link to this heading"></a></h5>
+<p>If you’ve completed all the above steps you no doubt want to see if it’s
+all working.</p>
+<p>Start by checking for IPSec SAs (Security Associations) with:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ show vpn ipsec sa
+
+Peer ID / IP                            Local ID / IP
+------------                            -------------
+198.51.100.243                          203.0.113.46
+
+    Tunnel  State  Bytes Out/In   Encrypt  Hash    NAT-T  A-Time  L-Time  Proto
+    ------  -----  -------------  -------  ----    -----  ------  ------  -----
+    0       up     0.0/0.0        aes256   sha256  no     1647    3600    all
+    1       up     0.0/0.0        aes256   sha256  no     865     3600    all
+</pre></div>
+</div>
+<p>That looks good - we defined 2 tunnels and they’re both up and running.</p>
+</section>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../loadbalancing/index.html" class="btn btn-neutral float-left" title="WAN load balancing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nptv6.html" class="btn btn-neutral float-right" title="NPTv6" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

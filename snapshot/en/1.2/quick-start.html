@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Start Guide &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/sphinx_highlight.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="copyright" title="Copyright" href="copyright.html" />
+    <link rel="next" title="Command Line Interface" href="cli.html" />
+    <link rel="prev" title="Migrate from Vyatta Core" href="installation/migrate-from-vyatta.html" />
+    <link href="_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/quick-start.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            VyOS
+              <img src="_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Quick Start Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#configure-dhcp-server-and-dns">Configure DHCP Server and DNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#nat-and-firewall">NAT and Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#basic-qos">Basic QoS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#security-hardening">Security Hardening</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Quick Start Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/quick-start.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quick-start-guide">
+<span id="quick-start"></span><h1>Quick Start Guide<a class="headerlink" href="#quick-start-guide" title="Permalink to this heading"></a></h1>
+<p>Below is a very basic configuration example that will provide a NAT gateway
+for a device with two interfaces.</p>
+<p>Enter configuration mode:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos$ configure
+vyos@vyos#
+</pre></div>
+</div>
+<p>Configure network interfaces:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address dhcp
+set interfaces ethernet eth0 description &#39;OUTSIDE&#39;
+set interfaces ethernet eth1 address &#39;192.168.0.1/24&#39;
+set interfaces ethernet eth1 description &#39;INSIDE&#39;
+</pre></div>
+</div>
+<p>Enable SSH for remote management:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service ssh port &#39;22&#39;
+</pre></div>
+</div>
+<section id="configure-dhcp-server-and-dns">
+<h2>Configure DHCP Server and DNS<a class="headerlink" href="#configure-dhcp-server-and-dns" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcp-server shared-network-name LAN subnet 192.168.0.0/24 default-router &#39;192.168.0.1&#39;
+set service dhcp-server shared-network-name LAN subnet 192.168.0.0/24 dns-server &#39;192.168.0.1&#39;
+set service dhcp-server shared-network-name LAN subnet 192.168.0.0/24 domain-name &#39;internal-network&#39;
+set service dhcp-server shared-network-name LAN subnet 192.168.0.0/24 lease &#39;86400&#39;
+set service dhcp-server shared-network-name LAN subnet 192.168.0.0/24 range 0 start 192.168.0.9
+set service dhcp-server shared-network-name LAN subnet 192.168.0.0/24 range 0 stop &#39;192.168.0.254&#39;
+</pre></div>
+</div>
+<p>And a DNS forwarder:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dns forwarding cache-size &#39;0&#39;
+set service dns forwarding listen-address &#39;192.168.0.1&#39;
+set service dns forwarding name-server &#39;8.8.8.8&#39;
+set service dns forwarding name-server &#39;8.8.4.4&#39;
+</pre></div>
+</div>
+</section>
+<section id="nat-and-firewall">
+<h2>NAT and Firewall<a class="headerlink" href="#nat-and-firewall" title="Permalink to this heading"></a></h2>
+<p>Configure Source NAT for our “Inside” network.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set nat source rule 100 outbound-interface &#39;eth0&#39;
+set nat source rule 100 source address &#39;192.168.0.0/24&#39;
+set nat source rule 100 translation address masquerade
+</pre></div>
+</div>
+<p>Add a set of firewall policies for our “Outside” interface.</p>
+<p>This configuration creates a proper stateful firewall that blocks all traffic:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall name OUTSIDE-IN default-action &#39;drop&#39;
+set firewall name OUTSIDE-IN rule 10 action &#39;accept&#39;
+set firewall name OUTSIDE-IN rule 10 state established &#39;enable&#39;
+set firewall name OUTSIDE-IN rule 10 state related &#39;enable&#39;
+set firewall name OUTSIDE-LOCAL default-action &#39;drop&#39;
+set firewall name OUTSIDE-LOCAL rule 10 action &#39;accept&#39;
+set firewall name OUTSIDE-LOCAL rule 10 state established &#39;enable&#39;
+set firewall name OUTSIDE-LOCAL rule 10 state related &#39;enable&#39;
+set firewall name OUTSIDE-LOCAL rule 20 action &#39;accept&#39;
+set firewall name OUTSIDE-LOCAL rule 20 icmp type-name &#39;echo-request&#39;
+set firewall name OUTSIDE-LOCAL rule 20 protocol &#39;icmp&#39;
+set firewall name OUTSIDE-LOCAL rule 20 state new &#39;enable&#39;
+</pre></div>
+</div>
+<p>If you want to enable SSH access to your firewall from the the Internet, you
+could create some additional rules to allow the traffic.</p>
+<p>These rules allow SSH traffic and rate limit it to 4 requests per minute. This
+blocks brute-forcing attempts:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall name OUTSIDE-LOCAL rule 30 action &#39;drop&#39;
+set firewall name OUTSIDE-LOCAL rule 30 destination port &#39;22&#39;
+set firewall name OUTSIDE-LOCAL rule 30 protocol &#39;tcp&#39;
+set firewall name OUTSIDE-LOCAL rule 30 recent count &#39;4&#39;
+set firewall name OUTSIDE-LOCAL rule 30 recent time &#39;60&#39;
+set firewall name OUTSIDE-LOCAL rule 30 state new &#39;enable&#39;
+set firewall name OUTSIDE-LOCAL rule 31 action &#39;accept&#39;
+set firewall name OUTSIDE-LOCAL rule 31 destination port &#39;22&#39;
+set firewall name OUTSIDE-LOCAL rule 31 protocol &#39;tcp&#39;
+set firewall name OUTSIDE-LOCAL rule 31 state new &#39;enable&#39;
+</pre></div>
+</div>
+<p>Apply the firewall policies:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 firewall in name &#39;OUTSIDE-IN&#39;
+set interfaces ethernet eth0 firewall local name &#39;OUTSIDE-LOCAL&#39;
+</pre></div>
+</div>
+<p>Commit the changes, save the configuration, and exit from the configuration
+mode:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos# commit
+vyos@vyos# save
+Saving configuration to &#39;/config/config.boot&#39;...
+Done
+vyos@vyos# exit
+vyos@vyos$
+</pre></div>
+</div>
+</section>
+<section id="basic-qos">
+<h2>Basic QoS<a class="headerlink" href="#basic-qos" title="Permalink to this heading"></a></h2>
+<p>The traffic policy subsystem provides an interface to Linux traffic control
+(<a class="reference external" href="https://en.wikipedia.org/wiki/Tc_(Linux)">tc</a>).</p>
+<p>One common use of traffic policy is to limit bandwidth for an interface. In
+the example below we limit bandwidth for our LAN connection to 200 Mbit download
+and our WAN connection to 50 Mbit upload:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set traffic-policy shaper WAN-OUT bandwidth &#39;50Mbit&#39;
+set traffic-policy shaper WAN-OUT default bandwidth &#39;50%&#39;
+set traffic-policy shaper WAN-OUT default ceiling &#39;100%&#39;
+set traffic-policy shaper WAN-OUT default queue-type &#39;fair-queue&#39;
+set traffic-policy shaper LAN-OUT bandwidth &#39;200Mbit&#39;
+set traffic-policy shaper LAN-OUT default bandwidth &#39;50%&#39;
+set traffic-policy shaper LAN-OUT default ceiling &#39;100%&#39;
+set traffic-policy shaper LAN-OUT default queue-type &#39;fair-queue&#39;
+</pre></div>
+</div>
+<p>Resulting in the following configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>traffic-policy {
+    shaper WAN-OUT {
+        bandwidth 50Mbit
+        default {
+            bandwidth 50%
+            ceiling 100%
+            queue-type fair-queue
+        }
+    }
+    shaper LAN-OUT {
+        bandwidth 200Mbit
+        default {
+            bandwidth 50%
+            ceiling 100%
+            queue-type fair-queue
+        }
+    }
+}
+</pre></div>
+</div>
+<p>Once defined, a traffic policy can be applied to each interface using the
+interface-level traffic-policy directive:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 traffic-policy out &#39;WAN-OUT&#39;
+set interfaces ethernet eth1 traffic-policy out &#39;LAN-OUT&#39;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A traffic policy can also be defined to match specific traffic
+flows using class statements.</p>
+</div>
+<p>VyOS 1.2 (Crux) also supports HFSC (<code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">traffic-policy</span> <span class="pre">shaper-hfsc</span></code>)</p>
+<p>See further information in the <a class="reference internal" href="configuration/trafficpolicy/index.html#qos"><span class="std std-ref">Traffic Policy</span></a> chapter.</p>
+</section>
+<section id="security-hardening">
+<h2>Security Hardening<a class="headerlink" href="#security-hardening" title="Permalink to this heading"></a></h2>
+<p>Especially if you are allowing SSH access from the Internet, there are a few
+additional configuration steps that should be taken.</p>
+<p>Create a user to replace the default <cite>vyos</cite> user:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login user myvyosuser level admin
+set system login user myvyosuser authentication plaintext-password mysecurepassword
+</pre></div>
+</div>
+<p>Set up SSH key based authentication.  For example, on Linux you’d want to run
+<cite>ssh-keygen -t rsa</cite>.  Then the contents of <cite>id_rsa.pub</cite> would be used below:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login user myvyosuser authentication public-keys myusername@mydesktop type ssh-rsa
+set system login user myvyosuser authentication public-keys myusername@mydesktop key contents_of_id_rsa.pub
+</pre></div>
+</div>
+<p>Or you can use the <cite>loadkey</cite> command. Commit and save.</p>
+<p>Finally, try and ssh into the VyOS install as your new user.</p>
+<p>Once you have confirmed that your new user can access your server, without a
+password, delete the original <cite>vyos</cite> user and disable password authentication
+into SSH:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete system login user vyos
+set service ssh disable-password-authentication
+</pre></div>
+</div>
+<p>Commit and save.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation/migrate-from-vyatta.html" class="btn btn-neutral float-left" title="Migrate from Vyatta Core" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cli.html" class="btn btn-neutral float-right" title="Command Line Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

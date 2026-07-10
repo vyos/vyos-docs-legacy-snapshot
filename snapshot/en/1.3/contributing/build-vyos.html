@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build VyOS &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../_static/doctools.js?v=888ff710"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/design-tabs.js?v=36754332"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Development" href="development.html" />
+    <link rel="prev" title="Contributing" href="index.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/contributing/build-vyos.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contributing</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Build VyOS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites">Prerequisites</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#native-build">Native Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#docker">Docker</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#build-iso">Build ISO</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#customize">Customize</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#linux-kernel">Linux Kernel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#packages">Packages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#virtualization-platforms">Virtualization Platforms</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#build-packages">Packages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#install">Install</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development.html">Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="issues-features.html">Issues/Feature requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upstream-packages.html">Upstream packages</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contributing</a></li>
+      <li class="breadcrumb-item active">Build VyOS</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/contributing/build-vyos.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="build-vyos">
+<span id="build"></span><h1>Build VyOS<a class="headerlink" href="#build-vyos" title="Link to this heading"></a></h1>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>There are different ways you can build VyOS.</p>
+<p>Building using a <a class="reference internal" href="#build-docker"><span class="std std-ref">Docker</span></a> container, although not the only way,
+is the easiest way as all dependencies are managed for you. However, you can
+also set up your own build machine and run a <a class="reference internal" href="#build-native"><span class="std std-ref">Native Build</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Starting with VyOS 1.2 the release model of VyOS has changed. VyOS
+is now <strong>free as in speech, but not as in beer</strong>. This means that while
+VyOS is still an open source project, the release ISOs are no longer free
+and can only be obtained via subscription, or by contributing to the
+community.</p>
+<p>The source code remains public and an ISO can be built using the process
+outlined in this chapter.</p>
+<p>Due to some differences in the version update and construction process,
+this page no longer includes content related to VyOS 1.4 and above.</p>
+</div>
+<section id="native-build">
+<span id="build-native"></span><h3>Native Build<a class="headerlink" href="#native-build" title="Link to this heading"></a></h3>
+<p>To build VyOS natively you require a properly configured build host with the
+following Debian versions installed:</p>
+<ul class="simple">
+<li><p>Debian Jessie for VyOS 1.2 (crux)</p></li>
+<li><p>Debian Buster for VyOS 1.3 (equuleus)</p></li>
+</ul>
+<p>To start, clone the repository to your local machine:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># For VyOS 1.2 (crux)
+$ git clone -b crux --single-branch https://github.com/vyos/vyos-build
+
+# For VyOS 1.3 (equuleus)
+$ git clone -b equuleus --single-branch https://github.com/vyos/vyos-build
+
+$ cd vyos-build
+
+# For VyOS 1.2 (crux) and VyOS 1.3 (equuleus)
+$ ./configure --architecture amd64 --build-by &quot;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c0aaeeb2a1aea4afada8a1a3aba5b280b6b9afb3eea9af">[email&#160;protected]</a>&quot;
+$ sudo make iso
+</pre></div>
+</div>
+<p>For the packages required, you can refer to the <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code> file
+in the <a class="reference external" href="https://github.com/vyos/vyos-build">repository</a>. The <code class="docutils literal notranslate"><span class="pre">./build-vyos-image</span></code> script will also warn you if any
+dependencies are missing.</p>
+</section>
+<section id="docker">
+<span id="build-docker"></span><h3>Docker<a class="headerlink" href="#docker" title="Link to this heading"></a></h3>
+<p>This will guide you though the process of building a VyOS ISO using <a class="reference external" href="https://www.docker.com">Docker</a>.
+This process has been tested on clean installs of Debian Bullseye (11) and
+Bookworm (12).</p>
+<p>Installing <a class="reference external" href="https://www.docker.com">Docker</a> and prerequisites:</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Due to the updated version of Docker, the following examples may
+become invalid.</p>
+</div>
+<p><a class="reference external" href="https://docs.docker.com/engine/install/debian/">On Debian</a></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Add Docker&#39;s official GPG key:</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ca-certificates<span class="w"> </span>curl<span class="w"> </span>gnupg
+sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>-d<span class="w"> </span>/etc/apt/keyrings
+curl<span class="w"> </span>-fsSL<span class="w"> </span>https://download.docker.com/linux/debian/gpg<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>gpg<span class="w"> </span>--dearmor<span class="w"> </span>-o<span class="w"> </span>/etc/apt/keyrings/docker.gpg
+sudo<span class="w"> </span>chmod<span class="w"> </span>a+r<span class="w"> </span>/etc/apt/keyrings/docker.gpg
+
+<span class="c1"># Add the repository to Apt sources:</span>
+<span class="nb">echo</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">&quot;deb [arch=</span><span class="k">$(</span>dpkg<span class="w"> </span>--print-architecture<span class="k">)</span><span class="s2"> signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian \</span>
+<span class="s2">  </span><span class="k">$(</span>.<span class="w"> </span>/etc/os-release<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$VERSION_CODENAME</span><span class="s2">&quot;</span><span class="k">)</span><span class="s2"> stable&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/docker.list<span class="w"> </span>&gt;<span class="w"> </span>/dev/null
+
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>docker-ce<span class="w"> </span>docker-ce-cli<span class="w"> </span>containerd.io<span class="w"> </span>docker-buildx-plugin<span class="w"> </span>docker-compose-plugin
+</pre></div>
+</div>
+<p><a class="reference external" href="https://docs.docker.com/engine/install/ubuntu/">On Ubuntu</a></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Add Docker&#39;s official GPG key:</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ca-certificates<span class="w"> </span>curl<span class="w"> </span>gnupg
+sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>-d<span class="w"> </span>/etc/apt/keyrings
+curl<span class="w"> </span>-fsSL<span class="w"> </span>https://download.docker.com/linux/ubuntu/gpg<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>gpg<span class="w"> </span>--dearmor<span class="w"> </span>-o<span class="w"> </span>/etc/apt/keyrings/docker.gpg
+sudo<span class="w"> </span>chmod<span class="w"> </span>a+r<span class="w"> </span>/etc/apt/keyrings/docker.gpg
+
+<span class="c1"># Add the repository to Apt sources:</span>
+<span class="nb">echo</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">&quot;deb [arch=&quot;</span><span class="k">$(</span>dpkg<span class="w"> </span>--print-architecture<span class="k">)</span><span class="s2">&quot; signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \</span>
+<span class="s2">  &quot;</span><span class="k">$(</span>.<span class="w"> </span>/etc/os-release<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$VERSION_CODENAME</span><span class="s2">&quot;</span><span class="k">)</span><span class="s2">&quot; stable&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/docker.list<span class="w"> </span>&gt;<span class="w"> </span>/dev/null
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>docker-ce<span class="w"> </span>docker-ce-cli<span class="w"> </span>containerd.io
+</pre></div>
+</div>
+<p><a class="reference external" href="https://docs.docker.com/engine/install/fedora/">On Fedora</a></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dnf<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>dnf-plugins-core
+sudo<span class="w"> </span>dnf<span class="w"> </span>config-manager<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--add-repo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>https://download.docker.com/linux/fedora/docker-ce.repo
+sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>docker-ce<span class="w"> </span>docker-ce-cli<span class="w"> </span>containerd.io
+</pre></div>
+</div>
+<p><a class="reference external" href="https://docs.docker.com/engine/install/centos/">On CentOS and similar</a></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>yum-utils
+sudo<span class="w"> </span>yum-config-manager<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--add-repo<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>https://download.docker.com/linux/centos/docker-ce.repo
+sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>docker-ce<span class="w"> </span>docker-ce-cli<span class="w"> </span>containerd.io
+</pre></div>
+</div>
+<p>To be able to use <a class="reference external" href="https://www.docker.com">Docker</a> without <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, the current non-root user must be
+added to the <code class="docutils literal notranslate"><span class="pre">docker</span></code> group by calling: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">usermod</span> <span class="pre">-aG</span> <span class="pre">docker</span>
+<span class="pre">yourusername</span></code>.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Doing so grants privileges equivalent to the <code class="docutils literal notranslate"><span class="pre">root</span></code> user! It is
+recommended to remove the non-root user from the <code class="docutils literal notranslate"><span class="pre">docker</span></code> group after
+building the VyOS ISO. See also <a class="reference external" href="https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user">Docker as non-root</a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The build process needs to be built on a local file system, building
+on SMB or NFS shares will result in the container failing to build properly!
+VirtualBox Drive Share is also not an option as block device operations
+are not implemented and the drive is always mounted as “nodev”</p>
+</div>
+<section id="build-container">
+<h4>Build Container<a class="headerlink" href="#build-container" title="Link to this heading"></a></h4>
+<p>The container can built by hand or by fetching the pre-built one from DockerHub.
+Using the pre-built containers from the <a class="reference external" href="https://hub.docker.com/u/vyos">VyOS DockerHub organisation</a> will
+ensure that the container is always up-to-date. A rebuild is triggered once the
+container changes (please note this will take 2-3 hours after pushing to the
+vyos-build repository).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you are using the pre-built container, it will be automatically
+downloaded from DockerHub if it is not found on your local machine when
+you build the ISO.</p>
+</div>
+<section id="dockerhub">
+<h5>Dockerhub<a class="headerlink" href="#dockerhub" title="Link to this heading"></a></h5>
+<p>To manually download the container from DockerHub, run:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ docker pull vyos/vyos-build:crux       # For VyOS 1.2
+$ docker pull vyos/vyos-build:equuleus   # For VyOS 1.3
+</pre></div>
+</div>
+</section>
+<section id="build-from-source">
+<h5>Build from source<a class="headerlink" href="#build-from-source" title="Link to this heading"></a></h5>
+<p>The container can also be built directly from source:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># For VyOS 1.2 (crux)
+$ git clone -b crux --single-branch https://github.com/vyos/vyos-build
+# For VyOS 1.3 (equuleus)
+$ git clone -b equuleus --single-branch https://github.com/vyos/vyos-build
+
+$ cd vyos-build
+$ docker build -t vyos/vyos-build:crux docker      # For VyOS 1.2
+$ docker build -t vyos/vyos-build:equuleus docker  # For VyOS 1.3
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since VyOS has switched to Debian (11) Bullseye in its <code class="docutils literal notranslate"><span class="pre">current</span></code>
+branch, you will require individual container for <cite>current</cite>, <cite>equuleus</cite> and
+<cite>crux</cite> builds.</p>
+</div>
+</section>
+</section>
+<section id="tips-and-tricks">
+<h4>Tips and Tricks<a class="headerlink" href="#tips-and-tricks" title="Link to this heading"></a></h4>
+<p>You can create yourself some handy Bash aliases to always launch the latest -
+per release train (<cite>current</cite>, <cite>equuleus</cite> or <cite>crux</cite>) - container.
+Add the following to your <code class="docutils literal notranslate"><span class="pre">.bash_aliases</span></code> file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># latest release
+alias vybld=&#39;docker pull vyos/vyos-build:current &amp;&amp; docker run --rm -it \
+    -v &quot;$(pwd)&quot;:/vyos \
+    -v &quot;$HOME/.gitconfig&quot;:/etc/gitconfig \
+    -v &quot;$HOME/.bash_aliases&quot;:/home/vyos_bld/.bash_aliases \
+    -v &quot;$HOME/.bashrc&quot;:/home/vyos_bld/.bashrc \
+    -w /vyos --privileged --sysctl net.ipv6.conf.lo.disable_ipv6=0 \
+    -e GOSU_UID=$(id -u) -e GOSU_GID=$(id -g) \
+    vyos/vyos-build:current bash&#39;
+
+# v1.3
+alias vybld_equuleus=&#39;docker pull vyos/vyos-build:equuleus &amp;&amp; docker run --rm -it \
+    -v &quot;$(pwd)&quot;:/vyos \
+    -v &quot;$HOME/.gitconfig&quot;:/etc/gitconfig \
+    -v &quot;$HOME/.bash_aliases&quot;:/home/vyos_bld/.bash_aliases \
+    -v &quot;$HOME/.bashrc&quot;:/home/vyos_bld/.bashrc \
+    -w /vyos --privileged --sysctl net.ipv6.conf.lo.disable_ipv6=0 \
+    -e GOSU_UID=$(id -u) -e GOSU_GID=$(id -g) \
+    vyos/vyos-build:equuleus bash&#39;
+
+# v1.2
+alias vybld_crux=&#39;docker pull vyos/vyos-build:crux &amp;&amp; docker run --rm -it \
+    -v &quot;$(pwd)&quot;:/vyos \
+    -v &quot;$HOME/.gitconfig&quot;:/etc/gitconfig \
+    -v &quot;$HOME/.bash_aliases&quot;:/home/vyos_bld/.bash_aliases \
+    -v &quot;$HOME/.bashrc&quot;:/home/vyos_bld/.bashrc \
+    -w /vyos --privileged --sysctl net.ipv6.conf.lo.disable_ipv6=0 \
+    -e GOSU_UID=$(id -u) -e GOSU_GID=$(id -g) \
+    vyos/vyos-build:crux bash&#39;
+</pre></div>
+</div>
+<p>Now you are prepared with three new aliases <code class="docutils literal notranslate"><span class="pre">vybld</span></code>, <code class="docutils literal notranslate"><span class="pre">vybld_equuleus</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">vybld_crux</span></code> to spawn your development containers in your current working
+directory.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Some VyOS packages (namely vyos-1x) come with build-time tests which
+verify some of the internal library calls that they work as expected. Those
+tests are carried out through the Python Unittest module. If you wan’t to
+build the <code class="docutils literal notranslate"><span class="pre">vyos-1x</span></code> package (which is our main development package)
+you need to start your Docker container using the following argument:
+<code class="docutils literal notranslate"><span class="pre">--sysctl</span> <span class="pre">net.ipv6.conf.lo.disable_ipv6=0</span></code>, otherwise those tests
+will fail.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="build-iso">
+<span id="id1"></span><h2>Build ISO<a class="headerlink" href="#build-iso" title="Link to this heading"></a></h2>
+<p>Now as you are aware of the prerequisites we can continue and build our own
+ISO from source. For this we have to fetch the latest source code from GitHub.
+Please note as this will differ for both <cite>current</cite> and <cite>equuleus</cite>.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># For VyOS 1.2 (crux)
+$ git clone -b crux --single-branch https://github.com/vyos/vyos-build
+
+# For VyOS 1.3 (equuleus)
+$ git clone -b equuleus --single-branch https://github.com/vyos/vyos-build
+</pre></div>
+</div>
+<p>Now a fresh build of the VyOS ISO can begin. Change directory to the
+<code class="docutils literal notranslate"><span class="pre">vyos-build</span></code> directory and run:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd vyos-build
+# For VyOS 1.2 (crux)
+$ docker run --rm -it --privileged -v $(pwd):/vyos -w /vyos vyos/vyos-build:crux bash
+
+# For VyOS 1.3 (equuleus)
+$ docker run --rm -it --privileged -v $(pwd):/vyos -w /vyos vyos/vyos-build:equuleus bash
+</pre></div>
+</div>
+<p>Start the build:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos_bld@d4220bb519a0:/vyos# ./configure --architecture amd64 --build-by &quot;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7c16520e1d12181311141d1f17190e3c0a05130f521513">[email&#160;protected]</a>&quot;
+vyos_bld@d4220bb519a0:/vyos# sudo make iso
+</pre></div>
+</div>
+<p>When the build is successful, the resulting iso can be found inside the
+<code class="docutils literal notranslate"><span class="pre">build</span></code> directory as <code class="docutils literal notranslate"><span class="pre">live-image-[architecture].hybrid.iso</span></code>.</p>
+<p>Good luck!</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Attempting to use the Docker build image on MacOS will fail as
+Docker does not expose all the filesystem feature required to the container.
+Building within a VirtualBox server on Mac however possible.</p>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Building VyOS on Windows WSL2 with Docker integrated into WSL2 will
+work like a charm. No problems are known so far!</p>
+</div>
+<section id="customize">
+<span id="build-source"></span><span id="id2"></span><h3>Customize<a class="headerlink" href="#customize" title="Link to this heading"></a></h3>
+<p>This ISO can be customized with the following list of configure options.
+The full and current list can be generated with <code class="docutils literal notranslate"><span class="pre">./configure</span> <span class="pre">--help</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ ./configure --help
+usage: configure [-h] [--architecture ARCHITECTURE] [--build-by BUILD_BY]
+                 [--debian-mirror DEBIAN_MIRROR]
+                 [--debian-security-mirror DEBIAN_SECURITY_MIRROR]
+                 [--pbuilder-debian-mirror PBUILDER_DEBIAN_MIRROR]
+                 [--vyos-mirror VYOS_MIRROR] [--build-type BUILD_TYPE]
+                 [--version VERSION] [--build-comment BUILD_COMMENT] [--debug]
+                 [--custom-apt-entry CUSTOM_APT_ENTRY]
+                 [--custom-apt-key CUSTOM_APT_KEY]
+                 [--custom-package CUSTOM_PACKAGE]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --architecture ARCHITECTURE
+                        Image target architecture (amd64 or i386 or armhf)
+  --build-by BUILD_BY   Builder identifier (e.g. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b4dec6d5dad0dbd9dcd5d7dfd1c6f4d1ccd5d9c4d8d19adad1c0">[email&#160;protected]</a>)
+  --debian-mirror DEBIAN_MIRROR
+                        Debian repository mirror for ISO build
+  --debian-security-mirror DEBIAN_SECURITY_MIRROR
+                        Debian security updates mirror
+  --pbuilder-debian-mirror PBUILDER_DEBIAN_MIRROR
+                        Debian repository mirror for pbuilder env bootstrap
+  --vyos-mirror VYOS_MIRROR
+                        VyOS package mirror
+  --build-type BUILD_TYPE
+                        Build type, release or development
+  --version VERSION     Version number (release builds only)
+  --build-comment BUILD_COMMENT
+                        Optional build comment
+  --debug               Enable debug output
+  --custom-apt-entry CUSTOM_APT_ENTRY
+                        Custom APT entry
+  --custom-apt-key CUSTOM_APT_KEY
+                        Custom APT key file
+  --custom-package CUSTOM_PACKAGE
+                        Custom package to install from repositories
+</pre></div>
+</div>
+</section>
+<section id="linux-kernel">
+<span id="build-custom-packages"></span><h3>Linux Kernel<a class="headerlink" href="#linux-kernel" title="Link to this heading"></a></h3>
+<p>The Linux kernel used by VyOS is heavily tied to the ISO build process. The
+file <code class="docutils literal notranslate"><span class="pre">data/defaults.json</span></code> hosts a JSON definition of the kernel version used
+<code class="docutils literal notranslate"><span class="pre">kernel_version</span></code> and the <code class="docutils literal notranslate"><span class="pre">kernel_flavor</span></code> of the kernel which represents the
+kernel’s LOCAL_VERSION. Both together form the kernel version variable in the
+system:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ uname -r
+5.10.135-amd64-vyos
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">5.10.135-amd64-vyos</span></code> represents the kernel version at the time the
+documentation was updated for VyOS 1.4 (Sagitta). It may not reflect the
+version used in the latest release. VyOS 1.3 (Equuleus) uses 5.4.x Linux
+kernels. <a class="reference external" href="https://phabricator.vyos.net/T3318">https://phabricator.vyos.net/T3318</a> tracks Kernel changes for the
+current release.</p>
+</div>
+<p>Other packages (e.g. vyos-1x) add dependencies to the ISO build procedure on
+e.g. the wireguard-modules package which itself adds a dependency on the kernel
+version used due to the module it ships. This may change (for WireGuard) in
+future kernel releases but as long as we have out-of-tree modules.</p>
+<ul class="simple">
+<li><p>WireGuard</p></li>
+<li><p>Accel-PPP</p></li>
+<li><p>Intel NIC drivers</p></li>
+<li><p>Inter QAT</p></li>
+</ul>
+<p>Each of those modules holds a dependency on the kernel version and if you are
+lucky enough to receive an ISO build error which sounds like:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>I: Create initramfs if it does not exist.
+Extra argument &#39;4.19.146-amd64-vyos&#39;
+Usage: update-initramfs {-c|-d|-u} [-k version] [-v] [-b directory]
+Options:
+ -k version     Specify kernel version or &#39;all&#39;
+ -c             Create a new initramfs
+ -u             Update an existing initramfs
+ -d             Remove an existing initramfs
+ -b directory   Set alternate boot directory
+ -v             Be verbose
+See update-initramfs(8) for further details.
+E: config/hooks/live/17-gen_initramfs.chroot failed (exit non-zero). You should check for errors.
+</pre></div>
+</div>
+<p>The most obvious reasons could be:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vyos-build</span></code> repo is outdated, please <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> to update to the latest
+release kernel version from us.</p></li>
+<li><p>You have your own custom kernel <cite>*.deb</cite> packages in the <cite>packages</cite> folder but
+neglected to create all required out-of tree modules like Accel-PPP,
+WireGuard, Intel QAT, Intel NIC</p></li>
+</ul>
+<section id="building-the-kernel">
+<h4>Building The Kernel<a class="headerlink" href="#building-the-kernel" title="Link to this heading"></a></h4>
+<p>The kernel build is quite easy, most of the required steps can be found in the
+<code class="docutils literal notranslate"><span class="pre">vyos-build/packages/linux-kernel/Jenkinsfile</span></code> but we will walk you through
+it.</p>
+<p>Clone the kernel source to <cite>vyos-build/packages/linux-kernel/</cite>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd vyos-build/packages/linux-kernel/
+$ git clone https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+</pre></div>
+</div>
+<p>Check out the required kernel version - see <code class="docutils literal notranslate"><span class="pre">vyos-build/data/defaults.json</span></code>
+file (example uses kernel 4.19.146):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd vyos-build/packages/linux-kernel/linux
+$ git checkout v4.19.146
+Checking out files: 100% (61536/61536), done.
+Note: checking out &#39;v4.19.146&#39;.
+
+You are in &#39;detached HEAD&#39; state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by performing another checkout.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -b with the checkout command again. Example:
+
+  git checkout -b &lt;new-branch-name&gt;
+
+HEAD is now at 015e94d0e37b Linux 4.19.146
+</pre></div>
+</div>
+<p>Now we can use the helper script <code class="docutils literal notranslate"><span class="pre">build-kernel.sh</span></code> which does all the
+necessary voodoo by applying required patches from the
+<cite>vyos-build/packages/linux-kernel/patches</cite> folder, copying our kernel
+configuration <code class="docutils literal notranslate"><span class="pre">x86_64_vyos_defconfig</span></code> to the right location, and finally
+building the Debian packages.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Building the kernel will take some time depending on the speed and
+quantity of your CPU/cores and disk speed. Expect 20 minutes
+(or even longer) on lower end hardware.</p>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>(18:59) vyos_bld 412374ca36b8:/vyos/vyos-build/packages/linux-kernel [current] # ./build-kernel.sh
+I: Copy Kernel config (x86_64_vyos_defconfig) to Kernel Source
+I: Apply Kernel patch: /vyos/vyos-build/packages/linux-kernel/patches/kernel/0001-VyOS-Add-linkstate-IP-device-attribute.patch
+patching file Documentation/networking/ip-sysctl.txt
+patching file include/linux/inetdevice.h
+patching file include/linux/ipv6.h
+patching file include/uapi/linux/ip.h
+patching file include/uapi/linux/ipv6.h
+patching file net/ipv4/devinet.c
+Hunk #1 succeeded at 2319 (offset 1 line).
+patching file net/ipv6/addrconf.c
+patching file net/ipv6/route.c
+I: Apply Kernel patch: /vyos/vyos-build/packages/linux-kernel/patches/kernel/0002-VyOS-add-inotify-support-for-stackable-filesystems-o.patch
+patching file fs/notify/inotify/Kconfig
+patching file fs/notify/inotify/inotify_user.c
+patching file fs/overlayfs/super.c
+Hunk #2 succeeded at 1713 (offset 9 lines).
+Hunk #3 succeeded at 1739 (offset 9 lines).
+Hunk #4 succeeded at 1762 (offset 9 lines).
+patching file include/linux/inotify.h
+I: Apply Kernel patch: /vyos/vyos-build/packages/linux-kernel/patches/kernel/0003-RFC-builddeb-add-linux-tools-package-with-perf.patch
+patching file scripts/package/builddeb
+I: make x86_64_vyos_defconfig
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  YACC    scripts/kconfig/zconf.tab.c
+  LEX     scripts/kconfig/zconf.lex.c
+  HOSTCC  scripts/kconfig/zconf.tab.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+I: Generate environment file containing Kernel variable
+I: Build Debian Kernel package
+  UPD     include/config/kernel.release
+/bin/sh ./scripts/package/mkdebian
+dpkg-buildpackage -r&quot;fakeroot -u&quot; -a$(cat debian/arch) -b -nc -uc
+dpkg-buildpackage: info: source package linux-4.19.146-amd64-vyos
+dpkg-buildpackage: info: source version 4.19.146-1
+dpkg-buildpackage: info: source distribution buster
+dpkg-buildpackage: info: source changed by vyos_bld &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3f5c574d564c4b565e517f4f505a4c4c5651585a4d115c5052">[email&#160;protected]</a>&gt;
+dpkg-buildpackage: info: host architecture amd64
+dpkg-buildpackage: warning: debian/rules is not executable; fixing that
+ dpkg-source --before-build .
+ debian/rules build
+make KERNELRELEASE=4.19.146-amd64-vyos ARCH=x86         KBUILD_BUILD_VERSION=1 KBUILD_SRC=
+  SYSTBL  arch/x86/include/generated/asm/syscalls_32.h
+
+...
+
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package&#39;s directory
+dpkg-shlibdeps: warning: package could avoid a useless dependency if /vyos/vyos-build/packages/linux-kernel/linux/debian/toolstmp/usr/bin/trace /vyos/vyos-build/packages/linux-kernel/linux/debian/toolstmp/usr/bin/perf were not linked against libcrypto.so.1.1 (they use none of the library&#39;s symbols)
+dpkg-shlibdeps: warning: package could avoid a useless dependency if /vyos/vyos-build/packages/linux-kernel/linux/debian/toolstmp/usr/bin/trace /vyos/vyos-build/packages/linux-kernel/linux/debian/toolstmp/usr/bin/perf were not linked against libcrypt.so.1 (they use none of the library&#39;s symbols)
+dpkg-deb: building package &#39;linux-tools-4.19.146-amd64-vyos&#39; in &#39;../linux-tools-4.19.146-amd64-vyos_4.19.146-1_amd64.deb&#39;.
+ dpkg-genbuildinfo --build=binary
+ dpkg-genchanges --build=binary &gt;../linux-4.19.146-amd64-vyos_4.19.146-1_amd64.changes
+dpkg-genchanges: warning: package linux-image-4.19.146-amd64-vyos-dbg in control file but not in files list
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+</pre></div>
+</div>
+<p>In the end you will be presented with the kernel binary packages which you can
+then use in your custom ISO build process, by placing all the <cite>*.deb</cite> files in
+the vyos-build/packages folder where they will be used automatically when
+building VyOS as documented above.</p>
+<section id="firmware">
+<h5>Firmware<a class="headerlink" href="#firmware" title="Link to this heading"></a></h5>
+<p>If you upgrade your kernel or include new drivers you may need new firmware.
+Build a new <code class="docutils literal notranslate"><span class="pre">vyos-linux-firmware</span></code> package with the included helper scripts.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd vyos-build/packages/linux-kernel
+$ git clone https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+$ ./build-linux-firmware.sh
+$ cp vyos-linux-firmware_*.deb ../
+</pre></div>
+</div>
+<p>This tries to automatically detect which blobs are needed based on which drivers
+were built. If it fails to find the correct files you can add them manually to
+<code class="docutils literal notranslate"><span class="pre">vyos-build/packages/linux-kernel/build-linux-firmware.sh</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">ADD_FW_FILES</span><span class="o">=</span><span class="s2">&quot;iwlwifi* ath11k/QCA6390/*/*.bin&quot;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="building-out-of-tree-modules">
+<h4>Building Out-Of-Tree Modules<a class="headerlink" href="#building-out-of-tree-modules" title="Link to this heading"></a></h4>
+<p>Building the kernel is one part, but now you also need to build the required
+out-of-tree modules so everything is lined up and the ABIs match. To do so,
+you can again take a look at <code class="docutils literal notranslate"><span class="pre">vyos-build/packages/linux-kernel/Jenkinsfile</span></code>
+to see all of the required modules and their selected versions. We will show
+you how to build all the current required modules.</p>
+<section id="wireguard">
+<h5>WireGuard<a class="headerlink" href="#wireguard" title="Link to this heading"></a></h5>
+<p>First, clone the source code and check out the appropriate version by running:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd vyos-build/packages/linux-kernel
+$ git clone https://salsa.debian.org/debian/wireguard-linux-compat.git
+$ cd wireguard-linux-compat
+$ git checkout debian/1.0.20200712-1_bpo10+1
+</pre></div>
+</div>
+<p>We again make use of a helper script and some patches to make the build work.
+Just run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd vyos-build/packages/linux-kernel
+$ ./build-wireguard-modules.sh
+I: Apply WireGuard patch: /vyos/packages/linux-kernel/patches/wireguard-linux-compat/0001-Debian-build-wireguard-modules-package.patch
+patching file debian/control
+patching file debian/rules
+I: Build Debian WireGuard package
+dpkg-buildpackage: info: source package wireguard-linux-compat
+dpkg-buildpackage: info: source version 1.0.20200712-1~bpo10+1
+dpkg-buildpackage: info: source distribution buster-backports
+dpkg-buildpackage: info: source changed by Unit 193 &lt;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3742595e43060e04775352555e565919584550">[email&#160;protected]</a>&gt;
+dpkg-buildpackage: info: host architecture amd64
+ dpkg-source --before-build .
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0001-Makefile-do-not-use-git-to-get-version-number.patch
+dpkg-source: info: applying 0002-Avoid-trying-to-compile-on-debian-5.5-kernels-Closes.patch
+
+...
+
+dpkg-genchanges: info: binary-only upload (no source code included)
+ debian/rules clean
+dh clean
+   dh_clean
+ dpkg-source --after-build .
+dpkg-source: info: unapplying 0002-Avoid-trying-to-compile-on-debian-5.5-kernels-Closes.patch
+dpkg-source: info: unapplying 0001-Makefile-do-not-use-git-to-get-version-number.patch
+dpkg-buildpackage: info: binary-only upload (no source included)
+</pre></div>
+</div>
+<p>After compiling the packages you will find yourself the newly generated <cite>*.deb</cite>
+binaries in <code class="docutils literal notranslate"><span class="pre">vyos-build/packages/linux-kernel</span></code> from which you can copy them
+to the <code class="docutils literal notranslate"><span class="pre">vyos-build/packages</span></code> folder for inclusion during the ISO build.</p>
+</section>
+<section id="accel-ppp">
+<h5>Accel-PPP<a class="headerlink" href="#accel-ppp" title="Link to this heading"></a></h5>
+<p>First, clone the source code and check out the appropriate version by running:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd vyos-build/packages/linux-kernel
+$ git clone https://github.com/accel-ppp/accel-ppp.git
+</pre></div>
+</div>
+<p>We again make use of a helper script and some patches to make the build work.
+Just run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ ./build-accel-ppp.sh
+I: Build Accel-PPP Debian package
+CMake Deprecation Warning at CMakeLists.txt:3 (cmake_policy):
+  The OLD behavior for policy CMP0003 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+
+-- The C compiler identification is GNU 8.3.0
+
+...
+
+CPack: Create package using DEB
+CPack: Install projects
+CPack: - Run preinstall target for: accel-ppp
+CPack: - Install project: accel-ppp
+CPack: Create package
+CPack: - package: /vyos/vyos-build/packages/linux-kernel/accel-ppp/build/accel-ppp.deb generated.
+</pre></div>
+</div>
+<p>After compiling the packages you will find yourself the newly generated <cite>*.deb</cite>
+binaries in <code class="docutils literal notranslate"><span class="pre">vyos-build/packages/linux-kernel</span></code> from which you can copy them
+to the <code class="docutils literal notranslate"><span class="pre">vyos-build/packages</span></code> folder for inclusion during the ISO build.</p>
+</section>
+<section id="intel-nic">
+<h5>Intel NIC<a class="headerlink" href="#intel-nic" title="Link to this heading"></a></h5>
+<p>The Intel NIC drivers do not come from a Git repository, instead we just fetch
+the tarballs from our mirror and compile them.</p>
+<p>Simply use our wrapper script to build all of the driver modules.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>./build-intel-drivers.sh
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  490k  100  490k    0     0   648k      0 --:--:-- --:--:-- --:--:--  648k
+I: Compile Kernel module for Intel ixgbe driver
+
+...
+
+I: Building Debian package vyos-intel-iavf
+Doing `require &#39;backports&#39;` is deprecated and will not load any backport in the next major release.
+Require just the needed backports instead, or &#39;backports/latest&#39;.
+Debian packaging tools generally labels all files in /etc as config files, as mandated by policy, so fpm defaults to this behavior for deb packages. You can disable this default behavior with --deb-no-default-config-files flag {:level=&gt;:warn}
+Created package {:path=&gt;&quot;vyos-intel-iavf_4.0.1-0_amd64.deb&quot;}
+I: Cleanup iavf source
+</pre></div>
+</div>
+<p>After compiling the packages you will find yourself the newly generated <cite>*.deb</cite>
+binaries in <code class="docutils literal notranslate"><span class="pre">vyos-build/packages/linux-kernel</span></code> from which you can copy them
+to the <code class="docutils literal notranslate"><span class="pre">vyos-build/packages</span></code> folder for inclusion during the ISO build.</p>
+</section>
+<section id="intel-qat">
+<h5>Intel QAT<a class="headerlink" href="#intel-qat" title="Link to this heading"></a></h5>
+<p>The Intel QAT (Quick Assist Technology) drivers do not come from a Git
+repository, instead we just fetch the tarballs from 01.org, Intel’s
+open-source website.</p>
+<p>Simply use our wrapper script to build all of the driver modules.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ ./build-intel-qat.sh
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 5065k  100 5065k    0     0  1157k      0  0:00:04  0:00:04 --:--:-- 1157k
+I: Compile Kernel module for Intel qat driver
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+
+...
+
+I: Building Debian package vyos-intel-qat
+Doing `require &#39;backports&#39;` is deprecated and will not load any backport in the next major release.
+Require just the needed backports instead, or &#39;backports/latest&#39;.
+Debian packaging tools generally labels all files in /etc as config files, as mandated by policy, so fpm defaults to this behavior for deb packages. You can disable this default behavior with --deb-no-default-config-files flag {:level=&gt;:warn}
+Created package {:path=&gt;&quot;vyos-intel-qat_1.7.l.4.9.0-00008-0_amd64.deb&quot;}
+I: Cleanup qat source
+</pre></div>
+</div>
+<p>After compiling the packages you will find yourself the newly generated <cite>*.deb</cite>
+binaries in <code class="docutils literal notranslate"><span class="pre">vyos-build/packages/linux-kernel</span></code> from which you can copy them
+to the <code class="docutils literal notranslate"><span class="pre">vyos-build/packages</span></code> folder for inclusion during the ISO build.</p>
+</section>
+</section>
+</section>
+<section id="packages">
+<h3>Packages<a class="headerlink" href="#packages" title="Link to this heading"></a></h3>
+<p>If you are brave enough to build yourself an ISO image containing any modified
+package from our GitHub organisation - this is the place to be.</p>
+<p>Any “modified” package may refer to an altered version of e.g. vyos-1x package
+that you would like to test before filing a pull request on GitHub.</p>
+<p>Building an ISO with any customized package is in no way different then
+building a regular (customized or not) ISO image. Simply place your modified
+<cite>*.deb</cite> package inside the <cite>packages</cite> folder within <cite>vyos-build</cite>. The build
+process will then pickup your custom package and integrate it into your ISO.</p>
+</section>
+<section id="troubleshooting">
+<h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h3>
+<p>Debian APT is not very verbose when it comes to errors. If your ISO build breaks
+for whatever reason and you suspect it’s a problem with APT dependencies or
+installation you can add this small patch which increases the APT verbosity
+during ISO build.</p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gh">diff --git i/scripts/live-build-config w/scripts/live-build-config</span>
+<span class="gh">index 1b3b454..3696e4e 100755</span>
+<span class="gd">--- i/scripts/live-build-config</span>
+<span class="gi">+++ w/scripts/live-build-config</span>
+<span class="gu">@@ -57,7 +57,8 @@ lb config noauto \</span>
+<span class="w"> </span>        --firmware-binary false \
+<span class="w"> </span>        --updates true \
+<span class="w"> </span>        --security true \
+<span class="gd">-        --apt-options &quot;--yes -oAcquire::Check-Valid-Until=false&quot; \</span>
+<span class="gi">+        --apt-options &quot;--yes -oAcquire::Check-Valid-Until=false -oDebug::BuildDeps=true -oDebug::pkgDepCache::AutoInstall=true \</span>
+<span class="gi">+                             -oDebug::pkgDepCache::Marker=true -oDebug::pkgProblemResolver=true -oDebug::Acquire::gpgv=true&quot; \</span>
+<span class="w"> </span>        --apt-indices false
+<span class="w"> </span>        &quot;${@}&quot;
+<span class="w"> </span>&quot;&quot;&quot;
+</pre></div>
+</div>
+</section>
+<section id="virtualization-platforms">
+<h3>Virtualization Platforms<a class="headerlink" href="#virtualization-platforms" title="Link to this heading"></a></h3>
+<section id="qemu">
+<h4>QEMU<a class="headerlink" href="#qemu" title="Link to this heading"></a></h4>
+<p>Run following command after building the ISO image.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ make qemu
+</pre></div>
+</div>
+</section>
+<section id="vmware">
+<h4>VMware<a class="headerlink" href="#vmware" title="Link to this heading"></a></h4>
+<p>Requires ovftool already installed.</p>
+<p>Run following command after building the ISO image.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ make vmware
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="build-packages">
+<span id="id3"></span><h2>Packages<a class="headerlink" href="#build-packages" title="Link to this heading"></a></h2>
+<p>VyOS itself comes with a bunch of packages that are specific to our system and
+thus cannot be found in any Debian mirror. Those packages can be found at the
+<a class="reference external" href="https://github.com/vyos">VyOS GitHub project</a> in their source format can easily be compiled into
+a custom Debian (<cite>*.deb</cite>) package.</p>
+<p>The easiest way to compile your package is with the above mentioned
+<a class="reference internal" href="#build-docker"><span class="std std-ref">Docker</span></a> container, it includes all required dependencies for
+all VyOS related packages.</p>
+<p>Assume we want to build the vyos-1x package on our own and modify it to our
+needs. We first need to clone the repository from GitHub.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ git clone https://github.com/vyos/vyos-1x
+</pre></div>
+</div>
+<section id="id4">
+<h3>Build<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Launch Docker container and build package</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># For VyOS 1.3 (equuleus)
+$ docker run --rm -it --privileged -v $(pwd):/vyos -w /vyos vyos/vyos-build:equuleus bash
+
+# Change to source directory
+$ cd vyos-1x
+
+# Build DEB
+$ dpkg-buildpackage -uc -us -tc -b
+</pre></div>
+</div>
+<p>After a minute or two you will find the generated DEB packages next to the
+vyos-1x source directory:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># ls -al ../vyos-1x*.deb
+-rw-r--r-- 1 vyos_bld vyos_bld 567420 Aug  3 12:01 ../vyos-1x_1.3dev0-1847-gb6dcb0a8_all.deb
+-rw-r--r-- 1 vyos_bld vyos_bld   3808 Aug  3 12:01 ../vyos-1x-vmware_1.3dev0-1847-gb6dcb0a8_amd64.deb
+</pre></div>
+</div>
+</section>
+<section id="install">
+<h3>Install<a class="headerlink" href="#install" title="Link to this heading"></a></h3>
+<p>To take your newly created package on a test drive you can simply SCP it to a
+running VyOS instance and install the new <cite>*.deb</cite> package over the current
+running one.</p>
+<p>Just install using the following commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ dpkg --install /tmp/vyos-1x_1.3dev0-1847-gb6dcb0a8_all.deb
+(Reading database ... 58209 files and directories currently installed.)
+Preparing to unpack .../vyos-1x_1.3dev0-1847-gb6dcb0a8_all.deb ...
+Unpacking vyos-1x (1.3dev0-1847-gb6dcb0a8) over (1.3dev0-1847-gb6dcb0a8) ...
+Setting up vyos-1x (1.3dev0-1847-gb6dcb0a8) ...
+Processing triggers for rsyslog (8.1901.0-1) ...
+</pre></div>
+</div>
+<p>You can also place the generated <cite>*.deb</cite> into your ISO build environment to
+include it in a custom iso, see <a class="reference internal" href="#build-custom-packages"><span class="std std-ref">Linux Kernel</span></a> for more
+information.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Any packages in the packages directory will be added to the iso
+during build, replacing the upstream ones. Make sure you delete them (both
+the source directories and built deb packages) if you want to build an iso
+from purely upstream packages.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Contributing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="development.html" class="btn btn-neutral float-right" title="Development" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

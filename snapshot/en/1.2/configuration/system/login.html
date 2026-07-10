@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="IPv4" href="ip.html" />
+    <link rel="prev" title="Flow Accounting" href="flow-accounting.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/system/login.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">System</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="host-information.html">Host Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="console.html">Serial console</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eventhandler.html">Event Handler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flow-accounting.html">Flow Accounting</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Login</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#local">Local</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#radius">RADIUS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#login-banner">Login Banner</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ip.html">IPv4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipv6.html">IPv6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="name-server.html">System DNS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ntp.html">NTP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="syslog.html">Syslog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="task-scheduler.html">Task scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time-zone.html">Time Zone</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">System</a></li>
+      <li class="breadcrumb-item active">Login</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/system/login.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="login">
+<span id="systemusers"></span><h1>Login<a class="headerlink" href="#login" title="Permalink to this heading"></a></h1>
+<p>The default VyOS user account (<cite>vyos</cite>), as well as newly created user accounts,
+have all capabilities to configure the system. All accounts have sudo capabilities
+and therefore can operate as root on the system. Setting the level to admin is
+optional, all accounts on the system will have admin privileges.</p>
+<p>Both local administered and remote administered RADIUS (Remote Authentication
+Dial-In User Service) accounts are supported.</p>
+<section id="local">
+<h2>Local<a class="headerlink" href="#local" title="Permalink to this heading"></a></h2>
+<p>Create user account <cite>jsmith</cite> and the password <cite>mypassword</cite>.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login user jsmith full-name &quot;Johan Smith&quot;
+set system login user jsmith authentication plaintext-password mypassword
+</pre></div>
+</div>
+<p>The command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show system login
+</pre></div>
+</div>
+<p>will show the contents of <code class="code docutils literal notranslate"><span class="pre">system</span> <span class="pre">login</span></code> configuration node:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>user jsmith {
+    authentication {
+        encrypted-password $6$0OQHjuQ8M$AYXVn7jufdfqPrSk4/XXsDBw99JBtNsETkQKDgVLptXogHA2bU9BWlvViOFPBoFxIi.iqjqrvsQdQ./cfiiPT.
+        plaintext-password &quot;&quot;
+    }
+    full-name &quot;Johan Smith&quot;
+    level admin
+}
+</pre></div>
+</div>
+<section id="ssh-with-public-keys">
+<h3>SSH with Public Keys<a class="headerlink" href="#ssh-with-public-keys" title="Permalink to this heading"></a></h3>
+<p>The following command will load the public key <cite>dev.pub</cite> for user <cite>jsmith</cite></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>loadkey jsmith dev.pub
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This requires uploading the <cite>dev.pub</cite> public key to the VyOS router
+first. As an alternative you can also load the SSH public key directly
+from a remote system:</p>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>loadkey jsmith scp://<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e387869596908691a3878695d3d3d2cd959a8c90cd8d8697">[email&#160;protected]</a>/home/devuser/.ssh/dev.pub
+</pre></div>
+</div>
+<p>In addition SSH public keys can be fully added using the CLI. Each key can be
+given a unique identifier, <cite>calypso</cite> is used oin the example below to id an SSH
+key.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login user jsmith authentication public-keys callisto key &#39;AAAAB3Hso...Q==&#39;
+set system login user jsmith authentication public-keys callisto type &#39;ssh-rsa&#39;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="radius">
+<h2>RADIUS<a class="headerlink" href="#radius" title="Permalink to this heading"></a></h2>
+<p>VyOS supports using one or more RADIUS servers as backend for user authentication.</p>
+<p>The following command sets up two servers for RADIUS authentication, one with a
+discrete timeout of <cite>5</cite> seconds and a discrete port of <cite>1812</cite> and the other using
+a default timeout and port.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login radius-server 192.168.1.2 secret &#39;s3cr3t0815&#39;
+set system login radius-server 192.168.1.2 timeout &#39;5&#39;
+set system login radius-server 192.168.1.2 port &#39;1812&#39;
+set system login radius-server 192.168.1.3 secret &#39;s3cr3t0816&#39;
+</pre></div>
+</div>
+<p>This configuration results in:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show system login
+ radius-server 192.168.1.2 {
+     secret s3cr3t0815
+     timeout 5
+     port 1812
+ }
+ radius-server 192.168.1.3 {
+     secret s3cr3t0816
+ }
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you wan’t to have admin users to authenticate via RADIUS it is
+essential to sent the <code class="docutils literal notranslate"><span class="pre">Cisco-AV-Pair</span> <span class="pre">shell:priv-lvl=15</span></code> attribute. Without
+the attribute you will only get regular, non privilegued, system users.</p>
+</div>
+<section id="source-address">
+<h3>Source Address<a class="headerlink" href="#source-address" title="Permalink to this heading"></a></h3>
+<p>RADIUS servers could be hardened by only allowing certain IP addresses to connect.
+As of this the source address of each RADIUS query can be configured. If this is
+not set incoming connections to the RADIUS server will use the nearest interface
+address pointing towards the RADIUS server - making it error prone on e.g. OSPF
+networks when a link fails.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login radius-source-address 192.168.1.254
+</pre></div>
+</div>
+</section>
+</section>
+<section id="login-banner">
+<h2>Login Banner<a class="headerlink" href="#login-banner" title="Permalink to this heading"></a></h2>
+<p>You are able to set post-login or pre-login messages with the following lines:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login banner pre-login &quot;UNAUTHORIZED USE OF THIS SYSTEM IS PROHIBITED\n&quot;
+set system login banner post-login &quot;Welcome to VyOS&quot;
+</pre></div>
+</div>
+<p>the <strong>\n</strong> create a newline.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="flow-accounting.html" class="btn btn-neutral float-left" title="Flow Accounting" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ip.html" class="btn btn-neutral float-right" title="IPv4" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

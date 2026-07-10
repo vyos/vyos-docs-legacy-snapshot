@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethernet Interfaces &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="L2TPv3 Interfaces" href="l2tpv3.html" />
+    <link rel="prev" title="Dummy Interfaces" href="dummy.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/interfaces/ethernet.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Interfaces</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bonding.html">Bonding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bridge.html">Bridging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dummy.html">Dummy Interfaces</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Ethernet Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vlan-sub-interfaces-802-1q">VLAN Sub-Interfaces (802.1Q)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#qinq">QinQ</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pppoe">PPPoE</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#handling-and-troubleshooting">Handling and troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="l2tpv3.html">L2TPv3 Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="openvpn.html">OpenVPN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tunnel.html">Tunnel Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vxlan.html">VXLAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireguard.html">WireGuard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="wireless.html">Wireless Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#interface-addresses">Interface Addresses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Interfaces</a></li>
+      <li class="breadcrumb-item active">Ethernet Interfaces</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/interfaces/ethernet.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ethernet-interfaces">
+<h1>Ethernet Interfaces<a class="headerlink" href="#ethernet-interfaces" title="Permalink to this heading"></a></h1>
+<p id="interfaces-ethernet">Ethernet interfaces allow for the configuration of speed, duplex, and hw-id
+(MAC address). Below is an example configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth1 address &#39;192.168.0.1/24&#39;
+set interfaces ethernet eth1 address &#39;2001:db8:1::ffff/64&#39;
+set interfaces ethernet eth1 description &#39;INSIDE&#39;
+set interfaces ethernet eth1 duplex &#39;auto&#39;
+set interfaces ethernet eth1 speed &#39;auto&#39;
+</pre></div>
+</div>
+<p>Resulting in:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ethernet eth1 {
+    address 192.168.0.1/24
+    address 2001:db8:1::ffff/64
+    description INSIDE
+    duplex auto
+    hw-id 00:0c:29:44:3b:19
+    smp_affinity auto
+    speed auto
+}
+</pre></div>
+</div>
+<p>In addition, Ethernet interfaces provide the extended operational commands:</p>
+<ul class="simple">
+<li><p><cite>show interfaces ethernet &lt;name&gt; physical</cite></p></li>
+<li><p><cite>show interfaces ethernet &lt;name&gt; statistics</cite></p></li>
+</ul>
+<p>Statistics available are driver dependent.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces ethernet eth0 physical
+Settings for eth0:
+        Supported ports: [ TP ]
+        Supported link modes:   10baseT/Half 10baseT/Full
+                                100baseT/Half 100baseT/Full
+                                1000baseT/Full
+        Supports auto-negotiation: Yes
+        Advertised link modes:  10baseT/Half 10baseT/Full
+                                100baseT/Half 100baseT/Full
+                                1000baseT/Full
+        Advertised pause frame use: No
+        Advertised auto-negotiation: Yes
+        Speed: 1000Mb/s
+        Duplex: Full
+        Port: Twisted Pair
+        PHYAD: 0
+        Transceiver: internal
+        Auto-negotiation: on
+        MDI-X: Unknown
+        Supports Wake-on: d
+        Wake-on: d
+        Current message level: 0x00000007 (7)
+        Link detected: yes
+driver: e1000
+version: 7.3.21-k8-NAPI
+firmware-version:
+bus-info: 0000:02:01.0
+
+vyos@vyos:~$ show interfaces ethernet eth0 statistics
+NIC statistics:
+     rx_packets: 3530
+     tx_packets: 2179
+[...]
+</pre></div>
+</div>
+</section>
+<section id="vlan-sub-interfaces-802-1q">
+<h1>VLAN Sub-Interfaces (802.1Q)<a class="headerlink" href="#vlan-sub-interfaces-802-1q" title="Permalink to this heading"></a></h1>
+<p id="interfaces-vlan">802.1Q VLAN interfaces are represented as virtual sub-interfaces in VyOS. The
+term used for this is <cite>vif</cite>. Configuration of a tagged sub-interface is
+accomplished using the configuration command
+<cite>set interfaces ethernet &lt;name&gt; vif &lt;vlan-id&gt;</cite>.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth1 vif 100 description &#39;VLAN 100&#39;
+set interfaces ethernet eth1 vif 100 address &#39;192.168.100.1/24&#39;
+set interfaces ethernet eth1 vif 100 address &#39;2001:db8:100::1/64&#39;
+</pre></div>
+</div>
+<p>Resulting in:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ethernet eth1 {
+    address 192.168.100.1/24
+    address 2001:db8:100::1/64
+    description INSIDE
+    duplex auto
+    hw-id 00:0c:29:44:3b:19
+    smp_affinity auto
+    speed auto
+    vif 100 {
+        address 192.168.100.1/24
+        description &quot;VLAN 100&quot;
+    }
+}
+</pre></div>
+</div>
+<p>VLAN interfaces are shown as <cite>&lt;name&gt;.&lt;vlan-id&gt;</cite>, e.g. <cite>eth1.100</cite>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show interfaces
+Codes: S - State, L - Link, u - Up, D - Down, A - Admin Down
+Interface        IP Address                        S/L  Description
+---------        ----------                        ---  -----------
+eth0             172.16.51.129/24                  u/u  OUTSIDE
+eth1             192.168.0.1/24                    u/u  INSIDE
+eth1.100         192.168.100.1/24                  u/u  VLAN 100
+lo               127.0.0.1/8                       u/u
+                 ::1/128
+</pre></div>
+</div>
+</section>
+<section id="qinq">
+<span id="interfaces-qinq"></span><h1>QinQ<a class="headerlink" href="#qinq" title="Permalink to this heading"></a></h1>
+<p>QinQ (<a class="reference external" href="https://en.wikipedia.org/wiki/IEEE_802.1ad">802.1ad</a>) — allows multiple VLAN tags to be inserted into a single frame.</p>
+<p>QinQ can be used to tunnel vlans in a vlan.</p>
+<p><strong>vif-s</strong> and <strong>vif-c</strong> stand for the ethertype tags that get set:</p>
+<p>The inner tag is the tag which is closest to the payload portion of the frame; it is officially called C-TAG (Customer tag, with ethertype 0x8100).
+The outer tag is the one closer/closest to the Ethernet header; its name is S-TAG (Service tag, ethertype 0x88a8).</p>
+<p>Configuration commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>interfaces
+    ethernet &lt;eth[0-999]&gt;
+        address &lt;ipv4&gt;
+        address &lt;ipv6&gt;
+        description &lt;txt&gt;
+        disable
+        ip
+            &lt;usual IP options&gt;
+        ipv6
+            &lt;usual IPv6 options&gt;
+        vif-s &lt;[0-4096]&gt;
+            address &lt;ipv4&gt;
+            address &lt;ipv6&gt;
+            description &lt;txt&gt;
+            disable
+            ip
+                &lt;usual IP options&gt;
+            ipv6
+                &lt;usual IPv6 options&gt;
+            vif-c &lt;[0-4096]&gt;
+                address &lt;ipv4&gt;
+                address &lt;ipv6&gt;
+                description &lt;txt&gt;
+                disable
+                ip
+                    &lt;usual IP options&gt;
+                ipv6
+                    &lt;usual IPv6 options&gt;
+</pre></div>
+</div>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 vif-s 333
+set interfaces ethernet eth0 vif-s 333 address 192.0.2.10/32
+set interfaces ethernet eth0 vif-s 333 vif-c 777
+set interfaces ethernet eth0 vif-s 333 vif-c 777 address 10.10.10.10/24
+</pre></div>
+</div>
+<section id="pppoe">
+<span id="id1"></span><h2>PPPoE<a class="headerlink" href="#pppoe" title="Permalink to this heading"></a></h2>
+<p>There are two main ways to setup VyOS to connect over a PPPoE internet connection. This is due to most ISPs (Internet Service Providers) providing a DSL modem that is also a wireless router.</p>
+<p><strong>First Method:</strong> (Common for Homes)</p>
+<p>In this method, the DSL Modem/Router connects to the ISP for you with your credentials preprogrammed into the device.  This gives you an <a class="reference external" href="https://tools.ietf.org/html/rfc1918">RFC1918</a> address, such as 192.168.1.0/24 by default.</p>
+<p>For a simple home network using just the ISP’s equipment, this is usually desirable.  But if you want to run VyOS as your firewall and router, this will result in having a double NAT and firewall setup. This results in a few extra layers of complexity, particularly if you use some NAT or tunnel features.</p>
+<p><strong>Second Method:</strong> (Common for Businesses)</p>
+<p>In order to have full control and make use of multiple static public IP addresses, your VyOS will have to initiate the PPPoE connection and control it.
+In order for this method to work, you will have to figure out how to make your DSL Modem/Router switch into a Bridged Mode so it only acts as a DSL Transceiver device to connect between the Ethernet link of your VyOS and the phone cable.
+Once your DSL Transceiver is in Bridge Mode, you should get no IP address from it.
+Please make sure you connect to the Ethernet Port 1 if your DSL Transeiver has a switch, as some of them only work this way.
+Once you have an Ethernet device connected, i.e. eth0, then you can configure it to open the PPPoE session for you and your DSL Transceiver (Modem/Router) just acts to translate your messages in a way that vDSL/aDSL understands.</p>
+<p><strong>Here is an example configuration:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interface ethernet eth0 description &quot;DSL Modem&quot;
+set interface ethernet eth0 duplex auto
+set interface ethernet eth0 smp_affinity auto
+set interface ethernet eth0 speed auto
+set interface ethernet eth0 pppoe 0 default-route auto
+set interface ethernet eth0 pppoe 0 mtu 1492
+set interface ethernet eth0 pppoe 0 name-server auto
+set interface ethernet eth0 pppoe 0 user-id &lt;PPPoE Username&gt;
+set interface ethernet eth0 pppoe 0 password &lt;PPPoE Password&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>You should add a firewall to your configuration above as well by assigning it to the pppoe0 itself as shown here:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interface ethernet eth0 pppoe 0 firewall in name NET-IN
+set interface ethernet eth0 pppoe 0 firewall local name NET-LOCAL
+set interface ethernet eth0 pppoe 0 firewall out name NET-OUT
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>You need your PPPoE credentials from your DSL ISP in order to configure this. The usual username is in the form of <a class="reference external" href="/cdn-cgi/l/email-protection#e38d828e86c5c0d0d4d8c5c0d6d1d8c5c0d7dbd88b8c9097c5c0d7d5d88d8697">name<span>&#64;</span>host<span>&#46;</span>net</a> but may vary depending on ISP.</p></li>
+<li><p>The largest MTU size you can use with DSL is 1492 due to PPPoE overhead. If you are switching from a DHCP based ISP like cable then be aware that things like VPN links may need to have their MTU sizes adjusted to work within this limit.</p></li>
+<li><p>With the <code class="docutils literal notranslate"><span class="pre">default-route</span></code> option set to <code class="docutils literal notranslate"><span class="pre">auto</span></code>, VyOS will only add the Default Gateway you receive from your DSL ISP to the routing table if you have no other WAN connections. If you wish to use a Dual WAN connection, change the <code class="docutils literal notranslate"><span class="pre">default-route</span></code> option to <code class="docutils literal notranslate"><span class="pre">force</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<section id="handling-and-troubleshooting">
+<h1>Handling and troubleshooting<a class="headerlink" href="#handling-and-troubleshooting" title="Permalink to this heading"></a></h1>
+<p>You can test connecting and disconnecting with the below commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>disconnect interface 0
+connect interface 0
+</pre></div>
+</div>
+<p>You can check the PPPoE connection logs with the following:</p>
+<p>This command shows the current statistics, status and some of the settings (i.e. MTU) for the current connection on pppoe0.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show interfaces pppoe 0
+</pre></div>
+</div>
+<p>This command shows the entire log for the PPPoE connection starting with the oldest data. Scroll down with the &lt;space&gt; key to reach the end where the current data is.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show interfaces pppoe 0 log
+</pre></div>
+</div>
+<p>This command shows the same log as without the ‘tail’ option but only starts with the last few lines and continues to show added lines until you exit with <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">x</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show interfaces pppoe 0 log tail
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dummy.html" class="btn btn-neutral float-left" title="Dummy Interfaces" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="l2tpv3.html" class="btn btn-neutral float-right" title="L2TPv3 Interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2.4 &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../_static/doctools.js?v=888ff710"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/design-tabs.js?v=36754332"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="1.2.3" href="1.2.3.html" />
+    <link rel="prev" title="1.2.5" href="1.2.5.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/changelog/1.2.4.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Changelog</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.3.html">1.3 Equuleus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.6.html">1.2.6-S1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.6.html#id1">1.2.6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.5.html">1.2.5</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1.2.4</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#resolved-issues">Resolved issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.3.html">1.2.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.2.html">1.2.2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.1.html">1.2.1</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Changelog</a></li>
+      <li class="breadcrumb-item active">1.2.4</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/changelog/1.2.4.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>1.2.4<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>1.2.4 is a maintenance release made in December 2019.</p>
+<section id="resolved-issues">
+<h2>Resolved issues<a class="headerlink" href="#resolved-issues" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://vyos.dev/T258">T258</a> Can not configure wan load-balancing on vyos-1.2</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T818">T818</a> SNMP v3 - remove required engineid from user node</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1030">T1030</a> Upgrade ddclient from 3.8.2 to 3.9.
+(support Cloudflare API v4)</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1183">T1183</a> BFD Support via FRR</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1299">T1299</a> Allow SNMPd to be extended with custom scripts</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1351">T1351</a> accel-pppoe adding CIDR based IP pool option</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1391">T1391</a> In route-map set community additive</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1394">T1394</a> syslog systemd and host_name.py race condition</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1401">T1401</a> Copying files with the FTP protocol fails if the passwor
+contains special characters</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1421">T1421</a> OpenVPN client push-route stopped working, needs added quotes
+to fix</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1430">T1430</a> Add options for custom DHCP client-id and hostname</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1447">T1447</a> Python subprocess called without import in host_name.py</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1470">T1470</a> improve output of “show dhcpv6 server leases”</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1485">T1485</a> Enable ‘AdvIntervalOpt’ option in for radvd.conf</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1496">T1496</a> Separate rolling release and LTS kernel builds</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1560">T1560</a> “set load-balancing wan rule 0” causes segfault and prevent
+load balancing from starting</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1568">T1568</a> strip-private command improvement for additional masking o
+IPv6 and MAC address</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1578">T1578</a> completion offers “show table”, but show table does not exist</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1593">T1593</a> Support ip6gre</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1597">T1597</a> /usr/sbin/rsyslogd after deleting “system syslog”</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1638">T1638</a> vyos-hostsd not setting system domain name</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1678">T1678</a> hostfile-update missing line feed</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1694">T1694</a> NTPd: Do not listen on all interfaces by default</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1701">T1701</a> Delete domain-name and domain-search won’t work</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1705">T1705</a> High CPU usage by bgpd when snmp is active</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1707">T1707</a> DHCP static mapping and exclude address not working</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1708">T1708</a> Update Rolling Release Kernel to 4.19.76</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1709">T1709</a> Update WireGuard to 0.0.20190913</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1716">T1716</a> Update Intel NIC drivers to recent versions</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1726">T1726</a> Update Linux Firmware binaries to a more recen
+version 2019-03-14 -&gt; 2019-10-07</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1728">T1728</a> Update Linux Kernel to 4.19.79</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1737">T1737</a> SNMP tab completion missing</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1738">T1738</a> Copy SNMP configuration from node to node raises exception</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1740">T1740</a> Broken OSPFv2 virtual-link authentication</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1742">T1742</a> NHRP unable to commit.</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1745">T1745</a> dhcp-server commit fails with “DHCP range stop address
+must be greater or equal to the range start address y!” when static mapping
+has same IP as range stop</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1749">T1749</a> numeric validator doesn’t support multiple ranges</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1769">T1769</a> Remove complex SNMPv3 Transport Security Model (TSM)</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1772">T1772</a> &lt;regex&gt; constraints in XML are partially broken</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1778">T1778</a> Kilobits/Megabits difference in configuration Vyos/FRR</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1780">T1780</a> Adding ipsec ike closeaction</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1786">T1786</a> disable-dhcp-nameservers is missed in current host_name.p
+implementation</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1788">T1788</a> Intel QAT (QuickAssist Technology ) implementation</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1792">T1792</a> Update WireGuard to Debian release 0.0.20191012-1</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1800">T1800</a> Update Linux Kernel to v4.19.84</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1809">T1809</a> Wireless: SSID scan does not work in AP mode</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1811">T1811</a> Upgrade from 1.1.8: Config file migratio
+failed: module=l2tp</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1812">T1812</a> DHCP: hostnames of clients not resolving afte
+update v1.2.3 -&gt; 1.2-rolling</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1819">T1819</a> Reboot kills SNMPv3 configuration</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1822">T1822</a> Priority inversion wireless interface dhcpv6</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1825">T1825</a> Improve DHCP configuration error message</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1836">T1836</a> import-conf-mode-commands in vyos-1x/scripts fails
+to create an xml</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1839">T1839</a> LLDP shows “VyOS unknown” instead of “VyOS”</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1841">T1841</a> PPP ipv6-up.d direcotry missing</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1893">T1893</a> igmp-proxy: Do not allow adding unknown interface</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1903">T1903</a> Implementation udev predefined interface naming</p></li>
+<li><p><a class="reference external" href="https://vyos.dev/T1904">T1904</a> update eth1 and eth2 link files for the vep4600</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="1.2.5.html" class="btn btn-neutral float-left" title="1.2.5" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="1.2.3.html" class="btn btn-neutral float-right" title="1.2.3" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

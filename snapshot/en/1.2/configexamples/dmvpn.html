@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyOS DMVPN Hub &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Contributing" href="../contributing/index.html" />
+    <link rel="prev" title="WAN Load Balancer examples" href="wan-load-balancing.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configexamples/dmvpn.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Configuration Blueprints</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dhcp-relay-through-gre-bridge.html">DHCP Relay through GRE-Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zone-policy.html">Zone-Policy example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bgp-ipv6-unnumbered.html">VyOS BGP ipv6 unnumbered with extended nexthop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ospf-unnumbered.html">VyOS OSPF unnumbered with ecmp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-bgp.html">Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-dual-bgp.html">Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tunnelbroker-ipv6.html">VyOS Tunnelbroker.net IPv6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wan-load-balancing.html">WAN Load Balancer examples</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">VyOS DMVPN Hub</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cisco-ios-spoke">Cisco IOS Spoke</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Configuration Blueprints</a></li>
+      <li class="breadcrumb-item active">VyOS DMVPN Hub</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/configexamples/dmvpn.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vyos-dmvpn-hub">
+<span id="examples-dmvpn"></span><h1>VyOS DMVPN Hub<a class="headerlink" href="#vyos-dmvpn-hub" title="Permalink to this heading"></a></h1>
+<p>General infomration can be found in the <a class="reference internal" href="../configuration/vpn/dmvpn.html#vpn-dmvpn"><span class="std std-ref">DMVPN</span></a> chapter.</p>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun100 address &#39;172.16.253.134/29&#39;
+set interfaces tunnel tun100 encapsulation &#39;gre&#39;
+set interfaces tunnel tun100 local-ip &#39;11.22.33.44&#39;
+set interfaces tunnel tun100 multicast &#39;enable&#39;
+set interfaces tunnel tun100 parameters ip key &#39;1&#39;
+
+set protocols nhrp tunnel tun100 cisco-authentication &#39;&lt;nhrp secret key&gt;&#39;
+set protocols nhrp tunnel tun100 holding-time &#39;300&#39;
+set protocols nhrp tunnel tun100 multicast &#39;dynamic&#39;
+set protocols nhrp tunnel tun100 redirect
+set protocols nhrp tunnel tun100 shortcut
+
+set vpn ipsec esp-group ESP-HUB compression &#39;disable&#39;
+set vpn ipsec esp-group ESP-HUB lifetime &#39;1800&#39;
+set vpn ipsec esp-group ESP-HUB mode &#39;tunnel&#39;
+set vpn ipsec esp-group ESP-HUB pfs &#39;dh-group2&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 encryption &#39;3des&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 hash &#39;md5&#39;
+set vpn ipsec ike-group IKE-HUB ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group IKE-HUB key-exchange &#39;ikev1&#39;
+set vpn ipsec ike-group IKE-HUB lifetime &#39;3600&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 encryption &#39;aes128&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 hash &#39;sha1&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth0&#39;
+
+set vpn ipsec profile NHRPVPN authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec profile NHRPVPN authentication pre-shared-secret &#39;&lt;secretkey&gt;&#39;
+set vpn ipsec profile NHRPVPN bind tunnel &#39;tun100&#39;
+set vpn ipsec profile NHRPVPN esp-group &#39;ESP-HUB&#39;
+set vpn ipsec profile NHRPVPN ike-group &#39;IKE-HUB&#39;
+</pre></div>
+</div>
+</section>
+<section id="cisco-ios-spoke">
+<h2>Cisco IOS Spoke<a class="headerlink" href="#cisco-ios-spoke" title="Permalink to this heading"></a></h2>
+<p>This example is verified with a Cisco 2811 platform running IOS 15.1(4)M9 and
+VyOS 1.1.7 (helium) up to VyOS 1.2 (Crux).</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Cisco IOS Software, 2800 Software (C2800NM-ADVENTERPRISEK9-M), Version 15.1(4)M9, RELEASE SOFTWARE (fc3)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2014 by Cisco Systems, Inc.
+Compiled Fri 12-Sep-14 10:45 by prod_rel_team
+
+ROM: System Bootstrap, Version 12.3(8r)T7, RELEASE SOFTWARE (fc1)
+</pre></div>
+</div>
+<p>Use this configuration on your Cisco device:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>crypto pki token default removal timeout 0
+crypto keyring DMVPN
+  pre-shared-key address 1.2.3.4 key &lt;secretkey&gt;
+!
+crypto isakmp policy 10
+ encr aes 256
+ authentication pre-share
+ group 2
+!
+crypto isakmp invalid-spi-recovery
+crypto isakmp keepalive 30 30 periodic
+crypto isakmp profile DMVPN
+   keyring DMVPN
+   match identity address 11.22.33.44 255.255.255.255
+!
+crypto ipsec transform-set DMVPN-AES256 esp-aes 256 esp-sha-hmac
+ mode transport
+!
+crypto ipsec profile DMVPN
+ set security-association idle-time 720
+ set transform-set DMVPN-AES256
+ set isakmp-profile DMVPN
+!
+interface Tunnel10
+ description Tunnel to DMVPN HUB
+ ip address 172.16.253.129 255.255.255.248
+ no ip redirects
+ ip nhrp authentication &lt;nhrp secret key&gt;
+ ip nhrp map multicast 11.22.33.44
+ ip nhrp map 172.16.253.134 11.22.33.44
+ ip nhrp network-id 1
+ ip nhrp holdtime 600
+ ip nhrp nhs 172.16.253.134
+ ip nhrp registration timeout 75
+ tunnel source Dialer1
+ tunnel mode gre multipoint
+ tunnel key 1
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="wan-load-balancing.html" class="btn btn-neutral float-left" title="WAN Load Balancer examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../contributing/index.html" class="btn btn-neutral float-right" title="Contributing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

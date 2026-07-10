@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="System DNS" href="name-server.html" />
+    <link rel="prev" title="System Display (LCD)" href="lcd.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/system/login.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">System</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="acceleration.html">Acceleration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conntrack.html">Conntrack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="console.html">Serial Console</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flow-accounting.html">Flow Accounting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="host-name.html">Host Information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ip.html">IP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ipv6.html">IPv6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lcd.html">System Display (LCD)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">User Management</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#local">Local</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#radius">RADIUS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#login-banner">Login Banner</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="name-server.html">System DNS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ntp.html">NTP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="option.html">Option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="proxy.html">System Proxy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="syslog.html">Syslog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="task-scheduler.html">Task Scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time-zone.html">Time Zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="default-route.html">Default Gateway/Route</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vrf/index.html">VRF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">System</a></li>
+      <li class="breadcrumb-item active">User Management</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/system/login.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="user-management">
+<span id="id1"></span><h1>User Management<a class="headerlink" href="#user-management" title="Link to this heading"></a></h1>
+<p>The default VyOS user account (<cite>vyos</cite>), as well as newly created user accounts,
+have all capabilities to configure the system. All accounts have sudo
+capabilities and therefore can operate as root on the system.</p>
+<p>Both local administered and remote administered <abbr title="Remote Authentication Dial-In User Service">RADIUS</abbr> accounts are supported.</p>
+<section id="local">
+<h2>Local<a class="headerlink" href="#local" title="Link to this heading"></a></h2>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-user-name-full-name-string">
+set system login user &lt;name&gt; full-name “&lt;string&gt;”</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-user-name-full-name-string" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Create new system user with username <cite>&lt;name&gt;</cite> and real-name specified by
+<cite>&lt;string&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-user-name-authentication-plaintext-password-password">
+set system login user &lt;name&gt; authentication plaintext-password &lt;password&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-user-name-authentication-plaintext-password-password" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specify the plaintext password user by user <cite>&lt;name&gt;</cite> on this system. The
+plaintext password will be automatically transferred into a secure hashed
+password and not saved anywhere in plaintext.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-user-name-authentication-encrypted-password-password">
+set system login user &lt;name&gt; authentication encrypted-password &lt;password&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-user-name-authentication-encrypted-password-password" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Setup encrypted password for given username. This is useful for
+transferring a hashed password from system to system.</p>
+</div>
+</div>
+<section id="key-based-authentication">
+<span id="ssh-key-based-authentication"></span><h3>Key Based Authentication<a class="headerlink" href="#key-based-authentication" title="Link to this heading"></a></h3>
+<p>It is highly recommended to use SSH key authentication. By default there is
+only one user (<code class="docutils literal notranslate"><span class="pre">vyos</span></code>), and you can assign any number of keys to that user.
+You can generate a ssh key with the <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code> command on your local
+machine, which will (by default) save it as <code class="docutils literal notranslate"><span class="pre">~/.ssh/id_rsa.pub</span></code>.</p>
+<p>Every SSH key comes in three parts:</p>
+<p><code class="docutils literal notranslate"><span class="pre">ssh-rsa</span> <span class="pre">AAAAB3NzaC1yc2EAAAABAA...VBD5lKwEWB</span> <span class="pre">username&#64;host.example.com</span></code></p>
+<p>Only the type (<code class="docutils literal notranslate"><span class="pre">ssh-rsa</span></code>) and the key (<code class="docutils literal notranslate"><span class="pre">AAAB3N...</span></code>) are used. Note that the
+key will usually be several hundred characters long, and you will need to copy
+and paste it. Some terminal emulators may accidentally split this over several
+lines. Be attentive when you paste it that it only pastes as a single line.
+The third part is simply an identifier, and is for your own reference.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-user-username-authentication-public-keys-identifier-key-key">
+set system login user &lt;username&gt; authentication public-keys &lt;identifier&gt; key &lt;key&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-user-username-authentication-public-keys-identifier-key-key" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Assign the SSH public key portion <cite>&lt;key&gt;</cite> identified by per-key
+<cite>&lt;identifier&gt;</cite> to the local user <cite>&lt;username&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-user-username-authentication-public-keys-identifier-type-type">
+set system login user &lt;username&gt; authentication public-keys &lt;identifier&gt; type &lt;type&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-user-username-authentication-public-keys-identifier-type-type" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Every SSH public key portion referenced by <cite>&lt;identifier&gt;</cite> requires the
+configuration of the <cite>&lt;type&gt;</cite> of public-key used. This type can be any of:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ecdsa-sha2-nistp256</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ecdsa-sha2-nistp384</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ecdsa-sha2-nistp521</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssh-dss</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssh-ed25519</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssh-rsa</span></code></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can assign multiple keys to the same user by using a unique
+identifier per SSH key.</p>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-user-username-authentication-public-keys-identifier-options-options">
+set system login user &lt;username&gt; authentication public-keys &lt;identifier&gt; options &lt;options&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-user-username-authentication-public-keys-identifier-options-options" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Set the options for this public key. See the ssh <code class="docutils literal notranslate"><span class="pre">authorized_keys</span></code> man page
+for details of what you can specify here. To place a <code class="docutils literal notranslate"><span class="pre">&quot;</span></code> character in the
+options field, use <code class="docutils literal notranslate"><span class="pre">&amp;quot;</span></code>, for example <code class="docutils literal notranslate"><span class="pre">from=&amp;quot;10.0.0.0/24&amp;quot;</span></code>
+to restrict where the user may connect from when using this key.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-loadkey-username-location">
+loadkey &lt;username&gt; &lt;location&gt;</span>
+<a class="cmdlink" href="#cfgcmd-loadkey-username-location" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p><strong>Deprecation notice:</strong> <code class="docutils literal notranslate"><span class="pre">loadkey</span></code> has been deprecated in favour of
+<code class="docutils literal notranslate"><span class="pre">generate</span> <span class="pre">public-key-commands</span></code> and will be removed in a future
+version. See <a class="reference internal" href="../service/ssh.html#ssh"><span class="std std-ref">SSH</span></a>.</p>
+<p>SSH keys can not only be specified on the command-line but also loaded for
+a given user with <cite>&lt;username&gt;</cite> from a file pointed to by <cite>&lt;location&gt;.</cite> Keys
+can be either loaded from local filesystem or any given remote location
+using one of the following <abbr title="Uniform Resource Identifier">URIs</abbr>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;file&gt;</span></code> - Load from file on local filesystem path</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scp://&lt;user&gt;&#64;&lt;host&gt;:/&lt;file&gt;</span></code> - Load via SCP from remote machine</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sftp://&lt;user&gt;&#64;&lt;host&gt;/&lt;file&gt;</span></code> - Load via SFTP from remote machine</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ftp://&lt;user&gt;&#64;&lt;host&gt;/&lt;file&gt;</span></code> - Load via FTP from remote machine</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">http://&lt;host&gt;/&lt;file&gt;</span></code> - Load via HTTP from remote machine</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tftp://&lt;host&gt;/&lt;file&gt;</span></code> - Load via TFTP from remote machine</p></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="example">
+<h3>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h3>
+<p>In the following example, both <cite>User1</cite> and <cite>User2</cite> will be able to SSH into
+VyOS as user <code class="docutils literal notranslate"><span class="pre">vyos</span></code> using their very own keys. <cite>User1</cite> is restricted to only
+be able to connect from a single IP address.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system login user vyos authentication public-keys &#39;User1&#39; key &quot;AAAAB3Nz...KwEW&quot;
+set system login user vyos authentication public-keys &#39;User1&#39; type ssh-rsa
+set system login user vyos authentication public-keys &#39;User1&#39; options &quot;from=&amp;quot;192.168.0.100&amp;quot;&quot;
+set system login user vyos authentication public-keys &#39;User2&#39; key &quot;AAAAQ39x...fbV3&quot;
+set system login user vyos authentication public-keys &#39;User2&#39; type ssh-rsa
+</pre></div>
+</div>
+</section>
+</section>
+<section id="radius">
+<h2>RADIUS<a class="headerlink" href="#radius" title="Link to this heading"></a></h2>
+<p>In large deployments it is not reasonable to configure each user individually
+on every system. VyOS supports using <abbr title="Remote Authentication Dial-In User Service">RADIUS</abbr> servers as backend for user authentication.</p>
+<section id="configuration">
+<h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-radius-server-address-key-secret">
+set system login radius server &lt;address&gt; key &lt;secret&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-radius-server-address-key-secret" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Specify the <cite>&lt;address&gt;</cite> of the RADIUS server user with the pre-shared-secret
+given in <cite>&lt;secret&gt;</cite>. Multiple servers can be specified.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-radius-server-address-port-port">
+set system login radius server &lt;address&gt; port &lt;port&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-radius-server-address-port-port" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure the discrete port under which the RADIUS server can be reached.
+This defaults to 1812.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-radius-server-address-timeout-timeout">
+set system login radius server &lt;address&gt; timeout &lt;timeout&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-radius-server-address-timeout-timeout" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Setup the <cite>&lt;timeout&gt;</cite> in seconds when querying the RADIUS server.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-radius-server-address-disable">
+set system login radius server &lt;address&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-radius-server-address-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Temporary disable this RADIUS server. It won’t be queried.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-radius-source-address-address">
+set system login radius source-address &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-radius-source-address-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>RADIUS servers could be hardened by only allowing certain IP addresses to
+connect. As of this the source address of each RADIUS query can be
+configured. If this is not set, incoming connections to the RADIUS server
+will use the nearest interface address pointing towards the server - making
+it error prone on e.g. OSPF networks when a link fails and a backup route is
+taken.</p>
+</div>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>If you want to have admin users to authenticate via RADIUS it is
+essential to sent the <code class="docutils literal notranslate"><span class="pre">Cisco-AV-Pair</span> <span class="pre">shell:priv-lvl=15</span></code> attribute. Without
+the attribute you will only get regular, non privilegued, system users.</p>
+</div>
+</section>
+</section>
+<section id="login-banner">
+<h2>Login Banner<a class="headerlink" href="#login-banner" title="Link to this heading"></a></h2>
+<p>You are able to set post-login or pre-login banner messages to display certain
+information for this system.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-banner-pre-login-message">
+set system login banner pre-login &lt;message&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-banner-pre-login-message" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure <cite>&lt;message&gt;</cite> which is shown during SSH connect and before a user is
+logged in.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-system-login-banner-post-login-message">
+set system login banner post-login &lt;message&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-system-login-banner-post-login-message" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure <cite>&lt;message&gt;</cite> which is shown after user has logged in to the system.</p>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To create a new line in your login message you need to escape the new
+line character by using <code class="docutils literal notranslate"><span class="pre">\\n</span></code>.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="lcd.html" class="btn btn-neutral float-left" title="System Display (LCD)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="name-server.html" class="btn btn-neutral float-right" title="System DNS" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

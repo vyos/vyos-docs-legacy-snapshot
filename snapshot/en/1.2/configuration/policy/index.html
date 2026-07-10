@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policy &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="Protocols" href="../protocols/index.html" />
+    <link rel="prev" title="NAT" href="../nat/index.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/policy/index.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Policy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#routing-policy-example">Routing Policy Example</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#policy-based-routing-pbr">Policy-Based Routing (PBR)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+      <li class="breadcrumb-item active">Policy</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/policy/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="policy">
+<h1>Policy<a class="headerlink" href="#policy" title="Permalink to this heading"></a></h1>
+<p>Routing Policies could be used to tell the router (self or neighbors) what routes and their attributes needs to be put into the routing table.</p>
+<p>There could be a wide range of routing policies. Some examples are below:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Set some metric to routes learned from a particular neighbor</p></li>
+<li><p>Set some attributes (like AS PATH or Community value) to advertised routes to neighbors</p></li>
+<li><p>Prefer a specific routing protocol routes over another routing protocol running on the same router</p></li>
+</ul>
+</div></blockquote>
+<section id="routing-policy-example">
+<h2>Routing Policy Example<a class="headerlink" href="#routing-policy-example" title="Permalink to this heading"></a></h2>
+<p><strong>Policy definition:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#Create policy
+set policy route-map setmet rule 2 action &#39;permit&#39;
+set policy route-map setmet rule 2 set as-path-prepend &#39;2 2 2&#39;
+
+#Apply policy to BGP
+set protocols bgp 1 neighbor 1.1.1.2 address-family ipv4-unicast route-map import &#39;setmet&#39;
+set protocols bgp 1 neighbor 1.1.1.2 address-family ipv4-unicast soft-reconfiguration &#39;inbound&#39; &lt;&lt;&lt;&lt; ***
+
+*** get policy update without bouncing the neighbor
+</pre></div>
+</div>
+<p><strong>Routes learned before routing policy applied:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vos1:~$ show ip bgp
+BGP table version is 0, local router ID is 192.168.56.101
+Status codes: s suppressed, d damped, h history, * valid, &gt; best, i - internal,
+              r RIB-failure, S Stale, R Removed
+Origin codes: i - IGP, e - EGP, ? - incomplete
+
+   Network          Next Hop            Metric LocPrf Weight Path
+*&gt; 22.22.22.22/32   1.1.1.2                  1             0 2 i  &lt; Path
+
+Total number of prefixes 1
+</pre></div>
+</div>
+<p><strong>Routes learned after routing policy applied:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vos1:~$ sho ip b
+BGP table version is 0, local router ID is 192.168.56.101
+Status codes: s suppressed, d damped, h history, * valid, &gt; best, i - internal,
+              r RIB-failure, S Stale, R Removed
+Origin codes: i - IGP, e - EGP, ? - incomplete
+
+   Network          Next Hop            Metric LocPrf Weight Path
+*&gt; 22.22.22.22/32   1.1.1.2                  1             0 2 2 2 2 i &lt; longer AS_path length
+
+Total number of prefixes 1
+vyos@vos1:~$
+</pre></div>
+</div>
+<section id="policy-based-routing-pbr">
+<span id="routing-pbr"></span><h3>Policy-Based Routing (PBR)<a class="headerlink" href="#policy-based-routing-pbr" title="Permalink to this heading"></a></h3>
+<p>VyOS supports Policy Routing, allowing traffic to be assigned to a different
+routing table. Traffic can be matched using standard 5-tuple matching (source
+address, destination address, protocol, source port, destination port).</p>
+<section id="transparent-proxy">
+<h4>Transparent Proxy<a class="headerlink" href="#transparent-proxy" title="Permalink to this heading"></a></h4>
+<p>The following example will show how VyOS can be used to redirect web traffic to
+an external transparent proxy:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set policy route FILTER-WEB rule 1000 destination port 80
+set policy route FILTER-WEB rule 1000 protocol tcp
+set policy route FILTER-WEB rule 1000 set table 100
+</pre></div>
+</div>
+<p>This creates a route policy called FILTER-WEB with one rule to set the routing
+table for matching traffic (TCP port 80) to table ID 100 instead of the
+default routing table.</p>
+<p>To create routing table 100 and add a new default gateway to be used by
+traffic matching our route policy:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols static table 100 route 0.0.0.0/0 next-hop 10.255.0.2
+</pre></div>
+</div>
+<p>This can be confirmed using the show ip route table 100 operational command.</p>
+<p>Finally, to apply the policy route to ingress traffic on our LAN interface,
+we use:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth1 policy route FILTER-WEB
+</pre></div>
+</div>
+</section>
+<section id="multiple-uplinks">
+<h4>Multiple Uplinks<a class="headerlink" href="#multiple-uplinks" title="Permalink to this heading"></a></h4>
+<p>VyOS Policy-Based Routing (PBR) works by matching source IP address ranges and
+forwarding the traffic using different routing tables.</p>
+<p>Routing tables that will be used in this example are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">table</span> <span class="pre">10</span></code> Routing tabled used for VLAN 10 (192.168.188.0/24)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">table</span> <span class="pre">11</span></code> Routing tabled used for VLAN 11 (192.168.189.0/24)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">main</span></code> Routing table used by VyOS and other interfaces not paritipating in PBR</p></li>
+</ul>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../_images/pbr_example_1.png"><img alt="PBR multiple uplinks" src="../../_images/pbr_example_1.png" style="width: 426.40000000000003px; height: 549.6px;" /></a>
+<figcaption>
+<p><span class="caption-text">Policy-Based Routing with multiple ISP uplinks (source ./draw.io/pbr_example_1.drawio)</span><a class="headerlink" href="#id1" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p>Add default routes for routing <code class="docutils literal notranslate"><span class="pre">table</span> <span class="pre">10</span></code> and <code class="docutils literal notranslate"><span class="pre">table</span> <span class="pre">11</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols static table 10 route 0.0.0.0/0 next-hop 192.0.1.1
+set protocols static table 11 route 0.0.0.0/0 next-hop 192.0.2.2
+</pre></div>
+</div>
+<p>Add policy route matching VLAN source addresses</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set policy route PBR rule 20 set table &#39;10&#39;
+set policy route PBR rule 20 description &#39;Route VLAN10 traffic to table 10&#39;
+set policy route PBR rule 20 source address &#39;192.168.188.0/24&#39;
+
+set policy route PBR rule 30 set table &#39;11&#39;
+set policy route PBR rule 30 description &#39;Route VLAN11 traffic to table 11&#39;
+set policy route PBR rule 30 source address &#39;192.168.189.0/24&#39;
+</pre></div>
+</div>
+<p>Apply routing policy to <strong>inbound</strong> direction of out VLAN interfaces</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 vif 10 policy route &#39;PBR&#39;
+set interfaces ethernet eth0 vif 11 policy route &#39;PBR&#39;
+</pre></div>
+</div>
+<p><strong>OPTIONAL:</strong> Exclude Inter-VLAN traffic (between VLAN10 and VLAN11) from PBR</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set policy route PBR rule 10 description &#39;VLAN10 &lt;-&gt; VLAN11 shortcut&#39;
+set policy route PBR rule 10 destination address &#39;192.168.188.0/24&#39;
+set policy route PBR rule 10 destination address &#39;192.168.189.0/24&#39;
+set policy route PBR rule 10 set table &#39;main&#39;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Allows the VLAN10 and VLAN20 hosts to communicate with each other using the
+main routing table.</p>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../nat/index.html" class="btn btn-neutral float-left" title="NAT" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../protocols/index.html" class="btn btn-neutral float-right" title="Protocols" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

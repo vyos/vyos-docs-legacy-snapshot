@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec) &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="VyOS Tunnelbroker.net IPv6" href="tunnelbroker-ipv6.html" />
+    <link rel="prev" title="Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)" href="azure-vpn-bgp.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configexamples/azure-vpn-dual-bgp.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Configuration Blueprints</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dhcp-relay-through-gre-bridge.html">DHCP Relay through GRE-Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zone-policy.html">Zone-Policy example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bgp-ipv6-unnumbered.html">VyOS BGP ipv6 unnumbered with extended nexthop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ospf-unnumbered.html">VyOS OSPF unnumbered with ecmp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-bgp.html">Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example">Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vyos-configuration">Vyos configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tunnelbroker-ipv6.html">VyOS Tunnelbroker.net IPv6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wan-load-balancing.html">WAN Load Balancer examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dmvpn.html">VyOS DMVPN Hub</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Configuration Blueprints</a></li>
+      <li class="breadcrumb-item active">Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/configexamples/azure-vpn-dual-bgp.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="route-based-redundant-site-to-site-vpn-to-azure-bgp-over-ikev2-ipsec">
+<span id="examples-azure-vpn-dual-bgp"></span><h1>Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)<a class="headerlink" href="#route-based-redundant-site-to-site-vpn-to-azure-bgp-over-ikev2-ipsec" title="Permalink to this heading"></a></h1>
+<p>This guide shows an example of a redundant (active-active) route-based IKEv2
+site-to-site VPN to Azure using VTI
+and BGP for dynamic routing updates.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>A pair of Azure VNet Gateways deployed in active-passive
+configuration with BGP enabled.</p></li>
+<li><p>A local network gateway deployed in Azure representing
+the Vyos device, matching the below Vyos settings except for
+address space, which only requires the Vyos private IP, in
+this example 10.10.0.5/32</p></li>
+<li><p>A connection resource deployed in Azure linking the
+Azure VNet gateway and the local network gateway representing
+the Vyos device.</p></li>
+</ul>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Permalink to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 65%" />
+<col style="width: 35%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>WAN Interface</p></td>
+<td><p>eth0</p></td>
+</tr>
+<tr class="row-even"><td><p>On-premises address space</p></td>
+<td><p>10.10.0.0/16</p></td>
+</tr>
+<tr class="row-odd"><td><p>Azure address space</p></td>
+<td><p>10.0.0.0/16</p></td>
+</tr>
+<tr class="row-even"><td><p>Vyos public IP</p></td>
+<td><p>198.51.100.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vyos private IP</p></td>
+<td><p>10.10.0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>Azure VNet Gateway 1 public IP</p></td>
+<td><p>203.0.113.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Azure VNet Gateway 2 public IP</p></td>
+<td><p>203.0.113.3</p></td>
+</tr>
+<tr class="row-even"><td><p>Azure VNet Gateway BGP IP</p></td>
+<td><p>10.0.0.4,10.0.0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pre-shared key</p></td>
+<td><p>ch00s3-4-s3cur3-psk</p></td>
+</tr>
+<tr class="row-even"><td><p>Vyos ASN</p></td>
+<td><p>64499</p></td>
+</tr>
+<tr class="row-odd"><td><p>Azure ASN</p></td>
+<td><p>65540</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="vyos-configuration">
+<h2>Vyos configuration<a class="headerlink" href="#vyos-configuration" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>Configure the IKE and ESP settings to match a subset
+of those supported by Azure:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn ipsec esp-group AZURE compression &#39;disable&#39;
+set vpn ipsec esp-group AZURE lifetime &#39;3600&#39;
+set vpn ipsec esp-group AZURE mode &#39;tunnel&#39;
+set vpn ipsec esp-group AZURE pfs &#39;dh-group2&#39;
+set vpn ipsec esp-group AZURE proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group AZURE proposal 1 hash &#39;sha1&#39;
+
+set vpn ipsec ike-group AZURE dead-peer-detection action &#39;restart&#39;
+set vpn ipsec ike-group AZURE dead-peer-detection interval &#39;15&#39;
+set vpn ipsec ike-group AZURE dead-peer-detection timeout &#39;30&#39;
+set vpn ipsec ike-group AZURE ikev2-reauth &#39;yes&#39;
+set vpn ipsec ike-group AZURE key-exchange &#39;ikev2&#39;
+set vpn ipsec ike-group AZURE lifetime &#39;28800&#39;
+set vpn ipsec ike-group AZURE proposal 1 dh-group &#39;2&#39;
+set vpn ipsec ike-group AZURE proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group AZURE proposal 1 hash &#39;sha1&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Enable IPsec on eth0</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn ipsec ipsec-interfaces interface &#39;eth0&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Configure two VTIs with a dummy IP address each</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces vti vti1 address &#39;10.10.1.5/32&#39;
+set interfaces vti vti1 description &#39;Azure Primary Tunnel&#39;
+
+set interfaces vti vti2 address &#39;10.10.1.6/32&#39;
+set interfaces vti vti2 description &#39;Azure Secondary Tunnel&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Clamp the VTI’s MSS to 1350 to avoid PMTU blackholes.</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set firewall options interface vti1 adjust-mss 1350
+set firewall options interface vti2 adjust-mss 1350
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Configure the VPN tunnels</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn ipsec site-to-site peer 203.0.113.2 authentication id &#39;198.51.100.3&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 authentication pre-shared-secret &#39;ch00s3-4-s3cur3-psk&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 authentication remote-id &#39;203.0.113.2&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 connection-type &#39;respond&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 description &#39;AZURE PRIMARY TUNNEL&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 ike-group &#39;AZURE&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 ikev2-reauth &#39;inherit&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 local-address &#39;10.10.0.5&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 vti bind &#39;vti1&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 vti esp-group &#39;AZURE&#39;
+
+set vpn ipsec site-to-site peer 203.0.113.3 authentication id &#39;198.51.100.3&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 authentication pre-shared-secret &#39;ch00s3-4-s3cur3-psk&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 authentication remote-id &#39;203.0.113.3&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 connection-type &#39;respond&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 description &#39;AZURE SECONDARY TUNNEL&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 ike-group &#39;AZURE&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 ikev2-reauth &#39;inherit&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 local-address &#39;10.10.0.5&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 vti bind &#39;vti2&#39;
+set vpn ipsec site-to-site peer 203.0.113.3 vti esp-group &#39;AZURE&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Important</strong>: Add an interface route to reach both Azure’s BGP listeners</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols static interface-route 10.0.0.4/32 next-hop-interface vti1
+set protocols static interface-route 10.0.0.5/32 next-hop-interface vti2
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Configure your BGP settings</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols bgp 64499 neighbor 10.0.0.4 remote-as &#39;65540&#39;
+set protocols bgp 64499 neighbor 10.0.0.4 address-family ipv4-unicast soft-reconfiguration &#39;inbound&#39;
+set protocols bgp 64499 neighbor 10.0.0.4 timers holdtime &#39;30&#39;
+set protocols bgp 64499 neighbor 10.0.0.4 timers keepalive &#39;10&#39;
+
+set protocols bgp 64499 neighbor 10.0.0.5 remote-as &#39;65540&#39;
+set protocols bgp 64499 neighbor 10.0.0.5 address-family ipv4-unicast soft-reconfiguration &#39;inbound&#39;
+set protocols bgp 64499 neighbor 10.0.0.5 timers holdtime &#39;30&#39;
+set protocols bgp 64499 neighbor 10.0.0.5 timers keepalive &#39;10&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Important</strong>: Disable connected check, otherwise the routes learned
+from Azure will not be imported into the routing table.</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols bgp 64499 neighbor 10.0.0.4 disable-connected-check
+set protocols bgp 64499 neighbor 10.0.0.5 disable-connected-check
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="azure-vpn-bgp.html" class="btn btn-neutral float-left" title="Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tunnelbroker-ipv6.html" class="btn btn-neutral float-right" title="VyOS Tunnelbroker.net IPv6" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

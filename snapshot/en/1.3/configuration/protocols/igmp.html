@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multicast &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="IS-IS" href="isis.html" />
+    <link rel="prev" title="BGP" href="bgp.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/protocols/igmp.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Protocols</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bfd.html">BFD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bgp.html">BGP</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Multicast</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pim-and-igmp">PIM and IGMP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#igmp-proxy">IGMP Proxy</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="isis.html">IS-IS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mpls.html">MPLS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ospf.html">OSPF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rip.html">RIP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rpki.html">RPKI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="static.html#arp">ARP</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vrf/index.html">VRF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Protocols</a></li>
+      <li class="breadcrumb-item active">Multicast</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/protocols/igmp.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="multicast">
+<span id="id1"></span><h1>Multicast<a class="headerlink" href="#multicast" title="Link to this heading"></a></h1>
+<p>VyOS facilitates IP Multicast by supporting <strong>PIM Sparse Mode</strong>,
+<strong>IGMP</strong> and <strong>IGMP-Proxy</strong>.</p>
+<section id="pim-and-igmp">
+<h2>PIM and IGMP<a class="headerlink" href="#pim-and-igmp" title="Link to this heading"></a></h2>
+<p>PIM (Protocol Independent Multicast) must be configured in every
+interface of every participating router. Every router must also have the
+location of the Rendevouz Point manually configured. Then,
+unidirectional shared trees rooted at the Rendevouz Point will
+automatically be built for multicast distribution.</p>
+<p>Traffic from multicast sources will go to the Rendezvous Point, and
+receivers will pull it from a shared tree using IGMP (Internet Group
+Management Protocol).</p>
+<p>Multicast receivers will talk IGMP to their local router, so, besides
+having PIM configured in every router, IGMP must also be configured in
+any router where there could be a multicast receiver locally connected.</p>
+<p>VyOS supports both IGMP version 2 and version 3 (which allows
+source-specific multicast).</p>
+<section id="example">
+<h3>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h3>
+<p>In the following example we can see a basic multicast setup:</p>
+<a class="reference internal image-reference" href="../../_images/multicast-basic.png"><img alt="Network Topology Diagram" class="align-center" src="../../_images/multicast-basic.png" style="width: 90%;" /></a>
+<p><strong>Router 1</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth2 address &#39;172.16.0.2/24&#39;
+set interfaces ethernet eth1 address &#39;100.64.0.1/24&#39;
+set protocols ospf area 0 network &#39;172.16.0.0/24&#39;
+set protocols ospf area 0 network &#39;100.64.0.0/24&#39;
+set protocols igmp interface eth1
+set protocols pim interface eth1
+set protocols pim interface eth2
+set protocols pim rp address 172.16.255.1 group &#39;224.0.0.0/4&#39;
+</pre></div>
+</div>
+<p><strong>Router 3</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces dummy dum0 address &#39;172.16.255.1/24&#39;
+set interfaces ethernet eth0 address &#39;172.16.0.1/24&#39;
+set interfaces ethernet eth1 address &#39;172.16.1.1/24&#39;
+set protocols ospf area 0 network &#39;172.16.0.0/24&#39;
+set protocols ospf area 0 network &#39;172.16.255.0/24&#39;
+set protocols ospf area 0 network &#39;172.16.1.0/24&#39;
+set protocols pim interface dum0
+set protocols pim interface eth0
+set protocols pim interface eth1
+set protocols pim rp address 172.16.255.1 group &#39;224.0.0.0/4&#39;
+</pre></div>
+</div>
+<p><strong>Router 2</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth1 address &#39;10.0.0.1/24&#39;
+set interfaces ethernet eth2 address &#39;172.16.1.2/24&#39;
+set protocols ospf area 0 network &#39;10.0.0.0/24&#39;
+set protocols ospf area 0 network &#39;172.16.1.0/24&#39;
+set protocols pim interface eth1
+set protocols pim interface eth2
+set protocols pim rp address 172.16.255.1 group &#39;224.0.0.0/4&#39;
+</pre></div>
+</div>
+</section>
+<section id="basic-commands">
+<h3>Basic commands<a class="headerlink" href="#basic-commands" title="Link to this heading"></a></h3>
+<p>These are the commands for a basic setup.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-pim-interface-interface-name">
+set protocols pim interface &lt;interface-name&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-pim-interface-interface-name" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to enable PIM in the selected interface so that it
+can communicate with PIM neighbors.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-pim-rp-address-address-group-multicast-address-mask-bits">
+set protocols pim rp address &lt;address&gt; group &lt;multicast-address/mask-bits&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-pim-rp-address-address-group-multicast-address-mask-bits" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to manually configure a Rendezvous Point for PIM so
+that join messages can be sent there. Set the Rendevouz Point address
+and the matching prefix of group ranges covered. These values must
+be shared with every router participating in the PIM network.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-igmp-interface-eth1">
+set protocols igmp interface eth1</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-igmp-interface-eth1" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to configure an interface with IGMP so that PIM can
+receive IGMP reports and query on the selected interface. By default
+IGMP version 3 will be used.</p>
+</div>
+</div>
+</section>
+<section id="tuning-commands">
+<h3>Tuning commands<a class="headerlink" href="#tuning-commands" title="Link to this heading"></a></h3>
+<p>You can also tune multicast with the following commands.</p>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-pim-interface-interface-dr-priority-value">
+set protocols pim interface &lt;interface&gt; dr-priority &lt;value&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-pim-interface-interface-dr-priority-value" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this PIM command in the selected interface to set the priority
+(1-4294967295) you want to influence in the election of a node to
+become the Designated Router for a LAN segment. The default priority
+is 1, set a  higher value to give the router more preference in the
+DR election process.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-pim-int-interface-hello-seconds">
+set protocols pim int &lt;interface&gt; hello &lt;seconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-pim-int-interface-hello-seconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to configure the PIM hello interval in seconds
+(1-180) for the selected interface.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-pim-rp-keep-alive-timer-seconds">
+set protocols pim rp keep-alive-timer &lt;seconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-pim-rp-keep-alive-timer-seconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this PIM command to modify the time out value (31-60000
+seconds) for an <a class="reference external" href="https://tools.ietf.org/html/rfc7761#section-4.1">(S,G)</a>
+flow. 31 seconds is chosen for a lower bound as some hardware
+platforms cannot see data flowing in better than 30 seconds chunks.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-igmp-interface-interface-join-multicast-address-source-ip-address">
+set protocols igmp interface &lt;interface&gt; join &lt;multicast-address&gt; source &lt;IP-address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-igmp-interface-interface-join-multicast-address-source-ip-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to allow the selected interface to join a multicast
+group defining the multicast address you want to join and the source
+IP address too.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-igmp-interface-interface-query-interval-seconds">
+set protocols igmp interface &lt;interface&gt; query-interval &lt;seconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-igmp-interface-interface-query-interval-seconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to configure in the selected interface the IGMP
+host query interval (1-1800) in seconds that PIM will use.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-igmp-interface-interface-query-max-response-time-deciseconds">
+set protocols igmp interface &lt;interface&gt; query-max-response-time &lt;deciseconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-igmp-interface-interface-query-max-response-time-deciseconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to configure in the selected interface the IGMP
+query response timeout value (10-250) in deciseconds. If a report is
+not returned in the specified time, it will be assumed the <a class="reference external" href="https://tools.ietf.org/html/rfc7761#section-4.1">(S,G) or
+(*,G) state</a> has
+timed out.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-igmp-interface-interface-version-version-number">
+set protocols igmp interface &lt;interface&gt; version &lt;version-number&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-igmp-interface-interface-version-version-number" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to define in the selected interface whether you
+choose IGMP version 2 or 3. The default value is 3.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="igmp-proxy">
+<h2>IGMP Proxy<a class="headerlink" href="#igmp-proxy" title="Link to this heading"></a></h2>
+<p><abbr title="Internet Group Management Protocol">IGMP</abbr> proxy sends IGMP host messages
+on behalf of a connected client. The configuration must define one, and only one
+upstream interface, and one or more downstream interfaces.</p>
+<section id="configuration">
+<h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-igmp-proxy-interface-interface-role-upstream-downstream">
+set protocols igmp-proxy interface &lt;interface&gt; role &lt;upstream | downstream&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-igmp-proxy-interface-interface-role-upstream-downstream" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<ul class="simple">
+<li><p><strong>upstream:</strong> The upstream network interface is the outgoing interface
+which is responsible for communicating to available multicast data sources.
+There can only be one upstream interface.</p></li>
+<li><p><strong>downstream:</strong> Downstream network interfaces are the distribution
+interfaces to the destination networks, where multicast clients can join
+groups and receive multicast data. One or more downstream interfaces must
+be configured.</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-igmp-proxy-interface-interface-alt-subnet-network">
+set protocols igmp-proxy interface &lt;interface&gt; alt-subnet &lt;network&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-igmp-proxy-interface-interface-alt-subnet-network" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines alternate sources for multicasting and IGMP data. The network address
+must be on the following format ‘a.b.c.d/n’. By default, the router will
+accept data from sources on the same network as configured on an interface.
+If the multicast source lies on a remote network, one must define from where
+traffic should be accepted.</p>
+<p>This is especially useful for the upstream interface, since the source for
+multicast traffic is often from a remote location.</p>
+<p>This option can be supplied multiple times.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-igmp-proxy-disable-quickleave">
+set protocols igmp-proxy disable-quickleave</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-igmp-proxy-disable-quickleave" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disables quickleave mode. In this mode the daemon will not send a Leave IGMP
+message upstream as soon as it receives a Leave message for any downstream
+interface. The daemon will not ask for Membership reports on the downstream
+interfaces, and if a report is received the group is not joined again the
+upstream.</p>
+<p>If it’s vital that the daemon should act exactly like a real multicast client
+on the upstream interface, this function should be enabled.</p>
+<p>Enabling this function increases the risk of bandwidth saturation.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-igmp-proxy-disable">
+set protocols igmp-proxy disable</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-igmp-proxy-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable this service.</p>
+</div>
+</div>
+<section id="id2">
+<h4>Example<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<p>Interface <cite>eth1</cite> LAN is behind NAT. In order to subscribe <cite>10.0.0.0/23</cite> subnet
+multicast which is in <cite>eth0</cite> WAN we need to configure igmp-proxy.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols igmp-proxy interface eth0 role upstream
+set protocols igmp-proxy interface eth0 alt-subnet 10.0.0.0/23
+set protocols igmp-proxy interface eth1 role downstream
+</pre></div>
+</div>
+</section>
+</section>
+<section id="operation">
+<h3>Operation<a class="headerlink" href="#operation" title="Link to this heading"></a></h3>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-restart-igmp-proxy">
+restart igmp-proxy</span>
+<a class="cmdlink" href="#opcmd-restart-igmp-proxy" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Restart the IGMP proxy process.</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bgp.html" class="btn btn-neutral float-left" title="BGP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="isis.html" class="btn btn-neutral float-right" title="IS-IS" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

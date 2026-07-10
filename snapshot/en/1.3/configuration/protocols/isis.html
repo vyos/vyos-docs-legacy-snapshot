@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IS-IS &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="MPLS" href="mpls.html" />
+    <link rel="prev" title="Multicast" href="igmp.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/protocols/isis.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Protocols</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bfd.html">BFD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bgp.html">BGP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="igmp.html">Multicast</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">IS-IS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#general">General</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mpls.html">MPLS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ospf.html">OSPF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rip.html">RIP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rpki.html">RPKI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="static.html#arp">ARP</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vrf/index.html">VRF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Protocols</a></li>
+      <li class="breadcrumb-item active">IS-IS</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/protocols/isis.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="admonition error">
+<p class="admonition-title">Call for Contributions</p><p>This section needs improvements, examples and explanations.</p>
+<p>Please take a look at the Contributing Guide for our <a class="reference internal" href="../../documentation.html#documentation"><span class="std std-ref">Documentation</span></a>.</p>
+</div><section id="is-is">
+<span id="routing-isis"></span><h1>IS-IS<a class="headerlink" href="#is-is" title="Link to this heading"></a></h1>
+<p><abbr title="Intermediate System to Intermediate System">IS-IS</abbr> is a link-state
+interior gateway routing protocol which is described in ISO10589,
+<span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc1195.html"><strong>RFC 1195</strong></a>, <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5308.html"><strong>RFC 5308</strong></a>. Like OSPF, IS-IS runs the Dijkstra shortest-path
+first (SPF) algorithm to create a database of the network’s topology and,
+from that database, to determine the best (that is, shortest) path to a
+destination. The routers exchange topology information with their nearest
+neighbors. IS-IS runs directly on the data link layer (Layer 2). IS-IS
+addresses are called <abbr title="Network Entity Titles">NETs</abbr> and can be
+8 to 20 bytes long, but are generally 10 bytes long.</p>
+<section id="general">
+<h2>General<a class="headerlink" href="#general" title="Link to this heading"></a></h2>
+<section id="configuration">
+<h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h3>
+<section id="mandatory-settings">
+<h4>Mandatory Settings<a class="headerlink" href="#mandatory-settings" title="Link to this heading"></a></h4>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-net-network-entity-title">
+set protocols isis net &lt;network-entity-title&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-net-network-entity-title" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This commad also sets network entity title (NET) provided in ISO format.</p>
+<p>For example <abbr title="Network Entity Title">NET</abbr></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>49.0001.1921.6800.1002.00
+</pre></div>
+</div>
+<p>The IS-IS address consists of the following parts:</p>
+<ul class="simple">
+<li><p><abbr title="Address family authority identifier">AFI</abbr> - <code class="docutils literal notranslate"><span class="pre">49</span></code> The AFI value
+49 is what IS-IS uses for private addressing.</p></li>
+<li><p>Area identifier: <code class="docutils literal notranslate"><span class="pre">0001</span></code> IS-IS area number (Area1)</p></li>
+<li><p>System identifier: <code class="docutils literal notranslate"><span class="pre">1921.6800.1002</span></code> - for system idetifiers we recommend
+to use IP address or MAC address of the router itself.</p></li>
+<li><p>NET selector: <code class="docutils literal notranslate"><span class="pre">00</span></code> Must always be 00, to indicate “this system”.</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface">
+set protocols isis interface &lt;interface&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command activates ISIS adjacency on this interface. Note that the name
+of ISIS instance must be the same as the one used to configure the ISIS
+process.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-dynamic-hostname">
+set protocols isis dynamic-hostname</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-dynamic-hostname" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command enables support for dynamic hostname. Dynamic hostname mapping
+determined as described in <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2763.html"><strong>RFC 2763</strong></a>, Dynamic Hostname Exchange Mechanism
+for IS-IS.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-level-level-1-level-1-2-level-2">
+set protocols isis level &lt;level-1|level-1-2|level-2&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-level-level-1-level-1-2-level-2" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command defines the ISIS router behavior:</p>
+<blockquote>
+<div><p><strong>level-1</strong> Act as a station router only.
+<strong>level-1-2</strong> Act as both a station router and an area router.
+<strong>level-2-only</strong> Act as an area router only.</p>
+</div></blockquote>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-lsp-mtu-size">
+set protocols isis lsp-mtu &lt;size&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-lsp-mtu-size" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command configures the maximum size of generated LSPs, in bytes. The
+size range is 128 to 4352.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-metric-style-narrow-transition-wide">
+set protocols isis metric-style &lt;narrow|transition|wide&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-metric-style-narrow-transition-wide" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets old-style (ISO 10589) or new-style packet formats:</p>
+<blockquote>
+<div><p><strong>narrow</strong> Use old style of TLVs with narrow metric.
+<strong>transition</strong> Send and accept both styles of TLVs during transition.
+<strong>wide</strong> Use new style of TLVs to carry wider metric.</p>
+</div></blockquote>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-purge-originator">
+set protocols isis purge-originator</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-purge-originator" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command enables <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6232.html"><strong>RFC 6232</strong></a> purge originator identification. Enable
+purge originator identification (POI) by adding the type, length and value
+(TLV) with the Intermediate System (IS) identification to the LSPs that do
+not contain POI information. If an IS generates a purge, VyOS adds this TLV
+with the system ID of the IS to the purge.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-set-attached-bit">
+set protocols isis set-attached-bit</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-set-attached-bit" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets ATT bit to 1 in Level1 LSPs. It is described in <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3787.html"><strong>RFC 3787</strong></a>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-set-overload-bit">
+set protocols isis set-overload-bit</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-set-overload-bit" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets overload bit to avoid any transit traffic through this
+router. It is described in <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3787.html"><strong>RFC 3787</strong></a>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-name-default-information-originate-ipv4-ipv6-level-1">
+set protocols isis name default-information originate &lt;ipv4|ipv6&gt; level-1</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-name-default-information-originate-ipv4-ipv6-level-1" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command will generate a default-route in L1 database.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-name-default-information-originate-ipv4-ipv6-level-2">
+set protocols isis name default-information originate &lt;ipv4|ipv6&gt; level-2</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-name-default-information-originate-ipv4-ipv6-level-2" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command will generate a default-route in L2 database.</p>
+</div>
+</div>
+</section>
+<section id="interface-configuration">
+<h4>Interface Configuration<a class="headerlink" href="#interface-configuration" title="Link to this heading"></a></h4>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-circuit-type-level-1-level-1-2-level-2-only">
+set protocols isis interface &lt;interface&gt; circuit-type &lt;level-1|level-1-2|level-2-only&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-circuit-type-level-1-level-1-2-level-2-only" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command specifies circuit type for interface:</p>
+<ul class="simple">
+<li><p><strong>level-1</strong> Level-1 only adjacencies are formed.</p></li>
+<li><p><strong>level-1-2</strong> Level-1-2 adjacencies are formed</p></li>
+<li><p><strong>level-2-only</strong> Level-2 only adjacencies are formed</p></li>
+</ul>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-hello-interval-seconds">
+set protocols isis interface &lt;interface&gt; hello-interval &lt;seconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-hello-interval-seconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets hello interval in seconds on a given interface.
+The range is 1 to 600.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-hello-multiplier-seconds">
+set protocols isis interface &lt;interface&gt; hello-multiplier &lt;seconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-hello-multiplier-seconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets multiplier for hello holding time on a given
+interface. The range is 2 to 100.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-hello-padding">
+set protocols isis interface &lt;interface&gt; hello-padding</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-hello-padding" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command configures padding on hello packets to accommodate asymmetrical
+maximum transfer units (MTUs) from different hosts as described in
+<span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3719.html"><strong>RFC 3719</strong></a>. This helps to prevent a premature adjacency Up state when one
+routing devices MTU does not meet the requirements to establish the adjacency.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-metric-metric">
+set protocols isis interface &lt;interface&gt; metric &lt;metric&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-metric-metric" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command set default metric for circuit.</p>
+<p>The metric range is 1 to 16777215 (Max value depend if metric support narrow
+or wide value).</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-network-point-to-point">
+set protocols isis interface &lt;interface&gt; network point-to-point</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-network-point-to-point" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command specifies network type to Point-to-Point. The default
+network type is broadcast.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-passive">
+set protocols isis interface &lt;interface&gt; passive</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-passive" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command configures the passive mode for this interface.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-password-plaintext-password-text">
+set protocols isis interface &lt;interface&gt; password plaintext-password &lt;text&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-password-plaintext-password-text" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command configures the authentication password for the interface.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-priority-number">
+set protocols isis interface &lt;interface&gt; priority &lt;number&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-priority-number" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets priority for the interface for
+<abbr title="Designated Intermediate System">DIS</abbr> election. The priority
+range is 0 to 127.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-psnp-interval-number">
+set protocols isis interface &lt;interface&gt; psnp-interval &lt;number&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-psnp-interval-number" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets PSNP interval in seconds. The interval range is 0
+to 127.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-interface-interface-no-three-way-handshake">
+set protocols isis interface &lt;interface&gt; no-three-way-handshake</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-interface-interface-no-three-way-handshake" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command disables Three-Way Handshake for P2P adjacencies which
+described in <span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5303.html"><strong>RFC 5303</strong></a>. Three-Way Handshake is enabled by default.</p>
+</div>
+</div>
+</section>
+<section id="route-redistribution">
+<h4>Route Redistribution<a class="headerlink" href="#route-redistribution" title="Link to this heading"></a></h4>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-redistribute-ipv4-route-source-level-1">
+set protocols isis redistribute ipv4 &lt;route source&gt; level-1</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-redistribute-ipv4-route-source-level-1" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command redistributes routing information from the given route source
+into the ISIS database as Level-1. There are six modes available for route
+source: bgp, connected, kernel, ospf, rip, static.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-redistribute-ipv4-route-source-level-2">
+set protocols isis redistribute ipv4 &lt;route source&gt; level-2</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-redistribute-ipv4-route-source-level-2" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command redistributes routing information from the given route source
+into the ISIS database as Level-2. There are six modes available for route
+source: bgp, connected, kernel, ospf, rip, static.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-redistribute-ipv4-route-source-level-1-level-2-metric-number">
+set protocols isis redistribute ipv4 &lt;route source&gt; &lt;level-1|level-2&gt; metric &lt;number&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-redistribute-ipv4-route-source-level-1-level-2-metric-number" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command specifies metric for redistributed routes from the given route
+source. There are six modes available for route source: bgp, connected,
+kernel, ospf, rip, static. The metric range is 1 to 16777215.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-redistribute-ipv4-route-source-level-1-level-2-route-map-name">
+set protocols isis redistribute ipv4 &lt;route source&gt; &lt;level-1|level-2&gt; route-map &lt;name&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-redistribute-ipv4-route-source-level-1-level-2-route-map-name" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command allows to use route map to filter redistributed routes from
+the given route source. There are six modes available for route source:
+bgp, connected, kernel, ospf, rip, static.</p>
+</div>
+</div>
+</section>
+<section id="timers">
+<h4>Timers<a class="headerlink" href="#timers" title="Link to this heading"></a></h4>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-lsp-gen-interval-seconds">
+set protocols isis lsp-gen-interval &lt;seconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-lsp-gen-interval-seconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets minimum interval in seconds between regenerating same
+LSP. The interval range is 1 to 120.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-lsp-refresh-interval-seconds">
+set protocols isis lsp-refresh-interval &lt;seconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-lsp-refresh-interval-seconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets LSP refresh interval in seconds. IS-IS generates LSPs
+when the state of a link changes. However, to ensure that routing
+databases on all routers remain converged, LSPs in stable networks are
+generated on a regular basis even though there has been no change to
+the state of the links. The interval range is 1 to 65235. The default
+value is 900 seconds.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-max-lsp-lifetime-seconds">
+set protocols isis max-lsp-lifetime &lt;seconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-max-lsp-lifetime-seconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets LSP maximum LSP lifetime in seconds. The interval range
+is 350 to 65535. LSPs remain in a database for 1200 seconds by default.
+If they are not refreshed by that time, they are deleted. You can change
+the LSP refresh interval or the LSP lifetime. The LSP refresh interval
+should be less than the LSP lifetime or else LSPs will time out before
+they are refreshed.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-spf-interval-seconds">
+set protocols isis spf-interval &lt;seconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-spf-interval-seconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This command sets minimum interval between consecutive SPF calculations in
+seconds.The interval range is 1 to 120.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-spf-delay-ietf-holddown-milliseconds">
+set protocols isis spf-delay-ietf holddown &lt;milliseconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-spf-delay-ietf-holddown-milliseconds" title="Permalink to this Command"></a></div></div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-spf-delay-ietf-init-delay-milliseconds">
+set protocols isis spf-delay-ietf init-delay &lt;milliseconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-spf-delay-ietf-init-delay-milliseconds" title="Permalink to this Command"></a></div></div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-spf-delay-ietf-long-delay-milliseconds">
+set protocols isis spf-delay-ietf long-delay &lt;milliseconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-spf-delay-ietf-long-delay-milliseconds" title="Permalink to this Command"></a></div></div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-spf-delay-ietf-short-delay-milliseconds">
+set protocols isis spf-delay-ietf short-delay &lt;milliseconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-spf-delay-ietf-short-delay-milliseconds" title="Permalink to this Command"></a></div></div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-isis-spf-delay-ietf-time-to-learn-milliseconds">
+set protocols isis spf-delay-ietf time-to-learn &lt;milliseconds&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-isis-spf-delay-ietf-time-to-learn-milliseconds" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This commands specifies the Finite State Machine (FSM) intended to
+control the timing of the execution of SPF calculations in response
+to IGP events. The process described in <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc8405.html"><strong>RFC 8405</strong></a>.</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+<p>Simple IS-IS configuration using 2 nodes and redistributing connected
+interfaces.</p>
+<p><strong>Node 1:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces dummy dum0 address &#39;203.0.113.1/24&#39;
+set interfaces ethernet eth1 address &#39;192.0.2.1/24&#39;
+
+set policy prefix-list EXPORT-ISIS rule 10 action &#39;permit&#39;
+set policy prefix-list EXPORT-ISIS rule 10 prefix &#39;203.0.113.0/24&#39;
+set policy route-map EXPORT-ISIS rule 10 action &#39;permit&#39;
+set policy route-map EXPORT-ISIS rule 10 match ip address prefix-list &#39;EXPORT-ISIS&#39;
+
+set protocols isis interface eth1
+set protocols isis net &#39;49.0001.1921.6800.1002.00&#39;
+set protocols isis redistribute ipv4 connected level-2 route-map &#39;EXPORT-ISIS&#39;
+</pre></div>
+</div>
+<p><strong>Node 2:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth1 address &#39;192.0.2.2/24&#39;
+
+set protocols isis interface eth1
+set protocols isis net &#39;49.0001.1921.6800.2002.00&#39;
+</pre></div>
+</div>
+<p>Show ip routes on Node2:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@r2:~$ show ip route isis
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR, f - OpenFabric,
+       &gt; - selected route, * - FIB route, q - queued route, r - rejected route
+
+I   203.0.113.0/24 [115/10] via 192.0.2.1, eth1, 00:03:42
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="igmp.html" class="btn btn-neutral float-left" title="Multicast" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mpls.html" class="btn btn-neutral float-right" title="MPLS" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

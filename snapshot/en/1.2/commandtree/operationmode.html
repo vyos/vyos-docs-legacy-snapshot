@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operational mode &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Configuration mode" href="configmode.html" />
+    <link rel="prev" title="Command tree" href="index.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/commandtree/operationmode.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Command tree</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Operational mode</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#add">Add</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#clear">Clear</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#clone">Clone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configure">Configure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connect">Connect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#copy">Copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#delete">Delete</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#disconnect">Disconnect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#force">Force</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#format">Format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generate">Generate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#install">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#monitor">Monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ping">Ping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#poweroff">Poweroff</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reboot">Reboot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#release">Release</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rename">Rename</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renew">Renew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reset">Reset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#restart">Restart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#set">Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show">Show</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#telnet">Telnet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#traceroute">Traceroute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#update">Update</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configmode.html">Configuration mode</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Command tree</a></li>
+      <li class="breadcrumb-item active">Operational mode</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/commandtree/operationmode.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="operational-mode">
+<span id="commandtree-operationmode"></span><h1>Operational mode<a class="headerlink" href="#operational-mode" title="Permalink to this heading"></a></h1>
+<p>Operational mode allows for commands to perform operational system tasks and
+view system and service status. This is the first view after the login.
+Please see <a class="reference internal" href="../cli.html#cli"><span class="std std-ref">Command Line Interface</span></a> for navigation in the CLI</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ [tab]
+Possible completions:
+  add               Add an object to a service
+  clear             Clear system information
+  clone             Clone an object
+  configure         Enter configure mode
+  connect           Establish a connection
+  copy              Copy an object
+  delete            Delete an object
+  disconnect        Take down a connection
+  force             Force an operation
+  format            Format a device
+  generate          Generate an object
+  install           Install a new system
+  monitor           Monitor system information
+  ping              Send IPv4 or IPv6 ICMP (Internet Control Message Protocol) echo requests
+  poweroff          Poweroff the system
+  reboot            Reboot the system
+  release           Release specified variable
+  rename            Rename an object
+  renew             Renew specified variable
+  reset             Reset a service
+  restart           Restart a service
+  set               Set operational options
+  show              Show system information
+  telnet            Telnet to a node
+  traceroute        Track network path to node
+  update            Update data for a service
+</pre></div>
+</div>
+<section id="add">
+<h2>Add<a class="headerlink" href="#add" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>raid         Add a RAID set element
+system       Add an item to a system facility
+</pre></div>
+</div>
+</section>
+<section id="clear">
+<h2>Clear<a class="headerlink" href="#clear" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>console            Clear screen
+firewall           Clear firewall statistics
+flow-accounting    Clear flow accounting
+interfaces         Clear interface information
+ip                 Clear Internet Protocol (IP) statistics or status
+ipv6               Clear Internet Protocol (IPv6) statistics or status
+nat                Clear network address translation (NAT) tables
+policy             Clear policy statistics
+</pre></div>
+</div>
+</section>
+<section id="clone">
+<h2>Clone<a class="headerlink" href="#clone" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">clone</span></code> command allows you to clone a configuration from a system image
+to another one, or from the running config to another system image.
+To clone the running config to a system image:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>clone system config &lt;system-image&gt; from running
+</pre></div>
+</div>
+<p>To clone from system image A to system image B:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>clone system config &lt;system-image-B&gt; from &lt;system-image-A&gt;
+</pre></div>
+</div>
+</section>
+<section id="configure">
+<h2>Configure<a class="headerlink" href="#configure" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">configure</span></code> command allows you to enter configuration mode.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ configure
+[edit]
+vyos@vyos#
+</pre></div>
+</div>
+</section>
+<section id="connect">
+<h2>Connect<a class="headerlink" href="#connect" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">connect</span></code> command allows you to bring up a connection oriented interface,
+like a pppoe interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>connect interface &lt;interface&gt;
+</pre></div>
+</div>
+</section>
+<section id="copy">
+<h2>Copy<a class="headerlink" href="#copy" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">copy</span></code> command allows you to copy a file to your running config or over
+images.</p>
+<p>It can look like this example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$  copy file [tab]
+Possible completions:
+  http://&lt;user&gt;:&lt;passwd&gt;@&lt;host&gt;/&lt;file&gt;
+                Copy files from specified source
+  scp://&lt;user&gt;:&lt;passwd&gt;@&lt;host&gt;/&lt;file&gt;
+  ftp://&lt;user&gt;:&lt;passwd&gt;@&lt;host&gt;/&lt;file&gt;
+  tftp://&lt;host&gt;/&lt;file&gt;
+  1.2.0://config/
+  1.2.0-rolling+201902251818://config/
+  1.2.0-rolling+201902201040://config/
+  1.2.0-rolling+201902080337://config/
+  1.2.0-H4://config/
+  running://config/
+</pre></div>
+</div>
+<p>To copy from file A to file B:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>copy &lt;file A&gt; to &lt;file B&gt;
+</pre></div>
+</div>
+</section>
+<section id="delete">
+<h2>Delete<a class="headerlink" href="#delete" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>conntrack     Delete Conntrack entries
+file          Delete files in a particular image
+log           Delete a log file
+raid          Remove a RAID set element
+system        Delete system objects
+</pre></div>
+</div>
+</section>
+<section id="disconnect">
+<h2>Disconnect<a class="headerlink" href="#disconnect" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> command allows you to take down a connection oriented
+interface, like a pppoe interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>disconnect interface &lt;interface&gt;
+</pre></div>
+</div>
+</section>
+<section id="force">
+<h2>Force<a class="headerlink" href="#force" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>arp           Send gratuitous ARP request or reply
+cluster       Force a cluster state transition
+</pre></div>
+</div>
+</section>
+<section id="format">
+<h2>Format<a class="headerlink" href="#format" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">format</span></code> command allows you to format a disk the same way as another one.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>format disk &lt;target&gt; like &lt;source&gt;
+</pre></div>
+</div>
+</section>
+<section id="generate">
+<h2>Generate<a class="headerlink" href="#generate" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>openvpn       OpenVPN key generation tool
+ssh-server-key
+              Regenerate the host SSH keys and restart the SSH server
+tech-support  Generate tech-support archive
+vpn           VPN key generation utility
+wireguard     wireguard key generation utility
+</pre></div>
+</div>
+</section>
+<section id="install">
+<h2>Install<a class="headerlink" href="#install" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">install</span></code> command allows you to install the system image on the disk.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>install image
+</pre></div>
+</div>
+</section>
+<section id="monitor">
+<h2>Monitor<a class="headerlink" href="#monitor" title="Permalink to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">monitor</span></code> can be used to continuously view what is happening on the router.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>bandwidth     Monitor interface bandwidth in real time
+bandwidth-test
+              Initiate or wait for bandwidth test
+cluster       Monitor clustering service
+command       Monitor an operational mode command (refreshes every 2 seconds)
+conntrack-sync
+              Monitor conntrack-sync
+content-inspection
+              Monitor Content-Inspection
+dhcp          Monitor Dynamic Host Control Protocol (DHCP)
+dns           Monitor a Domain Name Service (DNS) daemon
+firewall      Monitor Firewall
+https         Monitor the Secure Hypertext Transfer Protocol (HTTPS) service
+lldp          Monitor Link Layer Discovery Protocol (LLDP) daemon
+log           Monitor last lines of messages file
+nat           Monitor network address translation (NAT)
+openvpn       Monitor OpenVPN
+protocol      Monitor routing protocols
+snmp          Monitor Simple Network Management Protocol (SNMP) daemon
+stop-all      Stop all current background monitoring processes
+traceroute    Monitor the path to a destination in realtime
+traffic       Monitor traffic dumps
+vpn           Monitor VPN
+vrrp          Monitor Virtual Router Redundancy Protocol (VRRP)
+webproxy      Monitor Webproxy service
+</pre></div>
+</div>
+</section>
+<section id="ping">
+<h2>Ping<a class="headerlink" href="#ping" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">ping</span></code> command allows you to send an ICMP-EchoRequest packet and display
+the ICMP-EchoReply received.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;hostname&gt;    Send Internet Control Message Protocol (ICMP) echo request
+&lt;x.x.x.x&gt;
+&lt;h:h:h:h:h:h:h:h&gt;
+</pre></div>
+</div>
+</section>
+<section id="poweroff">
+<h2>Poweroff<a class="headerlink" href="#poweroff" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">poweroff</span></code> command allows you to properly shut down the VyOS instance.
+Without any modifier, the command is executed immediately.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;Enter&gt;       Execute the current command
+at            Poweroff at a specific time
+cancel        Cancel a pending poweroff
+in            Poweroff in X minutes
+now           Poweroff the system without confirmation
+</pre></div>
+</div>
+</section>
+<section id="reboot">
+<h2>Reboot<a class="headerlink" href="#reboot" title="Permalink to this heading"></a></h2>
+<dl class="simple">
+<dt>The <code class="docutils literal notranslate"><span class="pre">reboot</span></code> command allows you to properly restart the VyOS instance. Without</dt><dd><p>any modifier, the command is executed immediately.</p>
+</dd>
+</dl>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;Enter&gt;       Execute the current command
+at            Poweroff at a specific time
+cancel        Cancel a pending poweroff
+in            Poweroff in X minutes
+now           Poweroff the system without confirmation
+</pre></div>
+</div>
+</section>
+<section id="release">
+<h2>Release<a class="headerlink" href="#release" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">release</span></code> command allows you to release a DHCP or DHCPv6 lease.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ release dhcp interface &lt;int&gt;
+vyos@vyos:~$ release dhcpv6 interface &lt;int&gt;
+</pre></div>
+</div>
+</section>
+<section id="rename">
+<h2>Rename<a class="headerlink" href="#rename" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">rename</span></code> command allows you to rename a system image.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>rename system image &lt;currentname&gt; &lt;newname&gt;
+</pre></div>
+</div>
+</section>
+<section id="renew">
+<h2>Renew<a class="headerlink" href="#renew" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">renew</span></code> command allows you to renew a DHCP or DHCPv6 lease.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ renew dhcp interface &lt;int&gt;
+vyos@vyos:~$ renew dhcpv6 interface &lt;int&gt;
+</pre></div>
+</div>
+</section>
+<section id="reset">
+<h2>Reset<a class="headerlink" href="#reset" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>conntrack     Reset all currently tracked connections
+conntrack-sync
+              Reset connection syncing parameters
+dns           Reset a DNS service state
+firewall      reset a firewall group
+ip            Reset Internet Protocol (IP) parameters
+ipv6          Reset Internet Protocol version 6 (IPv6) parameters
+nhrp          Clear/Purge NHRP entries
+openvpn       Reset OpenVPN
+terminal      Reset terminal
+vpn           Reset Virtual Private Network (VPN) information
+</pre></div>
+</div>
+</section>
+<section id="restart">
+<h2>Restart<a class="headerlink" href="#restart" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cluster       Restart cluster node
+conntrack-sync
+              Restart connection tracking synchronization service
+dhcp          Restart DHCP processes
+dhcpv6        Restart DHCPv6 processes
+dns           Restart a DNS service
+flow-accounting
+              Restart flow-accounting service
+https         Restart https server
+vpn           Restart IPsec VPN
+vrrp          Restart the VRRP (Virtual Router Redundancy Protocol) process
+wan-load-balance
+              Restart WAN load balancing
+webproxy      Restart webproxy service
+</pre></div>
+</div>
+</section>
+<section id="set">
+<h2>Set<a class="headerlink" href="#set" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;OPTION&gt;      Bash builtin set command
+console       Control console behaviors
+date          Set system date and time
+system        Set system operational parameters
+terminal      Control terminal behaviors
+</pre></div>
+</div>
+</section>
+<section id="show">
+<h2>Show<a class="headerlink" href="#show" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>arp           Show Address Resolution Protocol (ARP) information
+bridge        Show bridging information
+cluster       Show clustering information
+configuration Show available saved configurations
+conntrack     Show conntrack entries in the conntrack table
+conntrack-sync
+              Show connection syncing information
+date          Show system time and date
+dhcp          Show DHCP (Dynamic Host Configuration Protocol) information
+dhcpv6        Show DHCPv6 (IPv6 Dynamic Host Configuration Protocol) information
+disk          Show status of disk device
+dns           Show DNS information
+file          Show files for a particular image
+firewall      Show firewall information
+flow-accounting
+              Show flow accounting statistics
+hardware      Show system hardware details
+history       show command history
+host          Show host information
+incoming      Show ethernet input-policy information
+interfaces    Show network interface information
+ip            Show IPv4 routing information
+ipv6          Show IPv6 routing information
+license       Show VyOS license information
+lldp          Show lldp
+log           Show contents of current master log file
+login         Show current login credentials
+monitoring    Show currently monitored services
+nat           Show Network Address Translation (NAT) information
+nhrp          Show NHRP info
+ntp           Show peer status of NTP daemon
+openvpn       Show OpenVPN information
+policy        Show policy information
+poweroff      Show scheduled poweroff
+pppoe-server  show pppoe-server status
+queueing      Show ethernet queueing information
+raid          Show statis of RAID set
+reboot        Show scheduled reboot
+remote-config Show remote side config
+route-map     Show route-map information
+snmp          Show status of SNMP on localhost
+system        Show system information
+system-integrity
+              checks the integrity of the system
+table         Show routing table
+tech-support  Show consolidated tech-support report (private information removed)
+users         Show user information
+version       Show system version information
+vpn           Show Virtual Private Network (VPN) information
+vrrp          Show VRRP (Virtual Router Redundancy Protocol) information
+wan-load-balance
+              Show Wide Area Network (WAN) load-balancing information
+webproxy      Show webproxy information
+wireguard     Show wireguard properties
+zone-policy   Show summary of zone policy for a specific zone
+</pre></div>
+</div>
+</section>
+<section id="telnet">
+<h2>Telnet<a class="headerlink" href="#telnet" title="Permalink to this heading"></a></h2>
+<p>In the past the <code class="docutils literal notranslate"><span class="pre">telnet</span></code> command allowed you to connect remotely to another
+device using the telnet protocol. Telnet is unencrypted and should not be used
+anymore. But its nice to test if a TCP Port to a host is open or not.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ telnet 192.168.1.3 443
+Trying 192.168.1.3...
+telnet: Unable to connect to remote host: Network is unreachable
+
+vyos@vyos:~$ telnet 192.168.1.4 443
+Trying 192.168.1.4...
+Connected to 192.168.1.4.
+Escape character is &#39;^]&#39;.
+</pre></div>
+</div>
+</section>
+<section id="traceroute">
+<h2>Traceroute<a class="headerlink" href="#traceroute" title="Permalink to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">traceroute</span></code> command allows you to trace the path taken to a particular
+device.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;hostname&gt;    Track network path to specified node
+&lt;x.x.x.x&gt;
+&lt;h:h:h:h:h:h:h:h&gt;
+ipv4          Track network path to &lt;hostname|IPv4 address&gt;
+ipv6          Track network path to &lt;hostname|IPv6 address&gt;
+</pre></div>
+</div>
+</section>
+<section id="update">
+<h2>Update<a class="headerlink" href="#update" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>dns           Update DNS information
+webproxy      Update webproxy
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Command tree" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="configmode.html" class="btn btn-neutral float-right" title="Configuration mode" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

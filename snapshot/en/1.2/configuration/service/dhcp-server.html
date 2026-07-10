@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHCP Server &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="DNS Forwarding" href="dns.html" />
+    <link rel="prev" title="DHCP Relay" href="dhcp-relay.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/service/dhcp-server.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Service</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="broadcast-relay.html">UDP broadcast relay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conntrack-sync.html">Conntrack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-relay.html">DHCP Relay</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">DHCP Server</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#dhcp-server-example">DHCP Server Example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interface-configuration">Interface Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#explanation">Explanation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#failover">Failover</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#static-mappings-mac-ip">Static mappings MAC/IP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dhcp-server-options">DHCP server options</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#dhcpv6-server">DHCPv6 server</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#dhcpv6-server-options">DHCPv6 server options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dhcpv6-address-pools">DHCPv6 address pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#static-mappings">Static mappings</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dns.html">DNS Forwarding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dns.html#dynamic-dns">Dynamic DNS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LLDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mdns.html">mDNS Repeater</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pppoe-server.html">PPPoE server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="snmp.html">SNMP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ssh.html">SSH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tftp-server.html">TFTP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="webproxy.html">Webproxy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Service</a></li>
+      <li class="breadcrumb-item active">DHCP Server</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/service/dhcp-server.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dhcp-server">
+<h1>DHCP Server<a class="headerlink" href="#dhcp-server" title="Permalink to this heading"></a></h1>
+<p>Multiple DHCP Servers can be run from a single machine. Each DHCP service is
+identified by a <cite>shared-network-name</cite>.</p>
+<section id="dhcp-server-example">
+<h2>DHCP Server Example<a class="headerlink" href="#dhcp-server-example" title="Permalink to this heading"></a></h2>
+<p>In this example, we are offering address space in the 172.16.17.0/24 network,
+which is on eth1, and pppoe0 is our connection to the internet. We are using
+the network name <cite>dhcpexample</cite>.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Permalink to this heading"></a></h2>
+<p>Configuring the PPPoE interface is assumed to be done already, and appears
+on <cite>pppoe0</cite></p>
+</section>
+<section id="interface-configuration">
+<h2>Interface Configuration<a class="headerlink" href="#interface-configuration" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interface ethernet eth1 address 172.16.17.1/24
+</pre></div>
+</div>
+<p>Multiple ranges can be defined and can contain holes.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcp-server shared-network-name dhcpexample authoritative
+set service dhcp-server shared-network-name dhcpexample subnet 172.16.17.0/24 default-router 172.16.17.1
+set service dhcp-server shared-network-name dhcpexample subnet 172.16.17.0/24 dns-server 172.16.17.1
+set service dhcp-server shared-network-name dhcpexample subnet 172.16.17.0/24 lease 86400
+set service dhcp-server shared-network-name dhcpexample subnet 172.16.17.0/24 range 0 start 172.16.17.100
+set service dhcp-server shared-network-name dhcpexample subnet 172.16.17.0/24 range 0 stop 172.16.17.199
+</pre></div>
+</div>
+</section>
+<section id="explanation">
+<h2>Explanation<a class="headerlink" href="#explanation" title="Permalink to this heading"></a></h2>
+<ul>
+<li><p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">authoritative</span></code></p>
+<p>This says that this device is the only DHCP server for this network. If other
+devices are trying to offer DHCP leases, this machine will send ‘DHCPNAK’ to
+any device trying to request an IP address that is
+not valid for this network.</p>
+</li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span>
+<span class="pre">172.16.17.0/24</span> <span class="pre">default-router</span> <span class="pre">172.16.17.1</span></code></p>
+<p>This is a configuration parameter for the subnet, saying that as part of the
+response, tell the client that I am the default router for this network</p>
+</li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span>
+<span class="pre">172.16.17.0/24</span> <span class="pre">dns-server</span> <span class="pre">172.16.17.1</span></code></p>
+<p>This is a configuration parameter for the subnet, saying that as part of the
+response, tell the client that I am the DNS server for this network. If you
+do not want to run a DNS server, you could also provide one of the public
+DNS servers, such as google’s. You can add multiple entries by repeating the
+line.</p>
+</li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span>
+<span class="pre">172.16.17.0/24</span> <span class="pre">lease</span> <span class="pre">86400</span></code></p>
+<p>Assign the IP address to this machine for 24 hours. It is unlikely you’d need
+to shorten this period, unless you are running a network with lots of devices
+appearing and disappearing.</p>
+</li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span>
+<span class="pre">172.16.17.0/24</span> <span class="pre">range</span> <span class="pre">0</span> <span class="pre">start</span> <span class="pre">172.16.17.100</span></code></p>
+<p>Make a range of addresses available for clients starting from .100 […]</p>
+</li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span>
+<span class="pre">172.16.17.0/24</span> <span class="pre">range</span> <span class="pre">0</span> <span class="pre">stop</span> <span class="pre">172.16.17.199</span></code></p>
+<p>[…] and ending at .199</p>
+</li>
+</ul>
+</section>
+<section id="failover">
+<h2>Failover<a class="headerlink" href="#failover" title="Permalink to this heading"></a></h2>
+<p>VyOS provides support for DHCP failover:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcp-server shared-network-name &#39;LAN&#39; subnet &#39;192.168.0.0/24&#39; failover local-address &#39;192.168.0.1&#39;
+set service dhcp-server shared-network-name &#39;LAN&#39; subnet &#39;192.168.0.0/24&#39; failover name &#39;foo&#39;
+set service dhcp-server shared-network-name &#39;LAN&#39; subnet &#39;192.168.0.0/24&#39; failover peer-address &#39;192.168.0.2&#39;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><cite>name</cite> must be identical on both sides!</p>
+</div>
+<p>The primary and secondary statements determines whether the server is
+primary or secondary</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcp-server shared-network-name &#39;LAN&#39; subnet &#39;192.168.0.0/24&#39; failover status &#39;primary&#39;
+</pre></div>
+</div>
+<p>or</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcp-server shared-network-name &#39;LAN&#39; subnet &#39;192.168.0.0/24&#39; failover status &#39;secondary&#39;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In order for the primary and the secondary DHCP server to keep
+their lease tables in sync, they must be able to reach each other on TCP
+port 647. If you have firewall rules in effect, adjust them accordingly.</p>
+</div>
+</section>
+<section id="static-mappings-mac-ip">
+<h2>Static mappings MAC/IP<a class="headerlink" href="#static-mappings-mac-ip" title="Permalink to this heading"></a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcp-server shared-network-name dhcpexample subnet 172.16.17.0/24 static-mapping static-mapping-01 ip-address 172.16.17.10
+set service dhcp-server shared-network-name dhcpexample subnet 172.16.17.0/24 static-mapping static-mapping-01 mac-address ff:ff:ff:ff:ff:ff
+</pre></div>
+</div>
+</section>
+<section id="dhcp-server-options">
+<h2>DHCP server options<a class="headerlink" href="#dhcp-server-options" title="Permalink to this heading"></a></h2>
+<dl class="simple">
+<dt>default-router (DHCP option 003)</dt><dd><p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span> <span class="pre">172.16.17.0/24</span> <span class="pre">default-router</span> <span class="pre">&lt;ROUTER-IP&gt;</span></code></p>
+</dd>
+<dt>dns-server (DHCP option 006)</dt><dd><p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span> <span class="pre">172.16.17.0/24</span> <span class="pre">dns-server</span> <span class="pre">&lt;DNS-SERVER-IP&gt;</span></code></p>
+</dd>
+<dt>domain-name  Client domain name (DHCP option 015)</dt><dd><p><code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span> <span class="pre">172.16.17.0/24</span> <span class="pre">domain-name</span> <span class="pre">&quot;&lt;DOMAIN-NAME&gt;&quot;</span></code></p>
+</dd>
+<dt>domain-search (DHCP option 119)</dt><dd><p>This option can be given multiple times if you need multiple search domains
+<code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span> <span class="pre">172.16.17.0/24</span> <span class="pre">domain-search</span> <span class="pre">&quot;&lt;DOMAIN_NAME_1&gt;&quot;</span></code>
+<code class="code docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">dhcp-server</span> <span class="pre">shared-network-name</span> <span class="pre">dhcpexample</span> <span class="pre">subnet</span> <span class="pre">172.16.17.0/24</span> <span class="pre">domain-search</span> <span class="pre">&quot;&lt;DOMAIN_NAME_2&gt;&quot;</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="dhcpv6-server">
+<h1>DHCPv6 server<a class="headerlink" href="#dhcpv6-server" title="Permalink to this heading"></a></h1>
+<p>VyOS provides DHCPv6 server functionality which is described in this section.
+In order to use the DHCPv6 server it has to be enabled first:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server
+</pre></div>
+</div>
+<p>To restart the DHCPv6 server (operational mode):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>restart dhcpv6 server
+</pre></div>
+</div>
+<p>To show the current status of the DHCPv6 server use:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show dhcpv6 server status
+</pre></div>
+</div>
+<p>Show statuses of all assigned leases:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show dhcpv6 server leases
+</pre></div>
+</div>
+<section id="dhcpv6-server-options">
+<h2>DHCPv6 server options<a class="headerlink" href="#dhcpv6-server-options" title="Permalink to this heading"></a></h2>
+<section id="dhcpv6-server-preference-value">
+<h3>DHCPv6 server preference value<a class="headerlink" href="#dhcpv6-server-preference-value" title="Permalink to this heading"></a></h3>
+<p>Clients receiving advertise messages from multiple servers choose the server
+with the highest preference value. The range for this value is <cite>0…255</cite>. Set
+a preference value for the DHCPv6 server:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server preference &lt;preference value&gt;
+</pre></div>
+</div>
+<p>Delete a preference:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server preference
+</pre></div>
+</div>
+<p>Show current preference:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show service dhcpv6-server preference
+</pre></div>
+</div>
+</section>
+<section id="specify-address-lease-time">
+<h3>Specify address lease time<a class="headerlink" href="#specify-address-lease-time" title="Permalink to this heading"></a></h3>
+<p>The default lease time for DHCPv6 leases is 24 hours. This can be changed by
+supplying a <cite>default-time</cite>, <cite>maximum-time</cite> and <cite>minimum-time</cite> (all values in
+seconds):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; lease-time {default &lt;default-time&gt; | maximum &lt;maximum-time&gt; | minimum &lt;minimum-time&gt;}
+</pre></div>
+</div>
+<p>Reset the custom lease times:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; lease-time {default | maximum | minimum}
+</pre></div>
+</div>
+<p>Show the current configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; lease-time {default | maximum | minimum}
+</pre></div>
+</div>
+</section>
+<section id="specify-nis-domain">
+<h3>Specify NIS domain<a class="headerlink" href="#specify-nis-domain" title="Permalink to this heading"></a></h3>
+<p>A Network Information (NIS) domain can be set to be used for DHCPv6 clients:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nis-domain &lt;nis-domain-name&gt;
+</pre></div>
+</div>
+<p>To Delete the NIS domain:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nis-domain &lt;nis-domain-name&gt;
+</pre></div>
+</div>
+<p>Show a configured NIS domain:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nis-domain &lt;nis-domain-name&gt;
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h3>Specify NIS+ domain<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
+<p>The procedure to specify a Network Information Service Plus (NIS+) domain is
+similar to the NIS domain one:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nisplus-domain &lt;nisplus-domain-name&gt;
+</pre></div>
+</div>
+<p>To Delete the NIS+ domain:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nisplus-domain &lt;nisplus-domain-name&gt;
+</pre></div>
+</div>
+<p>Show a configured NIS domain:</p>
+<blockquote>
+<div><p># show service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nisplus-domain &lt;nisplus-domain-name&gt;</p>
+</div></blockquote>
+</section>
+<section id="specify-nis-server-address">
+<h3>Specify NIS server address<a class="headerlink" href="#specify-nis-server-address" title="Permalink to this heading"></a></h3>
+<p>To specify a NIS server address for DHCPv6 clients:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nis-server &lt;IPv6 address&gt;
+</pre></div>
+</div>
+<p>Delete a specified NIS server address:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nis-server &lt;IPv6 address&gt;
+</pre></div>
+</div>
+<p>Show specified NIS server addresses:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nis-server
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3>Specify NIS+ server address<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h3>
+<p>To specify a NIS+ server address for DHCPv6 clients:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nisplus-server &lt;IPv6 address&gt;
+</pre></div>
+</div>
+<p>Delete a specified NIS+ server address:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nisplus-server &lt;IPv6 address&gt;
+</pre></div>
+</div>
+<p>Show specified NIS+ server addresses:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; nisplus-server
+</pre></div>
+</div>
+</section>
+<section id="specify-a-sip-server-address-for-dhcpv6-clients">
+<h3>Specify a SIP server address for DHCPv6 clients<a class="headerlink" href="#specify-a-sip-server-address-for-dhcpv6-clients" title="Permalink to this heading"></a></h3>
+<section id="by-ipv6-address">
+<h4>By IPv6 address<a class="headerlink" href="#by-ipv6-address" title="Permalink to this heading"></a></h4>
+<p>A Session Initiation Protocol (SIP) server address can be specified
+for DHCPv6 clients:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; sip-server-address &lt;IPv6 address&gt;
+</pre></div>
+</div>
+<p>Delete a specified SIP server address:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; sip-server-address &lt;IPv6 address&gt;
+</pre></div>
+</div>
+<p>Show specified SIP server addresses:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; sip-server-address
+</pre></div>
+</div>
+</section>
+<section id="by-fqdn">
+<h4>By FQDN<a class="headerlink" href="#by-fqdn" title="Permalink to this heading"></a></h4>
+<p>A name for SIP server can be specified:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; sip-server-name &lt;sip-server-name&gt;
+</pre></div>
+</div>
+<p>Delete a specified SIP server name:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; sip-server-name &lt;sip-server-name&gt;
+</pre></div>
+</div>
+<p>Show specified SIP server names:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; sip-server-name
+</pre></div>
+</div>
+</section>
+</section>
+<section id="simple-network-time-protocol-sntp-server-address-for-dhcpv6-clients">
+<h3>Simple Network Time Protocol (SNTP) server address for DHCPv6 clients<a class="headerlink" href="#simple-network-time-protocol-sntp-server-address-for-dhcpv6-clients" title="Permalink to this heading"></a></h3>
+<p>A SNTP server address can be specified for DHCPv6 clients:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; sntp-server-address &lt;IPv6 address&gt;
+</pre></div>
+</div>
+<p>Delete a specified SNTP server address:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>delete service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; sntp-server-address &lt;IPv6 address&gt;
+</pre></div>
+</div>
+<p>Show specified SNTP server addresses:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show service dhcpv6-server shared-network-name &lt;name&gt; subnet &lt;ipv6net&gt; sntp-server-address
+</pre></div>
+</div>
+</section>
+</section>
+<section id="dhcpv6-address-pools">
+<h2>DHCPv6 address pools<a class="headerlink" href="#dhcpv6-address-pools" title="Permalink to this heading"></a></h2>
+<p>DHCPv6 address pools must be configured for the system to act as a DHCPv6
+server. The following example describes a common scenario.</p>
+<section id="example-1-dhcpv6-address-pool">
+<h3>Example 1: DHCPv6 address pool<a class="headerlink" href="#example-1-dhcpv6-address-pool" title="Permalink to this heading"></a></h3>
+<p>A shared network named <cite>NET1</cite> serves subnet <cite>2001:db8:100::/64</cite> which is
+connected to <cite>eth1</cite>, a DNS server at <cite>2001:db8:111::111</cite> is used for name
+services. The range of the address pool shall be <cite>::100</cite> through <cite>::199</cite>. The
+lease time will be left at the default value which is 24 hours.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name NET1 subnet 2001:db8:100::/64 address-range start 2001:db8:100::100 stop 2001:db8:100::199
+set service dhcpv6-server shared-network-name NET1 subnet 2001:db8:100::/64 name-server 2001:db8:111::111
+</pre></div>
+</div>
+<p>Commit the changes and show the configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>commit
+show service dhcpv6-server
+    shared-network-name NET1 {
+        subnet 2001:db8:100::/64 {
+           address-range {
+              start 2001:db8:100::100 {
+                 stop 2001:db8:100::199
+              }
+           }
+           name-server 2001:db8:111::111
+        }
+    }
+</pre></div>
+</div>
+</section>
+</section>
+<section id="static-mappings">
+<h2>Static mappings<a class="headerlink" href="#static-mappings" title="Permalink to this heading"></a></h2>
+<p>In order to map specific IPv6 addresses to specific hosts static mappings can
+be created. The following example explains the process.</p>
+<section id="example-1-static-ipv6-mac-based-mapping">
+<h3>Example 1: Static IPv6 MAC-based mapping<a class="headerlink" href="#example-1-static-ipv6-mac-based-mapping" title="Permalink to this heading"></a></h3>
+<p>IPv6 address <cite>2001:db8:100::101</cite> shall be statically mapped to a device with
+MAC address <cite>00:15:c5:b7:5e:23</cite>, this host-specific mapping shall be named
+<cite>client1</cite>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The MAC address identifier is defined by the last 4 byte of the
+MAC address.</p>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service dhcpv6-server shared-network-name NET1 subnet 2001:db8:100::/64 static-mapping client1 ipv6-address 2001:db8:100::101
+set service dhcpv6-server shared-network-name NET1 subnet 2001:db8:100::/64 static-mapping client1 identifier c5b75e23
+</pre></div>
+</div>
+<p>Commit the changes and show the configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show service dhcp-server shared-network-name NET1
+   shared-network-name NET1 {
+       subnet 2001:db8:100::/64 {
+          name-server 2001:db8:111::111
+          address-range {
+              start 2001:db8:100::100 {
+                 stop 2001:db8:100::199 {
+              }
+          }
+          static-mapping client1 {
+             ipv6-address 2001:db8:100::101
+             identifier c5b75e23
+          }
+       }
+    }
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dhcp-relay.html" class="btn btn-neutral float-left" title="DHCP Relay" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dns.html" class="btn btn-neutral float-right" title="DNS Forwarding" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

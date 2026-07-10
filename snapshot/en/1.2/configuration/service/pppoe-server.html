@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPPoE server &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="SNMP" href="snmp.html" />
+    <link rel="prev" title="mDNS Repeater" href="mdns.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/service/pppoe-server.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Service</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="broadcast-relay.html">UDP broadcast relay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conntrack-sync.html">Conntrack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-relay.html">DHCP Relay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-server.html">DHCP Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dhcp-server.html#dhcpv6-server">DHCPv6 server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dns.html">DNS Forwarding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dns.html#dynamic-dns">Dynamic DNS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lldp.html">LLDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mdns.html">mDNS Repeater</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">PPPoE server</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bandwidth-shaping">Bandwidth Shaping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#practical-configuration-examples">Practical Configuration Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="snmp.html">SNMP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ssh.html">SSH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tftp-server.html">TFTP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="webproxy.html">Webproxy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Service</a></li>
+      <li class="breadcrumb-item active">PPPoE server</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/service/pppoe-server.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pppoe-server">
+<h1>PPPoE server<a class="headerlink" href="#pppoe-server" title="Permalink to this heading"></a></h1>
+<p>VyOS utilizes <a class="reference external" href="https://accel-ppp.org/">accel-ppp</a> to provide PPPoE server functionality. It can be
+used with local authentication or a connected RADIUS server.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Please be aware, due to an upstream bug, config changes/commits
+will restart the ppp daemon and will reset existing PPPoE connections from
+connected users, in order to become effective.</strong></p>
+</div>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Permalink to this heading"></a></h2>
+<p>The example below uses ACN as access-concentrator name, assigns an address
+from the pool 10.1.1.100-111, terminates at the local endpoint 10.1.1.1 and
+serves requests only on eth1.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service pppoe-server access-concentrator &#39;ACN&#39;
+set service pppoe-server authentication local-users username foo password &#39;bar&#39;
+set service pppoe-server authentication mode &#39;local&#39;
+set service pppoe-server client-ip-pool start &#39;10.1.1.100&#39;
+set service pppoe-server client-ip-pool stop &#39;10.1.1.111&#39;
+set service pppoe-server dns-servers server-1 &#39;10.100.100.1&#39;
+set service pppoe-server dns-servers server-2 &#39;10.100.200.1&#39;
+set service pppoe-server interface &#39;eth1&#39;
+set service pppoe-server local-ip &#39;10.1.1.2&#39;
+</pre></div>
+</div>
+<p>Connections can be locally checked via the command</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show pppoe-server sessions
+ifname | username |     ip     |    calling-sid    | rate-limit  | state  |  uptime  | rx-bytes | tx-bytes
+-------+----------+------------+-------------------+-------------+--------+----------+----------+----------
+ppp0   | foo      | 10.1.1.100 | 08:00:27:ba:db:15 | 20480/10240 | active | 00:00:11 | 214 B    | 76 B
+</pre></div>
+</div>
+<section id="client-ip-address-pools">
+<h3>Client IP address pools<a class="headerlink" href="#client-ip-address-pools" title="Permalink to this heading"></a></h3>
+<p>To automatically assign the client an IP address as tunnel endpoint, a client IP pool is needed. The source can be either RADIUS or a local subnet or IP range definition.</p>
+<p>Once the local tunnel endpoint <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">service</span> <span class="pre">pppoe-server</span> <span class="pre">local-ip</span> <span class="pre">'10.1.1.2'</span></code> has been defined, the client IP pool can be either defined as a range or as subnet using CIDR notation.
+If the CIDR notation is used, multiple subnets can be setup which are used sequentially.</p>
+<p><strong>Client IP address via IP range definition</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service pppoe-server client-ip-pool start &#39;10.1.1.100&#39;
+set service pppoe-server client-ip-pool stop &#39;10.1.1.111&#39;
+</pre></div>
+</div>
+<p><strong>Client IP subnets via CIDR notation</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service pppoe-server client-ip-pool subnet &#39;10.1.1.0/24&#39;
+set service pppoe-server client-ip-pool subnet &#39;10.1.2.0/24&#39;
+set service pppoe-server client-ip-pool subnet &#39;10.1.3.0/24&#39;
+</pre></div>
+</div>
+<p><strong>RADIUS based IP pools (Framed-IP-Address)</strong></p>
+<p>To use a radius server, you need to switch to authentication mode radius and
+of course need to specify an IP for the server. You can have multiple RADIUS
+server configured, if you wish to achieve redundancy.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service pppoe-server access-concentrator &#39;ACN&#39;
+set service pppoe-server authentication mode &#39;radius&#39;
+set service pppoe-server authentication radius-server 10.1.100.1 secret &#39;secret&#39;
+set service pppoe-server interface &#39;eth1&#39;
+set service pppoe-server local-ip &#39;10.1.1.2&#39;
+</pre></div>
+</div>
+<p>RADIUS provides the IP addresses in the example above via Framed-IP-Address.</p>
+<p><strong>RADIUS sessions management DM/CoA</strong></p>
+<p>For remotely disconnect sessions and change some authentication parameters you can configure dae-server</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service pppoe-server authentication radius-settings dae-server ip-address &#39;10.1.1.2&#39;
+set service pppoe-server authentication radius-settings dae-server port &#39;3799&#39;
+set service pppoe-server authentication radius-settings dae-server secret &#39;secret123&#39;
+</pre></div>
+</div>
+<p>Example, from radius-server send command for disconnect client with username test</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>root@radius-server:~# echo &quot;User-Name=test&quot; | radclient -x 10.1.1.2:3799 disconnect secret123
+</pre></div>
+</div>
+<p>You can also use another attributes for identify client for disconnect, like Framed-IP-Address, Acct-Session-Id, etc.
+Result commands appears in log</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show log | match Disconnect*
+</pre></div>
+</div>
+<p>Example for changing rate-limit via RADIUS CoA</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>echo &quot;User-Name=test,Filter-Id=5000/4000&quot; | radclient 10.1.1.2:3799 coa secret123
+</pre></div>
+</div>
+<p>Filter-Id=5000/4000 (means 5000Kbit down-stream rate and 4000Kbit up-stream rate)
+If attribute Filter-Id redefined, replace it in radius coa request</p>
+</section>
+<section id="automatic-vlan-creation">
+<h3>Automatic VLAN creation<a class="headerlink" href="#automatic-vlan-creation" title="Permalink to this heading"></a></h3>
+<p>VLAN’s can be created by accel-ppp on the fly if via the use of the kernel module vlan_mon, which is monitoring incoming vlans and creates the necessary VLAN if required and allowed.
+VyOS supports the use of either VLAN ID’s or entire ranges, both values can be defined at the same time for an interface.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service pppoe-server interface eth3 vlan-id 100
+set service pppoe-server interface eth3 vlan-id 200
+set service pppoe-server interface eth3 vlan-range 500-1000
+set service pppoe-server interface eth3 vlan-range 2000-3000
+</pre></div>
+</div>
+<p>The pppoe-server will now create these VLANs if required and once the user session has been cancelled, and the VLAN is not necessary anymore, it will remove it again.</p>
+</section>
+</section>
+<section id="bandwidth-shaping">
+<h2>Bandwidth Shaping<a class="headerlink" href="#bandwidth-shaping" title="Permalink to this heading"></a></h2>
+<p>Bandwidth rate limits can be set for local users or RADIUS based attributes.</p>
+<section id="bandwidth-shaping-for-local-users">
+<h3>Bandwidth Shaping for local users<a class="headerlink" href="#bandwidth-shaping-for-local-users" title="Permalink to this heading"></a></h3>
+<p>The rate-limit is set in kbit/sec.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service pppoe-server access-concentrator &#39;ACN&#39;
+set service pppoe-server authentication local-users username foo password &#39;bar&#39;
+set service pppoe-server authentication local-users username foo rate-limit download &#39;20480&#39;
+set service pppoe-server authentication local-users username foo rate-limit upload &#39;10240&#39;
+set service pppoe-server authentication mode &#39;local&#39;
+set service pppoe-server client-ip-pool start &#39;10.1.1.100&#39;
+set service pppoe-server client-ip-pool stop &#39;10.1.1.111&#39;
+set service pppoe-server dns-servers server-1 &#39;10.100.100.1&#39;
+set service pppoe-server dns-servers server-2 &#39;10.100.200.1&#39;
+set service pppoe-server interface &#39;eth1&#39;
+set service pppoe-server local-ip &#39;10.1.1.2&#39;
+</pre></div>
+</div>
+<p>Once the user is connected, the user session is using the set limits and can be displayed via ‘show pppoe-server sessions’.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>show pppoe-server sessions
+ifname | username |     ip     |    calling-sid    | rate-limit  | state  |  uptime  | rx-bytes | tx-bytes
+-------+----------+------------+-------------------+-------------+--------+----------+----------+----------
+ppp0   | foo      | 10.1.1.100 | 08:00:27:ba:db:15 | 20480/10240 | active | 00:00:11 | 214 B    | 76 B
+</pre></div>
+</div>
+</section>
+<section id="radius-based-shaper-setup">
+<h3>RADIUS based shaper setup<a class="headerlink" href="#radius-based-shaper-setup" title="Permalink to this heading"></a></h3>
+<p>The current attribute ‘Filter-Id’ is being used as default and can be setup within RADIUS:</p>
+<p>Filter-Id=2000/3000 (means 2000Kbit down-stream rate and 3000Kbit up-stream rate)</p>
+<p>The command below enables it, assuming the RADIUS connection has been setup and is working.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service pppoe-server authentication radius-settings rate-limit enable
+</pre></div>
+</div>
+<p>Other attributes can be used, but they have to be in one of the dictionaries in /usr/share/accel-ppp/radius.</p>
+</section>
+</section>
+<section id="practical-configuration-examples">
+<h2>Practical Configuration Examples<a class="headerlink" href="#practical-configuration-examples" title="Permalink to this heading"></a></h2>
+<section id="dual-stack-provisioning-with-ipv6-pd-via-pppoe">
+<h3>Dual-stack provisioning with IPv6 PD via pppoe<a class="headerlink" href="#dual-stack-provisioning-with-ipv6-pd-via-pppoe" title="Permalink to this heading"></a></h3>
+<p>The example below covers a dual-stack configuration via pppoe-server.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set service pppoe-server authentication local-users username test password &#39;test&#39;
+set service pppoe-server authentication mode &#39;local&#39;
+set service pppoe-server client-ip-pool start &#39;192.168.0.1&#39;
+set service pppoe-server client-ip-pool stop &#39;192.168.0.10&#39;
+set service pppoe-server client-ipv6-pool delegate-prefix &#39;2001:db8:8003::1/48,56&#39;
+set service pppoe-server client-ipv6-pool prefix &#39;2001:db8:8002::1/48,64&#39;
+set service pppoe-server dns-servers server-1 &#39;8.8.8.8&#39;
+set service pppoe-server dnsv6-servers server-1 &#39;2001:4860:4860::8888&#39;
+set service pppoe-server interface &#39;eth2&#39;
+set service pppoe-server local-ip &#39;10.100.100.1&#39;
+</pre></div>
+</div>
+<p>The client, once successfully authenticated, will receive an IPv4 and an IPv6 /64 address, to terminate the pppoe endpoint on the client side and a /56 subnet for the clients internal use.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@pppoe-server:~$ sh pppoe-server sessions
+ ifname | username |     ip      |            ip6           |       ip6-dp        |    calling-sid    | rate-limit | state  |  uptime  | rx-bytes | tx-bytes
+--------+----------+-------------+--------------------------+---------------------+-------------------+------------+--------+----------+----------+----------
+ ppp0   | test     | 192.168.0.1 | 2001:db8:8002:0:200::/64 | 2001:db8:8003::1/56 | 08:00:27:12:42:eb |            | active | 00:00:49 | 875 B    | 2.1 KiB
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mdns.html" class="btn btn-neutral float-left" title="mDNS Repeater" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="snmp.html" class="btn btn-neutral float-right" title="SNMP" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

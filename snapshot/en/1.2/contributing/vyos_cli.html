@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The VyOS CLI &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Python Coding Guidelines" href="coding_guidelines.html" />
+    <link rel="prev" title="Development" href="development.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/contributing/vyos_cli.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contributing</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="issues-features.html">Issues and Feature requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html">Development</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">The VyOS CLI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#example-xml-file">Example XML File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-mode-command-definitions">Configuration mode command definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#command-syntax-guidelines">Command syntax guidelines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#help-string-guidelines">Help string guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mapping-old-node-def-style-to-new-xml-definitions">Mapping old node.def style to new XML definitions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="coding_guidelines.html">Python Coding Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upstream-packages.html">Upstream packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-vyos.html">Building VyOS</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contributing</a></li>
+      <li class="breadcrumb-item active">The VyOS CLI</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/contributing/vyos_cli.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-vyos-cli">
+<span id="vyos-cli"></span><h1>The VyOS CLI<a class="headerlink" href="#the-vyos-cli" title="Permalink to this heading"></a></h1>
+<p>The bash (or better vbash) completion in VyOS is defined in <em>templates</em>.
+Templates are text files (called <code class="docutils literal notranslate"><span class="pre">node.def</span></code>) stored in a directory tree. The
+directory names define the command names, and template files define the command
+behaviour. Before VyOS 1.2 (crux) this files were created by hand. After a
+complex redesign <a class="reference external" href="https://blog.vyos.io/vyos-development-digest-10">process</a> the new style template are automatically generated
+from a XML input file.</p>
+<p>XML interface definitions for VyOS come with a RelaxNG schema and are located
+in the <a class="reference external" href="https://github.com/vyos/vyos-1x/blob/current/schema/">vyos-1x</a> module. This schema is a slightly modified schema from <a class="reference external" href="https://github.com/vyos/vyconf/blob/master/data/schemata">VyConf</a>
+alias VyOS 2.0 So VyOS 1.2.x interface definitions will be reusable in Nextgen
+VyOS Versions with very minimal changes.</p>
+<p>The great thing about schemas is not only that people can know the complete
+grammar for certain, but also that it can be automatically verified. The
+<cite>scripts/build-command-templates</cite> script that converts the XML definitions to
+old style templates also verifies them against the schema, so a bad definition
+will cause the package build to fail. I do agree that the format is verbose, but
+there is no other format now that would allow this. Besides, a specialized XML
+editor can alleviate the issue with verbosity.</p>
+<section id="example-xml-file">
+<h2>Example XML File<a class="headerlink" href="#example-xml-file" title="Permalink to this heading"></a></h2>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot;?&gt;</span>
+<span class="cm">&lt;!-- Cron configuration --&gt;</span>
+<span class="nt">&lt;interfaceDefinition&gt;</span>
+<span class="w">  </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;system&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;children&gt;</span>
+<span class="w">      </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;task-scheduler&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;properties&gt;</span>
+<span class="w">          </span><span class="nt">&lt;help&gt;</span>Task<span class="w"> </span>scheduler<span class="w"> </span>settings<span class="nt">&lt;/help&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/properties&gt;</span>
+<span class="w">        </span><span class="nt">&lt;children&gt;</span>
+<span class="w">          </span><span class="nt">&lt;tagNode</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;task&quot;</span><span class="w"> </span><span class="na">owner=</span><span class="s">&quot;${vyos_conf_scripts_dir}/task_scheduler.py&quot;</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;properties&gt;</span>
+<span class="w">              </span><span class="nt">&lt;help&gt;</span>Scheduled<span class="w"> </span>task<span class="nt">&lt;/help&gt;</span>
+<span class="w">              </span><span class="nt">&lt;valueHelp&gt;</span>
+<span class="w">                </span><span class="nt">&lt;format&gt;</span><span class="ni">&amp;lt;</span>string<span class="ni">&amp;gt;</span><span class="nt">&lt;/format&gt;</span>
+<span class="w">                </span><span class="nt">&lt;description&gt;</span>Task<span class="w"> </span>name<span class="nt">&lt;/description&gt;</span>
+<span class="w">              </span><span class="nt">&lt;/valueHelp&gt;</span>
+<span class="w">              </span><span class="nt">&lt;priority&gt;</span>999<span class="nt">&lt;/priority&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/properties&gt;</span>
+<span class="w">            </span><span class="nt">&lt;children&gt;</span>
+<span class="w">              </span><span class="nt">&lt;leafNode</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;crontab-spec&quot;</span><span class="nt">&gt;</span>
+<span class="w">                </span><span class="nt">&lt;properties&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;help&gt;</span>UNIX<span class="w"> </span>crontab<span class="w"> </span>time<span class="w"> </span>specification<span class="w"> </span>string<span class="nt">&lt;/help&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/properties&gt;</span>
+<span class="w">              </span><span class="nt">&lt;/leafNode&gt;</span>
+<span class="w">              </span><span class="nt">&lt;leafNode</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;interval&quot;</span><span class="nt">&gt;</span>
+<span class="w">                </span><span class="nt">&lt;properties&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;help&gt;</span>Execution<span class="w"> </span>interval<span class="nt">&lt;/help&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;valueHelp&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;format&gt;</span><span class="ni">&amp;lt;</span>minutes<span class="ni">&amp;gt;</span><span class="nt">&lt;/format&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;description&gt;</span>Execution<span class="w"> </span>interval<span class="w"> </span>in<span class="w"> </span>minutes<span class="nt">&lt;/description&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;/valueHelp&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;valueHelp&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;format&gt;</span><span class="ni">&amp;lt;</span>minutes<span class="ni">&amp;gt;</span>m<span class="nt">&lt;/format&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;description&gt;</span>Execution<span class="w"> </span>interval<span class="w"> </span>in<span class="w"> </span>minutes<span class="nt">&lt;/description&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;/valueHelp&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;valueHelp&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;format&gt;</span><span class="ni">&amp;lt;</span>hours<span class="ni">&amp;gt;</span>h<span class="nt">&lt;/format&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;description&gt;</span>Execution<span class="w"> </span>interval<span class="w"> </span>in<span class="w"> </span>hours<span class="nt">&lt;/description&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;/valueHelp&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;valueHelp&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;format&gt;</span><span class="ni">&amp;lt;</span>days<span class="ni">&amp;gt;</span>d<span class="nt">&lt;/format&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;description&gt;</span>Execution<span class="w"> </span>interval<span class="w"> </span>in<span class="w"> </span>days<span class="nt">&lt;/description&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;/valueHelp&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;constraint&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;regex&gt;</span>[1-9]([0-9]*)([mhd]{0,1})<span class="nt">&lt;/regex&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;/constraint&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/properties&gt;</span>
+<span class="w">              </span><span class="nt">&lt;/leafNode&gt;</span>
+<span class="w">              </span><span class="nt">&lt;node</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;executable&quot;</span><span class="nt">&gt;</span>
+<span class="w">                </span><span class="nt">&lt;properties&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;help&gt;</span>Executable<span class="w"> </span>path<span class="w"> </span>and<span class="w"> </span>arguments<span class="nt">&lt;/help&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/properties&gt;</span>
+<span class="w">                </span><span class="nt">&lt;children&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;leafNode</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;path&quot;</span><span class="nt">&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;properties&gt;</span>
+<span class="w">                      </span><span class="nt">&lt;help&gt;</span>Path<span class="w"> </span>to<span class="w"> </span>executable<span class="nt">&lt;/help&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/properties&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;/leafNode&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;leafNode</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;arguments&quot;</span><span class="nt">&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;properties&gt;</span>
+<span class="w">                      </span><span class="nt">&lt;help&gt;</span>Arguments<span class="w"> </span>passed<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>executable<span class="nt">&lt;/help&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/properties&gt;</span>
+<span class="w">                  </span><span class="nt">&lt;/leafNode&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/children&gt;</span>
+<span class="w">              </span><span class="nt">&lt;/node&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/children&gt;</span>
+<span class="w">          </span><span class="nt">&lt;/tagNode&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/children&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/node&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/children&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/node&gt;</span>
+<span class="nt">&lt;/interfaceDefinition&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="configuration-mode-command-definitions">
+<h2>Configuration mode command definitions<a class="headerlink" href="#configuration-mode-command-definitions" title="Permalink to this heading"></a></h2>
+<p>Command definitions are purely declarative, and cannot contain any logic. All
+logic for generating config files for target applications, restarting services
+and so on is implemented in configuration scripts instead.</p>
+<section id="command-syntax-guidelines">
+<h3>Command syntax guidelines<a class="headerlink" href="#command-syntax-guidelines" title="Permalink to this heading"></a></h3>
+<section id="use-of-numbers">
+<h4>Use of numbers<a class="headerlink" href="#use-of-numbers" title="Permalink to this heading"></a></h4>
+<p>Use of numbers in command names <strong>should</strong> be avoided unless a number is a
+part of a protocol name or similar. Thus, <code class="docutils literal notranslate"><span class="pre">protocols</span> <span class="pre">ospfv3</span></code> is perfectly
+fine, but something like <code class="docutils literal notranslate"><span class="pre">server-1</span></code> is questionable at best.</p>
+</section>
+</section>
+<section id="help-string-guidelines">
+<h3>Help string guidelines<a class="headerlink" href="#help-string-guidelines" title="Permalink to this heading"></a></h3>
+<p>To ensure uniform look and feel, and improve readability, we should follow a
+set of guidelines consistently.</p>
+<section id="capitalization-and-punctuation">
+<h4>Capitalization and punctuation<a class="headerlink" href="#capitalization-and-punctuation" title="Permalink to this heading"></a></h4>
+<p>The first word of every help string <strong>must</strong> be capitalized. There <strong>must not</strong>
+be a period at the end of help strings.</p>
+<p>Rationale: this seems to be the unwritten standard in network device CLIs, and
+a good aesthetic compromise.</p>
+<p>Examples:</p>
+<ul class="simple">
+<li><p>Good: “Frobnication algorithm”</p></li>
+<li><p>Bad: “frobnication algorithm”</p></li>
+<li><p>Bad: “Frobnication algorithm.”</p></li>
+<li><p>Horrible: “frobnication algorithm.”</p></li>
+</ul>
+</section>
+<section id="use-of-abbreviations-and-acronyms">
+<h4>Use of abbreviations and acronyms<a class="headerlink" href="#use-of-abbreviations-and-acronyms" title="Permalink to this heading"></a></h4>
+<p>Abbreviations and acronyms <strong>must</strong> be capitalized.</p>
+<p>Examples:</p>
+<ul class="simple">
+<li><p>Good: “TCP connection timeout”</p></li>
+<li><p>Bad: “tcp connection timeout”</p></li>
+<li><p>Horrible: “Tcp connectin timeout”</p></li>
+</ul>
+<p>Acronyms also <strong>must</strong> be capitalized to visually distinguish them from normal
+words:</p>
+<p>Examples:</p>
+<ul class="simple">
+<li><p>Good: RADIUS (as in remote authentication for dial-in user services)</p></li>
+<li><p>Bad: radius (unless it’s about the distance between a center of a circle and
+any of its points)</p></li>
+</ul>
+<p>Some abbreviations are traditionally written in mixed case. Generally, if it
+contains words “over” or “version”, the letter <strong>should</strong> be lowercase. If
+there’s an accepted spelling (especially if defined by an RFC or another
+standard), it <strong>must</strong> be followed.</p>
+<p>Examples:</p>
+<ul class="simple">
+<li><p>Good: PPPoE, IPsec</p></li>
+<li><p>Bad: PPPOE, IPSEC</p></li>
+<li><p>Bad: pppoe, ipsec</p></li>
+</ul>
+</section>
+<section id="use-of-verbs">
+<h4>Use of verbs<a class="headerlink" href="#use-of-verbs" title="Permalink to this heading"></a></h4>
+<p>Verbs <strong>should</strong> be avoided. If a verb can be omitted, omit it.</p>
+<p>Examples:</p>
+<ul class="simple">
+<li><p>Good: “TCP connection timeout”</p></li>
+<li><p>Bad: “Set TCP connection timeout”</p></li>
+</ul>
+<p>If a verb is essential, keep it. For example, in the help text of <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">system</span>
+<span class="pre">ipv6</span> <span class="pre">disable-forwarding</span></code>, “Disable IPv6 forwarding on all interfaces” is a
+perfectly justified wording.</p>
+</section>
+<section id="prefer-infinitives">
+<h4>Prefer infinitives<a class="headerlink" href="#prefer-infinitives" title="Permalink to this heading"></a></h4>
+<p>Verbs, when they are necessary, <strong>should</strong> be in their infinitive form.</p>
+<p>Examples:</p>
+<ul class="simple">
+<li><p>Good: “Disable IPv6 forwarding”</p></li>
+<li><p>Bad: “Disables IPv6 forwarding”</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="mapping-old-node-def-style-to-new-xml-definitions">
+<h2>Mapping old node.def style to new XML definitions<a class="headerlink" href="#mapping-old-node-def-style-to-new-xml-definitions" title="Permalink to this heading"></a></h2>
+<table class="colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Old concept/syntax</p></th>
+<th class="head"><p>New syntax</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>mynode/node.def</p></td>
+<td><p>&lt;node name=”mynode”&gt; &lt;/node&gt;</p></td>
+<td><p>Leaf nodes (nodes with values) use &lt;leafNode&gt; tag instead</p></td>
+</tr>
+<tr class="row-odd"><td><p>mynode/node.tag , tag:</p></td>
+<td><p>&lt;tagNode name=”mynode&gt; &lt;/node&gt;</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>help: My node</p></td>
+<td><p>&lt;properties&gt; &lt;help&gt;My node&lt;/help&gt;</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>val_help: &lt;format&gt;; some string</p></td>
+<td><p>&lt;properties&gt; &lt;valueHelp&gt; &lt;format&gt; format &lt;/format&gt; &lt;description&gt; some
+string &lt;/description&gt;</p></td>
+<td><p>Do not add angle brackets around the format, they will be inserted
+automatically</p></td>
+</tr>
+<tr class="row-even"><td><p>syntax:expression: pattern</p></td>
+<td><p>&lt;properties&gt; &lt;constraint&gt; &lt;regex&gt; …</p></td>
+<td><p>&lt;constraintErrorMessage&gt; will be displayed on failure</p></td>
+</tr>
+<tr class="row-odd"><td><p>syntax:expression: $VAR(&#64;) in “foo”, “bar”, “baz”</p></td>
+<td><p>None</p></td>
+<td><p>Use regex</p></td>
+</tr>
+<tr class="row-even"><td><p>syntax:expression: exec …</p></td>
+<td><p>&lt;properties&gt; &lt;constraint&gt; &lt;validator&gt; &lt;name =”foo” argument=”bar”&gt;</p></td>
+<td><p>“${vyos_libexecdir}/validators/foo bar $VAR(&#64;)” will be executed,
+&lt;constraintErrorMessage&gt; will be displayed on failure</p></td>
+</tr>
+<tr class="row-odd"><td><p>syntax:expression: (arithmetic expression)</p></td>
+<td><p>None</p></td>
+<td><p>External arithmetic validator may be added if there’s demand, complex
+validation is better left to commit-time scripts</p></td>
+</tr>
+<tr class="row-even"><td><p>priority: 999</p></td>
+<td><p>&lt;properties&gt; &lt;priority&gt;999&lt;/priority&gt;</p></td>
+<td><p>Please leave a comment explaining why the priority was chosen (e.g. “after
+interfaces are configured”)</p></td>
+</tr>
+<tr class="row-odd"><td><p>multi:</p></td>
+<td><p>&lt;properties&gt; &lt;multi/&gt;</p></td>
+<td><p>Only applicable to leaf nodes</p></td>
+</tr>
+<tr class="row-even"><td><p>allowed: echo foo bar</p></td>
+<td><p>&lt;properties&gt; &lt;completionHelp&gt; &lt;list&gt; foo bar &lt;/list&gt;</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>allowed: cli-shell-api listNodes vpn ipsec esp-group</p></td>
+<td><p>&lt;properties&gt; &lt;completionHelp&gt; &lt;path&gt; vpn ipsec esp-group &lt;/path&gt; …</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>allowed: /path/to/script</p></td>
+<td><p>&lt;properties&gt; &lt;completionHelp&gt; &lt;script&gt; /path/to/script &lt;/script&gt; …</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>default:</p></td>
+<td><p>None</p></td>
+<td><p>Move default values to scripts</p></td>
+</tr>
+<tr class="row-even"><td><p>commit:expression:</p></td>
+<td><p>None</p></td>
+<td><p>All commit time checks should be in the verify() function of the script</p></td>
+</tr>
+<tr class="row-odd"><td><p>begin:/create:/delete:</p></td>
+<td><p>None</p></td>
+<td><p>All logic should be in the scripts</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="development.html" class="btn btn-neutral float-left" title="Development" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="coding_guidelines.html" class="btn btn-neutral float-right" title="Python Coding Guidelines" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

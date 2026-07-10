@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Running on Libvirt Qemu/KVM &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="Proxmox" href="proxmox.html" />
+    <link rel="prev" title="Running VyOS in Virtual Environments" href="index.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/installation/virtual/libvirt.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Installation and Image Management</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Running VyOS in Virtual Environments</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Running on Libvirt Qemu/KVM</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#cli">CLI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#virt-manager">Virt-manager</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="proxmox.html">Proxmox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vmware.html">Running on VMware ESXi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gns3.html">Running on GNS3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eve-ng.html">EVE-NG</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../cloud/index.html">Running VyOS in Cloud Environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vyos-on-baremetal.html">Running on Bare Metal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../update.html">Update VyOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../image.html">Image Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../migrate-from-vyatta.html">Migrate from Vyatta Core</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Installation and Image Management</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Running VyOS in Virtual Environments</a></li>
+      <li class="breadcrumb-item active">Running on Libvirt Qemu/KVM</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/installation/virtual/libvirt.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="running-on-libvirt-qemu-kvm">
+<span id="libvirt"></span><h1>Running on Libvirt Qemu/KVM<a class="headerlink" href="#running-on-libvirt-qemu-kvm" title="Link to this heading"></a></h1>
+<p>Libvirt is an open-source API, daemon and management tool for managing platform
+virtualization. There are several ways to deploy VyOS on libvirt kvm.
+Use Virt-manager and native CLI. In an example we will be use use 4 gigabytes
+of memory, 2 cores CPU and default network virbr0.</p>
+<section id="cli">
+<h2>CLI<a class="headerlink" href="#cli" title="Link to this heading"></a></h2>
+<section id="deploy-from-iso">
+<h3>Deploy from ISO<a class="headerlink" href="#deploy-from-iso" title="Link to this heading"></a></h3>
+<p>Create VM name <code class="docutils literal notranslate"><span class="pre">vyos_r1</span></code>. You must specify the path to the <code class="docutils literal notranslate"><span class="pre">ISO</span></code> image,
+the disk <code class="docutils literal notranslate"><span class="pre">qcow2</span></code> will be created automatically. The <code class="docutils literal notranslate"><span class="pre">default</span></code> network is
+the virtual network (type Virtio) created by the hypervisor with NAT.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ virt-install -n vyos_r1 \
+  --ram 4096 \
+  --vcpus 2 \
+  --cdrom /var/lib/libvirt/images/vyos.iso \
+  --os-variant debian10 \
+  --network network=default \
+  --graphics vnc \
+  --hvm \
+  --virt-type kvm \
+  --disk path=/var/lib/libvirt/images/vyos_r1.qcow2,bus=virtio,size=8 \
+  --noautoconsole
+</pre></div>
+</div>
+<p>Connect to VM  with command <code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">console</span> <span class="pre">vyos_r1</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ virsh console vyos_r1
+
+Connected to domain vyos_r1
+Escape character is ^]
+
+vyos login: vyos
+Password:
+
+vyos@vyos:~$ install image
+</pre></div>
+</div>
+<p>After installation - exit from the console using the key combination
+<code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">]</span></code> and reboot the system.</p>
+</section>
+<section id="deploy-from-qcow2">
+<h3>Deploy from qcow2<a class="headerlink" href="#deploy-from-qcow2" title="Link to this heading"></a></h3>
+<p>The convenience of using <abbr title="Kernel-based Virtual Machine">KVM</abbr>
+images is that they don’t need to be installed.
+Download predefined VyOS.qcow2 image for <code class="docutils literal notranslate"><span class="pre">KVM</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>curl --url link_to_vyos_kvm.qcow2 --output /var/lib/libvirt/images/vyos_kvm.qcow2
+</pre></div>
+</div>
+<p>Create VM with <code class="docutils literal notranslate"><span class="pre">import</span></code> qcow2 disk option.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ virt-install -n vyos_r2 \
+   --ram 4096 \
+   --vcpus 2 \
+   --os-variant debian10 \
+   --network network=default \
+   --graphics vnc \
+   --hvm \
+   --virt-type kvm \
+   --disk path=/var/lib/libvirt/images/vyos_kvm.qcow2,bus=virtio \
+   --import \
+   --noautoconsole
+</pre></div>
+</div>
+<p>Connect to VM  with command <code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">console</span> <span class="pre">vyos_r2</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ virsh console vyos_r2
+
+Connected to domain vyos_r2
+Escape character is ^]
+
+vyos login: vyos
+Password:
+
+vyos@vyos:~$
+</pre></div>
+</div>
+<p>If your can not go to this screen</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos login: vyos
+Password:
+</pre></div>
+</div>
+<p>Stayed in this stage. This is because the KVM console is chosen as the default boot option.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Connected to domain vyos_r2
+Escape character is ^]
+</pre></div>
+</div>
+<p>Open a secondary/parallel session and use this command to reboot the VM:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ virsh reboot vyos_r2
+</pre></div>
+</div>
+<p>Then go to the first session where you opened the console.
+Select <code class="docutils literal notranslate"><span class="pre">VyOS</span> <span class="pre">1.3.x</span> <span class="pre">for</span> <span class="pre">QEMU</span> <span class="pre">(Serial</span> <span class="pre">console)</span></code> and press <code class="docutils literal notranslate"><span class="pre">Enter</span></code></p>
+<p>The system is fully operational.</p>
+</section>
+</section>
+<section id="virt-manager">
+<h2>Virt-manager<a class="headerlink" href="#virt-manager" title="Link to this heading"></a></h2>
+<p>The virt-manager application is a desktop user interface for managing virtual
+machines through libvirt. On the linux open
+<abbr title="Virtual Machine Manager">VMM</abbr>.</p>
+<section id="id1">
+<h3>Deploy from ISO<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Open <abbr title="Virtual Machine Manager">VMM</abbr> and Create a new
+<abbr title="Virtual Machine">VM</abbr></p></li>
+<li><p>Choose <code class="docutils literal notranslate"><span class="pre">Local</span> <span class="pre">install</span> <span class="pre">media</span></code> (ISO)</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-01.png" src="../../_images/virt-libvirt-01.png" />
+</figure>
+<ol class="arabic simple" start="3">
+<li><p>Choose path to iso vyos.iso. Operating System can be any Debian based.</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-02.png" src="../../_images/virt-libvirt-02.png" />
+</figure>
+<ol class="arabic simple" start="4">
+<li><p>Choose Memory and CPU</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-03.png" src="../../_images/virt-libvirt-03.png" />
+</figure>
+<ol class="arabic simple" start="5">
+<li><p>Disk size</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-04.png" src="../../_images/virt-libvirt-04.png" />
+</figure>
+<ol class="arabic simple" start="6">
+<li><p>Name of VM and network selection</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-05.png" src="../../_images/virt-libvirt-05.png" />
+</figure>
+<ol class="arabic simple" start="7">
+<li><p>Then you will be taken to the console.</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-06.png" src="../../_images/virt-libvirt-06.png" />
+</figure>
+</section>
+<section id="id2">
+<h3>Deploy from qcow2<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>Download predefined VyOS.qcow2 image for <code class="docutils literal notranslate"><span class="pre">KVM</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>curl --url link_to_vyos_kvm.qcow2 --output /var/lib/libvirt/images/vyos_kvm.qcow2
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Open <abbr title="Virtual Machine Manager">VMM</abbr> and Create a new
+<abbr title="Virtual Machine">VM</abbr></p></li>
+<li><p>Choose <code class="docutils literal notranslate"><span class="pre">Import</span> <span class="pre">existing</span> <span class="pre">disk</span></code> image</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-qc-01.png" src="../../_images/virt-libvirt-qc-01.png" />
+</figure>
+<ol class="arabic simple" start="3">
+<li><p>Choose the path to the image <code class="docutils literal notranslate"><span class="pre">vyos_kvm.qcow2</span></code> that was previously
+downloaded . Operation System can be any Debian based.</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-qc-02.png" src="../../_images/virt-libvirt-qc-02.png" />
+</figure>
+<ol class="arabic simple" start="4">
+<li><p>Choose Memory and CPU</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-03.png" src="../../_images/virt-libvirt-03.png" />
+</figure>
+<ol class="arabic simple" start="5">
+<li><p>Name of VM and network selection</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-05.png" src="../../_images/virt-libvirt-05.png" />
+</figure>
+<ol class="arabic simple" start="6">
+<li><p>Then you will be taken to the console.</p></li>
+</ol>
+<figure class="align-default">
+<img alt="../../_images/virt-libvirt-qc-03.png" src="../../_images/virt-libvirt-qc-03.png" />
+</figure>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Running VyOS in Virtual Environments" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="proxmox.html" class="btn btn-neutral float-right" title="Proxmox" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

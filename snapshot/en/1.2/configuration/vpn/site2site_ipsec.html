@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site-to-Site &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="GRE/IPsec" href="ipsec.html" />
+    <link rel="prev" title="L2TP over IPsec" href="l2tp.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/vpn/site2site_ipsec.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">VPN</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="l2tp.html">L2TP over IPsec</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Site-to-Site</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#examples">Examples:</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ipsec.html">GRE/IPsec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dmvpn.html">DMVPN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pptp.html">PPTP-Server</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">VPN</a></li>
+      <li class="breadcrumb-item active">Site-to-Site</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/vpn/site2site_ipsec.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="site-to-site">
+<span id="size2site-ipsec"></span><h1>Site-to-Site<a class="headerlink" href="#site-to-site" title="Permalink to this heading"></a></h1>
+<p>Site-to-site mode provides a way to add remote peers, which could be configured
+to exchange encrypted information between them and VyOS itself or connected
+/routed networks.</p>
+<p>To configure site-to-site connection you need to add peers with the <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">vpn</span>
+<span class="pre">ipsec</span> <span class="pre">site-to-site</span></code> command.</p>
+<p>You can identify a remote peer with:</p>
+<ul class="simple">
+<li><p>IPv4 or IPv6 address. This mode is easiest for configuration and mostly used
+when a peer has a public static IP address;</p></li>
+<li><p>Hostname. This mode is similar to IP address, only you define DNS name instead
+of an IP. Could be used when a peer has a public IP address and DNS name, but
+an IP address could be changed from time to time;</p></li>
+<li><p>Remote ID of the peer. In this mode, there is no predefined remote address nor
+DNS name of the peer. This mode is useful when a peer doesn’t have a publicly
+available IP address (NAT between it and VyOS), or IP address could be
+changed.</p></li>
+</ul>
+<p>Each site-to-site peer has the next options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">authentication</span></code> - configure authentication between VyOS and a remote peer.
+Suboptions:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> - ID for the local VyOS router. If defined, during the authentication
+it will be send to remote peer;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mode</span></code> - mode for authentication between VyOS and remote peer:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pre-shared-secret</span></code> - use predefined shared secret phrase, must be the
+same for local and remote side;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rsa</span></code> - use simple shared RSA key. The key must be defined in the <code class="docutils literal notranslate"><span class="pre">set</span>
+<span class="pre">vpn</span> <span class="pre">rsa-keys</span></code> section;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509</span></code> - use certificates infrastructure for authentication.</p></li>
+</ul>
+</div></blockquote>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pre-shared-secret</span></code> - predefined shared secret. Used if configured <code class="docutils literal notranslate"><span class="pre">mode</span>
+<span class="pre">pre-shared-secret</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remote-id</span></code> - define an ID for remote peer, instead of using peer name or
+address. Useful in case if the remote peer is behind NAT or if <code class="docutils literal notranslate"><span class="pre">mode</span> <span class="pre">x509</span></code>
+is used;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rsa-key-name</span></code> - shared RSA key for authentication. The key must be defined
+in the <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">vpn</span> <span class="pre">rsa-keys</span></code> section;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use-x509-id</span></code> - use local ID from x509 certificate. Cannot be used when
+<code class="docutils literal notranslate"><span class="pre">id</span></code> is defined;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x509</span></code> - options for x509 authentication mode:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ca-cert-file</span></code> - CA certificate file. Using for authenticating remote
+peer;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cert-file</span></code> - certificate file, which will be used for authenticating
+local router on remote peer;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crl-file</span></code> - file with the Certificate Revocation List. Using to check if
+a certificate for the remote peer is valid or revoked;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> - a private key, which will be used for authenticating local router
+on remote peer:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code> - path to the key file;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">password</span></code> - passphrase private key, if needed.</p></li>
+</ul>
+</div></blockquote>
+</div></blockquote>
+</div></blockquote>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">connection-type</span></code> - how to handle this connection process. Possible
+variants:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">initiate</span></code> - do initial connection to remote peer immediately after
+configuring and after boot. In this mode the connection will not be
+restarted in case of disconnection, therefore should be used only together
+with DPD or another session tracking methods;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">respond</span></code> - do not try to initiate a connection to a remote peer. In this
+mode, the IPSec session will be established only after initiation from a
+remote peer. Could be useful when there is no direct connectivity to the
+peer due to firewall or NAT in the middle of the local and remote side.</p></li>
+</ul>
+</div></blockquote>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">default-esp-group</span></code> - ESP group to use by default for traffic encryption.
+Might be overwritten by individual settings for tunnel or VTI interface
+binding;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code> - description for this peer;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dhcp-interface</span></code> - use an IP address, received from DHCP for IPSec
+connection with this peer, instead of <code class="docutils literal notranslate"><span class="pre">local-address</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">force-encapsulation</span></code> - force encapsulation of ESP into UDP datagrams.
+Useful in case if between local and remote side is firewall or NAT, which
+not allows passing plain ESP packets between them;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ike-group</span></code> - IKE group to use for key exchanges;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ikev2-reauth</span></code> - reauthenticate remote peer during the rekeying process.
+Can be used only with IKEv2:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">yes</span></code> - create a new IKE_SA from the scratch and try to recreate all
+IPsec SAs;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">no</span></code> - rekey without uninstalling the IPsec SAs;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inherit</span></code> - use default behavior for the used IKE group.</p></li>
+</ul>
+</div></blockquote>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">local-address</span></code> - local IP address for IPSec connection with this peer. If
+defined <code class="docutils literal notranslate"><span class="pre">any</span></code>, then an IP address which configured on interface with default
+route will be used;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tunnel</span></code> - define criteria for traffic to be matched for encrypting and
+send it to a peer:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">disable</span></code> - disable this tunnel;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">esp-group</span></code> - define ESP group for encrypt traffic, defined by this tunnel;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">local</span></code> - define a local source for match traffic, which should be
+encrypted and send to this peer:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">port</span></code> - define port. Have effect only when used together with <code class="docutils literal notranslate"><span class="pre">prefix</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prefix</span></code> - IP network at local side.</p></li>
+</ul>
+</div></blockquote>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">protocol</span></code> - define the protocol for match traffic, which should be
+encrypted and send to this peer;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remote</span></code> - define the remote destination for match traffic, which should
+be encrypted and send to this peer:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">port</span></code> - define port. Have effect only when used together with <code class="docutils literal notranslate"><span class="pre">prefix</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prefix</span></code> - IP network at remote side.</p></li>
+</ul>
+</div></blockquote>
+</div></blockquote>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vti</span></code> - use a VTI interface for traffic encryption. Any traffic, which will
+be send to VTI interface will be encrypted and send to this peer. Using VTI
+makes IPSec configuration much flexible and easier in complex situation, and
+allows to dynamically add/delete remote networks, reachable via a peer, as in
+this mode router don’t need to create additional SA/policy for each remote
+network:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bind</span></code> - select a VTI interface to bind to this peer;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">esp-group</span></code> - define ESP group for encrypt traffic, passed this VTI
+interface.</p></li>
+</ul>
+</div></blockquote>
+<section id="examples">
+<h2>Examples:<a class="headerlink" href="#examples" title="Permalink to this heading"></a></h2>
+<section id="ikev1">
+<h3>IKEv1<a class="headerlink" href="#ikev1" title="Permalink to this heading"></a></h3>
+<p>Example:</p>
+<ul class="simple">
+<li><p>WAN interface on <cite>eth1</cite></p></li>
+<li><p>left subnet: <cite>192.168.0.0/24</cite> site1, server side (i.e. locality, actually
+there is no client or server roles)</p></li>
+<li><p>left local_ip: <cite>198.51.100.3</cite> # server side WAN IP</p></li>
+<li><p>right subnet: <cite>10.0.0.0/24</cite> site2,remote office side</p></li>
+<li><p>right local_ip: <cite>203.0.113.2</cite> # remote office side WAN IP</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># server config
+set vpn ipsec esp-group office-srv-esp compression &#39;disable&#39;
+set vpn ipsec esp-group office-srv-esp lifetime &#39;1800&#39;
+set vpn ipsec esp-group office-srv-esp mode &#39;tunnel&#39;
+set vpn ipsec esp-group office-srv-esp pfs &#39;enable&#39;
+set vpn ipsec esp-group office-srv-esp proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group office-srv-esp proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ike-group office-srv-ike ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group office-srv-ike key-exchange &#39;ikev1&#39;
+set vpn ipsec ike-group office-srv-ike lifetime &#39;3600&#39;
+set vpn ipsec ike-group office-srv-ike proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group office-srv-ike proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth1&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 authentication pre-shared-secret &#39;SomePreSharedKey&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 ike-group &#39;office-srv-ike&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 local-address &#39;198.51.100.3&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 tunnel 0 allow-nat-networks &#39;disable&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 tunnel 0 allow-public-networks &#39;disable&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 tunnel 0 esp-group &#39;office-srv-esp&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 tunnel 0 local prefix &#39;192.168.0.0/24&#39;
+set vpn ipsec site-to-site peer 203.0.113.2 tunnel 0 remote prefix &#39;10.0.0.0/21&#39;
+
+# remote office config
+set vpn ipsec esp-group office-srv-esp compression &#39;disable&#39;
+set vpn ipsec esp-group office-srv-esp lifetime &#39;1800&#39;
+set vpn ipsec esp-group office-srv-esp mode &#39;tunnel&#39;
+set vpn ipsec esp-group office-srv-esp pfs &#39;enable&#39;
+set vpn ipsec esp-group office-srv-esp proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group office-srv-esp proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ike-group office-srv-ike ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group office-srv-ike key-exchange &#39;ikev1&#39;
+set vpn ipsec ike-group office-srv-ike lifetime &#39;3600&#39;
+set vpn ipsec ike-group office-srv-ike proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group office-srv-ike proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth1&#39;
+set vpn ipsec site-to-site peer 198.51.100.3 authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec site-to-site peer 198.51.100.3 authentication pre-shared-secret &#39;SomePreSharedKey&#39;
+set vpn ipsec site-to-site peer 198.51.100.3 ike-group &#39;office-srv-ike&#39;
+set vpn ipsec site-to-site peer 198.51.100.3 local-address &#39;203.0.113.2&#39;
+set vpn ipsec site-to-site peer 198.51.100.3 tunnel 0 allow-nat-networks &#39;disable&#39;
+set vpn ipsec site-to-site peer 198.51.100.3 tunnel 0 allow-public-networks &#39;disable&#39;
+set vpn ipsec site-to-site peer 198.51.100.3 tunnel 0 esp-group &#39;office-srv-esp&#39;
+set vpn ipsec site-to-site peer 198.51.100.3 tunnel 0 local prefix &#39;10.0.0.0/21&#39;
+set vpn ipsec site-to-site peer 198.51.100.3 tunnel 0 remote prefix &#39;192.168.0.0/24&#39;
+</pre></div>
+</div>
+<p>Show status of new setup:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@srv-gw0:~$ show vpn ike sa
+Peer ID / IP                            Local ID / IP
+------------                            -------------
+203.0.113.2                                 198.51.100.3
+   State  Encrypt  Hash    D-H Grp  NAT-T  A-Time  L-Time
+   -----  -------  ----    -------  -----  ------  ------
+   up     aes256   sha1    5        no     734     3600
+
+vyos@srv-gw0:~$ show vpn ipsec sa
+Peer ID / IP                            Local ID / IP
+------------                            -------------
+203.0.113.2                                 198.51.100.3
+   Tunnel  State  Bytes Out/In   Encrypt  Hash    NAT-T  A-Time  L-Time  Proto
+   ------  -----  -------------  -------  ----    -----  ------  ------  -----
+   0       up     7.5M/230.6K    aes256   sha1    no     567     1800    all
+</pre></div>
+</div>
+<p>If there is SNAT rules on eth1, need to add exclude rule</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># server side
+set nat source rule 10 destination address &#39;10.0.0.0/24&#39;
+set nat source rule 10 &#39;exclude&#39;
+set nat source rule 10 outbound-interface &#39;eth1&#39;
+set nat source rule 10 source address &#39;192.168.0.0/24&#39;
+
+# remote office side
+set nat source rule 10 destination address &#39;192.168.0.0/24&#39;
+set nat source rule 10 &#39;exclude&#39;
+set nat source rule 10 outbound-interface &#39;eth1&#39;
+set nat source rule 10 source address &#39;10.0.0.0/24&#39;
+</pre></div>
+</div>
+<p>To allow traffic to pass through to clients, you need to add the following
+rules. (if you used the default configuration at the top of this page)</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># server side
+set firewall name OUTSIDE-LOCAL rule 32 action &#39;accept&#39;
+set firewall name OUTSIDE-LOCAL rule 32 source address &#39;10.0.0.0/24&#39;
+
+# remote office side
+set firewall name OUTSIDE-LOCAL rule 32 action &#39;accept&#39;
+set firewall name OUTSIDE-LOCAL rule 32 source address &#39;192.168.0.0/24&#39;
+</pre></div>
+</div>
+</section>
+<section id="ikev2">
+<h3>IKEv2<a class="headerlink" href="#ikev2" title="Permalink to this heading"></a></h3>
+<p>Example:</p>
+<ul class="simple">
+<li><p>left local_ip: 192.168.0.10 # VPN Gateway, behind NAT device</p></li>
+<li><p>left public_ip:172.18.201.10</p></li>
+<li><p>right local_ip: 172.18.202.10 # right side WAN IP</p></li>
+</ul>
+<p>Imagine the following topology</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../_images/vpn_s2s_ikev2_c.png"><img alt="IPSec IKEv2 site2site VPN" src="../../_images/vpn_s2s_ikev2_c.png" style="width: 536.0px; height: 397.5px;" /></a>
+<figcaption>
+<p><span class="caption-text">IPSec IKEv2 site2site VPN (source ./draw.io/vpn_s2s_ikev2.drawio)</span><a class="headerlink" href="#id1" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Don’t get confused about the used /31 tunnel subnet. <a class="reference external" href="https://tools.ietf.org/html/rfc3021">RFC3031</a> gives
+you additional information for using /31 subnets on point-to-point links.</p>
+</div>
+<p><strong>left</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces vti vti10 address &#39;10.0.0.2/31&#39;
+
+set vpn ipsec esp-group ESP_DEFAULT compression &#39;disable&#39;
+set vpn ipsec esp-group ESP_DEFAULT lifetime &#39;3600&#39;
+set vpn ipsec esp-group ESP_DEFAULT mode &#39;tunnel&#39;
+set vpn ipsec esp-group ESP_DEFAULT pfs &#39;dh-group19&#39;
+set vpn ipsec esp-group ESP_DEFAULT proposal 10 encryption &#39;aes256gcm128&#39;
+set vpn ipsec esp-group ESP_DEFAULT proposal 10 hash &#39;sha256&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT key-exchange &#39;ikev2&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT lifetime &#39;10800&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT mobike &#39;disable&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT proposal 10 dh-group &#39;19&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT proposal 10 encryption &#39;aes256gcm128&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT proposal 10 hash &#39;sha256&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth0.201&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 authentication id &#39;172.18.201.10&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 authentication pre-shared-secret &#39;secretkey&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 authentication remote-id &#39;172.18.202.10&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 connection-type &#39;respond&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 ike-group &#39;IKEv2_DEFAULT&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 ikev2-reauth &#39;inherit&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 local-address &#39;192.168.0.10&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 vti bind &#39;vti10&#39;
+set vpn ipsec site-to-site peer 172.18.202.10 vti esp-group &#39;ESP_DEFAULT&#39;
+</pre></div>
+</div>
+<p><strong>right</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces vti vti10 address &#39;10.0.0.3/31&#39;
+
+set vpn ipsec esp-group ESP_DEFAULT compression &#39;disable&#39;
+set vpn ipsec esp-group ESP_DEFAULT lifetime &#39;3600&#39;
+set vpn ipsec esp-group ESP_DEFAULT mode &#39;tunnel&#39;
+set vpn ipsec esp-group ESP_DEFAULT pfs &#39;dh-group19&#39;
+set vpn ipsec esp-group ESP_DEFAULT proposal 10 encryption &#39;aes256gcm128&#39;
+set vpn ipsec esp-group ESP_DEFAULT proposal 10 hash &#39;sha256&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT dead-peer-detection action &#39;restart&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT dead-peer-detection interval &#39;30&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT dead-peer-detection timeout &#39;120&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT key-exchange &#39;ikev2&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT lifetime &#39;10800&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT mobike &#39;disable&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT proposal 10 dh-group &#39;19&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT proposal 10 encryption &#39;aes256gcm128&#39;
+set vpn ipsec ike-group IKEv2_DEFAULT proposal 10 hash &#39;sha256&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth0.202&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 authentication id &#39;172.18.202.10&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 authentication pre-shared-secret &#39;secretkey&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 authentication remote-id &#39;172.18.201.10&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 connection-type &#39;initiate&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 ike-group &#39;IKEv2_DEFAULT&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 ikev2-reauth &#39;inherit&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 local-address &#39;172.18.202.10&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 vti bind &#39;vti10&#39;
+set vpn ipsec site-to-site peer 172.18.201.10 vti esp-group &#39;ESP_DEFAULT&#39;
+</pre></div>
+</div>
+<p>Key Parameters:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">authentication</span> <span class="pre">id/remote-id</span></code> - IKE identification is used for validation
+of VPN peer devices during IKE negotiation. If you do not configure local/
+remote-identity, the device uses the IPv4 or IPv6 address that corresponds
+to the local/remote peer by default.
+In certain network setups (like ipsec interface with dynamic address, or
+behind the NAT ), the IKE ID received from the peer does not match the IKE
+gateway configured on the device. This can lead to a Phase 1 validation
+failure.
+So, make sure to configure the local/remote id explicitly and ensure that the
+IKE ID is the same as the remote-identity configured on the peer device.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">disable-route-autoinstall</span></code> - This option when configured disables the
+routes installed in the default table 220 for site-to-site ipsec.
+It is mostly used with VTI configuration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dead-peer-detection</span> <span class="pre">action</span> <span class="pre">=</span> <span class="pre">clear</span> <span class="pre">|</span> <span class="pre">hold</span> <span class="pre">|</span> <span class="pre">restart</span></code> - R_U_THERE
+notification messages(IKEv1) or empty INFORMATIONAL messages (IKEv2)
+are periodically sent in order to check the liveliness of theIPsec peer. The
+values clear, hold, and restart all activate DPD and determine the action to
+perform on a timeout.
+With <code class="docutils literal notranslate"><span class="pre">clear</span></code> the connection is closed with no further actions taken.
+<code class="docutils literal notranslate"><span class="pre">hold</span></code> installs a trap policy, which will catch matching traffic and tries
+to re-negotiate the connection on demand.
+<code class="docutils literal notranslate"><span class="pre">restart</span></code> will immediately trigger an attempt to re-negotiate the
+connection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">close-action</span> <span class="pre">=</span> <span class="pre">none</span> <span class="pre">|</span> <span class="pre">clear</span> <span class="pre">|</span> <span class="pre">hold</span> <span class="pre">|</span> <span class="pre">restart</span></code> - defines the action to take
+if the remote peer unexpectedly closes a CHILD_SA (see above for meaning of
+values). A closeaction should not be used if the peer uses reauthentication or
+uniqueids.</p>
+<p>For a responder, close-action or dead-peer-detection must not be enabled.
+For an initiator DPD with <cite>restart</cite> action, and <cite>close-action ‘restart’</cite>
+is recommended in IKE profile.</p>
+</li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="l2tp.html" class="btn btn-neutral float-left" title="L2TP over IPsec" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ipsec.html" class="btn btn-neutral float-right" title="GRE/IPsec" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

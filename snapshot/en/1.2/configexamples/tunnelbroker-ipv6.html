@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyOS Tunnelbroker.net IPv6 &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="WAN Load Balancer examples" href="wan-load-balancing.html" />
+    <link rel="prev" title="Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)" href="azure-vpn-dual-bgp.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configexamples/tunnelbroker-ipv6.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Configuration Blueprints</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dhcp-relay-through-gre-bridge.html">DHCP Relay through GRE-Bridge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zone-policy.html">Zone-Policy example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bgp-ipv6-unnumbered.html">VyOS BGP ipv6 unnumbered with extended nexthop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ospf-unnumbered.html">VyOS OSPF unnumbered with ecmp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-bgp.html">Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-dual-bgp.html">Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">VyOS Tunnelbroker.net IPv6</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-the-initial-tunnel">Setting up the initial tunnel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lan-configuration">LAN Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#single-lan-setup">Single LAN Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multiple-lan-dmz-setup">Multiple LAN/DMZ Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#firewall">Firewall</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="wan-load-balancing.html">WAN Load Balancer examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dmvpn.html">VyOS DMVPN Hub</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Configuration Blueprints</a></li>
+      <li class="breadcrumb-item active">VyOS Tunnelbroker.net IPv6</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/configexamples/tunnelbroker-ipv6.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vyos-tunnelbroker-net-ipv6">
+<span id="examples-tunnelbroker-ipv6"></span><h1>VyOS Tunnelbroker.net IPv6<a class="headerlink" href="#vyos-tunnelbroker-net-ipv6" title="Permalink to this heading"></a></h1>
+<p>This guides walks through the setup of <a class="reference external" href="https://www.tunnelbroker.net/">Tunnelbroker.net</a> for an IPv6 Tunnel.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>A public IP address.  This does not necessarily need to be static, but you will need to update the tunnel endpoint when/if your IP address changes, which can be done with a script and a scheduled task.</p></li>
+<li><p>An account at <a class="reference external" href="https://www.tunnelbroker.net/">Tunnelbroker.net</a>.</p></li>
+<li><p>Requested a “Regular Tunnel”.  You want to choose a location that is closest to your physical location for the best response time.</p></li>
+</ul>
+</section>
+<section id="setting-up-the-initial-tunnel">
+<h2>Setting up the initial tunnel<a class="headerlink" href="#setting-up-the-initial-tunnel" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>Set up the initial IPv6 tunnel. Replace the field below from the fields on the <a class="reference external" href="https://www.tunnelbroker.net/">Tunnelbroker.net</a> tunnel information page.</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>conf
+set interfaces tunnel tun0 address Client_IPv6_from_Tunnelbroker    # This will be your VyOS install&#39;s public IPv6 address
+set interfaces tunnel tun0 description &#39;HE.NET IPv6 Tunnel&#39;
+set interfaces tunnel tun0 encapsulation &#39;sit&#39;
+set interfaces tunnel tun0 local-ip Client_IPv4_from_Tunnelbroker   # This is your public IP
+set interfaces tunnel tun0 mtu &#39;1472&#39;
+set interfaces tunnel tun0 multicast &#39;disable&#39;
+set interfaces tunnel tun0 remote-ip Server_IPv4_from_Tunnelbroker  # This is the IP of the Tunnelbroker server
+set protocols static interface-route6 ::/0 next-hop-interface tun0  # Tell all traffic to go over this tunnel
+commit
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>If your WAN connection is over PPPoE, you may need to set the MTU on the above tunnel lower than 1472.</p></li>
+<li><p>At this point you should be able to ping an IPv6 address. Try pinging Google:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ping6 -c2 2001:4860:4860::8888
+
+64 bytes from 2001:4860:4860::8888: icmp_seq=1 ttl=57 time=21.7 ms
+64 bytes from 2001:4860:4860::8888: icmp_seq=2 ttl=57 time=21.1 ms
+
+--- 2001:4860:4860::8888 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 21.193/21.459/21.726/0.304 ms
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Assuming the pings are successful, you need to add some DNS servers. Some options:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set system name-server 2001:4860:4860::8888  # Google
+set system name-server 2001:4860:4860::8844  # Google
+set system name-server 2606:4700:4700::1111  # Cloudflare
+set system name-server 2606:4700:4700::1001  # Cloudflare
+commit
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>You should now be able to ping something by IPv6 DNS name:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># ping6 -c2 one.one.one.one
+PING one.one.one.one(one.one.one.one) 56 data bytes
+64 bytes from one.one.one.one: icmp_seq=1 ttl=58 time=16.8 ms
+64 bytes from one.one.one.one: icmp_seq=2 ttl=58 time=17.4 ms
+
+--- one.one.one.one ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 16.880/17.153/17.426/0.273 ms
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Assuming everything works, you can proceed to client configuration</p></li>
+</ul>
+</section>
+<section id="lan-configuration">
+<h2>LAN Configuration<a class="headerlink" href="#lan-configuration" title="Permalink to this heading"></a></h2>
+<p>At this point your VyOS install should have full IPv6, but now your LAN devices need access.</p>
+<p>With Tunnelbroker.net, you have two options:</p>
+<ul class="simple">
+<li><p>Routed /64. This is the default assignment.  In IPv6-land, it’s good for a single “LAN”, and is somewhat equivalent to a /24.  Example: <cite>2001:470:xxxx:xxxx::/64</cite></p></li>
+<li><p>Routed /48. This is something you can request by clicking the “Assign /48” link in the Tunnelbroker.net tunnel config.  It allows you to have up to 65k LANs. Example: <cite>2001:470:xxxx::/48</cite></p></li>
+</ul>
+<p>Unlike IPv4, IPv6 is really not designed to be broken up smaller than /64.  So if you ever want to have multiple LANs, VLANs, DMZ, etc, you’ll want to ignore the assigned /64, and request the /48 and use that.</p>
+</section>
+<section id="single-lan-setup">
+<h2>Single LAN Setup<a class="headerlink" href="#single-lan-setup" title="Permalink to this heading"></a></h2>
+<p>Single LAN setup where eth1 is your LAN interface.  Use the /64 (all the xxxx should be replaced with the information from your <cite>Routed /64</cite> tunnel):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth1 address &#39;2001:470:xxxx:xxxx::1/64&#39;
+set interfaces ethernet eth1 ipv6 router-advert name-server &#39;2001:4860:4860::8888&#39;
+set interfaces ethernet eth1 ipv6 router-advert name-server &#39;2001:4860:4860::8844&#39;
+set interfaces ethernet eth1 ipv6 router-advert prefix 2001:470:xxxx:xxxx::/64 autonomous-flag &#39;true&#39;
+set interfaces ethernet eth1 ipv6 router-advert prefix 2001:470:xxxx:xxxx::/64 on-link-flag &#39;true&#39;
+set interfaces ethernet eth1 ipv6 router-advert prefix 2001:470:xxxx:xxxx::/64 valid-lifetime &#39;2592000&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>This accomplishes a few things:</p>
+<ul>
+<li><p>Sets your LAN interface’s IP address</p></li>
+<li><p>Enables router advertisements.  This is an IPv6 alternative for DHCP (though DHCPv6 can still be used). With RAs, Your devices will automatically find the information they need for routing and DNS.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="multiple-lan-dmz-setup">
+<h2>Multiple LAN/DMZ Setup<a class="headerlink" href="#multiple-lan-dmz-setup" title="Permalink to this heading"></a></h2>
+<p>In this, you use the <cite>Routed /48</cite> information. This allows you to assign a different /64 to every interface, LAN, or even device.  Or you could break your network into smaller chunks like /56 or /60.</p>
+<p>The format of these addresses:</p>
+<ul class="simple">
+<li><p><cite>2001:470:xxxx::/48</cite>: The whole subnet.  xxxx should come from Tunnelbroker.</p></li>
+<li><p><cite>2001:470:xxxx:1::/64</cite>: A subnet suitable for a LAN</p></li>
+<li><p><cite>2001:470:xxxx:2::/64</cite>: Another subnet</p></li>
+<li><p><cite>2001:470:xxxx:ffff:/64</cite>: The last usable /64 subnet.</p></li>
+</ul>
+<p>In the above examples, 1,2,ffff are all chosen by you.  You can use 1-ffff (1-65535).</p>
+<p>So, when your LAN is eth1, your DMZ is eth2, your cameras live on eth3, etc:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth1 address &#39;2001:470:xxxx:1::1/64&#39;
+set interfaces ethernet eth1 ipv6 router-advert name-server &#39;2001:4860:4860::8888&#39;
+set interfaces ethernet eth1 ipv6 router-advert name-server &#39;2001:4860:4860::8844&#39;
+set interfaces ethernet eth1 ipv6 router-advert prefix 2001:470:xxxx:1::/64 autonomous-flag &#39;true&#39;
+set interfaces ethernet eth1 ipv6 router-advert prefix 2001:470:xxxx:1::/64 on-link-flag &#39;true&#39;
+set interfaces ethernet eth1 ipv6 router-advert prefix 2001:470:xxxx:1::/64 valid-lifetime &#39;2592000&#39;
+
+set interfaces ethernet eth2 address &#39;2001:470:xxxx:2::1/64&#39;
+set interfaces ethernet eth2 ipv6 router-advert name-server &#39;2001:4860:4860::8888&#39;
+set interfaces ethernet eth2 ipv6 router-advert name-server &#39;2001:4860:4860::8844&#39;
+set interfaces ethernet eth2 ipv6 router-advert prefix 2001:470:xxxx:2::/64 autonomous-flag &#39;true&#39;
+set interfaces ethernet eth2 ipv6 router-advert prefix 2001:470:xxxx:2::/64 on-link-flag &#39;true&#39;
+set interfaces ethernet eth2 ipv6 router-advert prefix 2001:470:xxxx:2::/64 valid-lifetime &#39;2592000&#39;
+
+set interfaces ethernet eth3 address &#39;2001:470:xxxx:3::1/64&#39;
+set interfaces ethernet eth3 ipv6 router-advert name-server &#39;2001:4860:4860::8888&#39;
+set interfaces ethernet eth3 ipv6 router-advert name-server &#39;2001:4860:4860::8844&#39;
+set interfaces ethernet eth3 ipv6 router-advert prefix 2001:470:xxxx:3::/64 autonomous-flag &#39;true&#39;
+set interfaces ethernet eth3 ipv6 router-advert prefix 2001:470:xxxx:3::/64 on-link-flag &#39;true&#39;
+set interfaces ethernet eth3 ipv6 router-advert prefix 2001:470:xxxx:3::/64 valid-lifetime &#39;2592000&#39;
+</pre></div>
+</div>
+</section>
+<section id="firewall">
+<h2>Firewall<a class="headerlink" href="#firewall" title="Permalink to this heading"></a></h2>
+<p>Finally, don’t forget the <a class="reference internal" href="../configuration/firewall/index.html#firewall"><span class="std std-ref">Firewall</span></a>.  The usage is identical, except for instead of <cite>set firewall name NAME</cite>, you would use <cite>set firewall ipv6-name NAME</cite>.</p>
+<p>Similarly, to attach the firewall, you would use <cite>set interfaces ethernet eth0 firewall in ipv6-name</cite> or <cite>set zone-policy zone LOCAL from WAN firewall ipv6-name</cite></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="azure-vpn-dual-bgp.html" class="btn btn-neutral float-left" title="Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="wan-load-balancing.html" class="btn btn-neutral float-right" title="WAN Load Balancer examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

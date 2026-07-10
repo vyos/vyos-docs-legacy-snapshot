@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Static &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="Service" href="../service/index.html" />
+    <link rel="prev" title="RPKI" href="rpki.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configuration/protocols/static.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../container/index.html">Container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html#pbr">PBR</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Protocols</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bfd.html">BFD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bgp.html">BGP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="igmp.html">Multicast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="isis.html">IS-IS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mpls.html">MPLS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ospf.html">OSPF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rip.html">RIP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rpki.html">RPKI</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Static</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#static-routes">Static Routes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#arp">ARP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configure">Configure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#operation">Operation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vpn/index.html">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vrf/index.html">VRF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Protocols</a></li>
+      <li class="breadcrumb-item active">Static</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/protocols/static.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="static">
+<span id="static-routing"></span><h1>Static<a class="headerlink" href="#static" title="Link to this heading"></a></h1>
+<p>Static routes are manually configured routes, which, in general, cannot be
+updated dynamically from information VyOS learns about the network topology from
+other routing protocols. However, if a link fails, the router will remove
+routes, including static routes, from the <abbr title="Routing Information Base">RIPB</abbr> that used this interface to reach the next hop. In general, static
+routes should only be used for very simple network topologies, or to override
+the behavior of a dynamic routing protocol for a small number of routes. The
+collection of all routes the router has learned from its configuration or from
+its dynamic routing protocols is stored in the RIB. Unicast routes are directly
+used to determine the forwarding table used for unicast packet forwarding.</p>
+<section id="static-routes">
+<h2>Static Routes<a class="headerlink" href="#static-routes" title="Link to this heading"></a></h2>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route-subnet-next-hop-address">
+set protocols static route &lt;subnet&gt; next-hop &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route-subnet-next-hop-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure next-hop <cite>&lt;address&gt;</cite> for an IPv4 static route. Multiple static
+routes can be created.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route-subnet-next-hop-address-disable">
+set protocols static route &lt;subnet&gt; next-hop &lt;address&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route-subnet-next-hop-address-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable this IPv4 static route entry.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route-subnet-next-hop-address-distance-distance">
+set protocols static route &lt;subnet&gt; next-hop &lt;address&gt; distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route-subnet-next-hop-address-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines next-hop distance for this route, routes with smaller administrative
+distance are elected prior to those with a higher distance.</p>
+<p>Range is 1 to 255, default is 1.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Routes with a distance of 255 are effectively disabled and not
+installed into the kernel.</p>
+</div>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route6-subnet-next-hop-address">
+set protocols static route6 &lt;subnet&gt; next-hop &lt;address&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route6-subnet-next-hop-address" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Configure next-hop <cite>&lt;address&gt;</cite> for an IPv6 static route. Multiple static
+routes can be created.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route6-subnet-next-hop-address-disable">
+set protocols static route6 &lt;subnet&gt; next-hop &lt;address&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route6-subnet-next-hop-address-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disable this IPv6 static route entry.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route6-subnet-next-hop-address-distance-distance">
+set protocols static route6 &lt;subnet&gt; next-hop &lt;address&gt; distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route6-subnet-next-hop-address-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines next-hop distance for this route, routes with smaller administrative
+distance are elected prior to those with a higher distance.</p>
+<p>Range is 1 to 255, default is 1.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Routes with a distance of 255 are effectively disabled and not
+installed into the kernel.</p>
+</div>
+</div>
+</div>
+<section id="interface-routes">
+<h3>Interface Routes<a class="headerlink" href="#interface-routes" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-interface-route-subnet-next-hop-interface-interface">
+set protocols static interface-route &lt;subnet&gt; next-hop-interface &lt;interface&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-interface-route-subnet-next-hop-interface-interface" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Allows you to configure the next-hop interface for an interface-based IPv4
+static route. <cite>&lt;interface&gt;</cite> will be the next-hop interface where traffic is
+routed for the given <cite>&lt;subnet&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-interface-route-subnet-next-hop-interface-interface-disable">
+set protocols static interface-route &lt;subnet&gt; next-hop-interface &lt;interface&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-interface-route-subnet-next-hop-interface-interface-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disables interface-based IPv4 static route.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-interface-route-subnet-next-hop-interface-interface-distance-distance">
+set protocols static interface-route &lt;subnet&gt; next-hop-interface &lt;interface&gt; distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-interface-route-subnet-next-hop-interface-interface-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines next-hop distance for this route, routes with smaller administrative
+distance are elected prior to those with a higher distance.</p>
+<p>Range is 1 to 255, default is 1.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-interface-route6-subnet-next-hop-interface-interface">
+set protocols static interface-route6 &lt;subnet&gt; next-hop-interface &lt;interface&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-interface-route6-subnet-next-hop-interface-interface" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Allows you to configure the next-hop interface for an interface-based IPv6
+static route. <cite>&lt;interface&gt;</cite> will be the next-hop interface where traffic is
+routed for the given <cite>&lt;subnet&gt;</cite>.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-interface-route6-subnet-next-hop-interface-interface-disable">
+set protocols static interface-route6 &lt;subnet&gt; next-hop-interface &lt;interface&gt; disable</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-interface-route6-subnet-next-hop-interface-interface-disable" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Disables interface-based IPv6 static route.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-interface-route6-subnet-next-hop-interface-interface-distance-distance">
+set protocols static interface-route6 &lt;subnet&gt; next-hop-interface &lt;interface&gt; distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-interface-route6-subnet-next-hop-interface-interface-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines next-hop distance for this route, routes with smaller administrative
+distance are elected prior to those with a higher distance.</p>
+<p>Range is 1 to 255, default is 1.</p>
+</div>
+</div>
+</section>
+<section id="blackhole">
+<h3>Blackhole<a class="headerlink" href="#blackhole" title="Link to this heading"></a></h3>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route-subnet-blackhole">
+set protocols static route &lt;subnet&gt; blackhole</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route-subnet-blackhole" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to configure a “black-hole” route on the router. A
+black-hole route is a route for which the system silently discard packets
+that are matched. This prevents networks leaking out public interfaces, but
+it does not prevent them from being used as a more specific route inside your
+network.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route-subnet-blackhole-distance-distance">
+set protocols static route &lt;subnet&gt; blackhole distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route-subnet-blackhole-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines blackhole distance for this route, routes with smaller administrative
+distance are elected prior to those with a higher distance.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route6-subnet-blackhole">
+set protocols static route6 &lt;subnet&gt; blackhole</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route6-subnet-blackhole" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Use this command to configure a “black-hole” route on the router. A
+black-hole route is a route for which the system silently discard packets
+that are matched. This prevents networks leaking out public interfaces, but
+it does not prevent them from being used as a more specific route inside your
+network.</p>
+</div>
+</div>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-route6-subnet-blackhole-distance-distance">
+set protocols static route6 &lt;subnet&gt; blackhole distance &lt;distance&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-route6-subnet-blackhole-distance-distance" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>Defines blackhole distance for this route, routes with smaller administrative
+distance are elected prior to those with a higher distance.</p>
+</div>
+</div>
+</section>
+<section id="alternate-routing-tables">
+<h3>Alternate Routing Tables<a class="headerlink" href="#alternate-routing-tables" title="Link to this heading"></a></h3>
+<p>TBD</p>
+<p>Alternate routing tables are used with policy based routing by utilizing
+<a class="reference internal" href="../vrf/index.html#vrf"><span class="std std-ref">VRF</span></a>.</p>
+</section>
+</section>
+</section>
+<section id="arp">
+<span id="routing-arp"></span><h1>ARP<a class="headerlink" href="#arp" title="Link to this heading"></a></h1>
+<p><abbr title="Address Resolution Protocol">ARP</abbr> is a communication protocol used for
+discovering the link layer address, such as a MAC address, associated with a
+given internet layer address, typically an IPv4 address. This mapping is a
+critical function in the Internet protocol suite. ARP was defined in 1982 by
+<span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc826.html"><strong>RFC 826</strong></a> which is Internet Standard STD 37.</p>
+<p>In Internet Protocol Version 6 (IPv6) networks, the functionality of ARP is
+provided by the Neighbor Discovery Protocol (NDP).</p>
+<p>To manipulate or display <a class="reference external" href="https://en.wikipedia.org/wiki/Address_Resolution_Protocol">ARP</a> table entries, the following commands are
+implemented.</p>
+<section id="configure">
+<h2>Configure<a class="headerlink" href="#configure" title="Link to this heading"></a></h2>
+<div class="cmd cmd-cfg">
+<div class="cfgcmd-heading">
+<span class="cfgcmd" id="cfgcmd-set-protocols-static-arp-address-hwaddr-mac">
+set protocols static arp &lt;address&gt; hwaddr &lt;mac&gt;</span>
+<a class="cmdlink" href="#cfgcmd-set-protocols-static-arp-address-hwaddr-mac" title="Permalink to this Command"></a></div><div class="cfgcmd-body">
+<p>This will configure a static ARP entry always resolving <cite>&lt;address&gt;</cite> to
+<cite>&lt;mac&gt;</cite>.</p>
+<p>Example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols static arp 192.0.2.100 hwaddr 00:53:27:de:23:aa
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="operation">
+<h2>Operation<a class="headerlink" href="#operation" title="Link to this heading"></a></h2>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-protocols-static-arp">
+show protocols static arp</span>
+<a class="cmdlink" href="#opcmd-show-protocols-static-arp" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Display all known ARP table entries spanning across all interfaces</p>
+</div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show protocols static arp
+Address                  HWtype  HWaddress           Flags Mask     Iface
+10.1.1.1                 ether   00:53:00:de:23:2e   C              eth1
+10.1.1.100               ether   00:53:00:de:23:aa   CM             eth1
+</pre></div>
+</div>
+<div class="cmd cmd-op">
+<div class="opcmd-heading">
+<span class="opcmd" id="opcmd-show-protocols-static-arp-interface-eth1">
+show protocols static arp interface eth1</span>
+<a class="cmdlink" href="#opcmd-show-protocols-static-arp-interface-eth1" title="Permalink to this Command"></a></div><div class="opcmd-body">
+<p>Display all known ARP table entries on a given interface only (<cite>eth1</cite>):</p>
+</div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@vyos:~$ show protocols static arp interface eth1
+Address                  HWtype  HWaddress           Flags Mask     Iface
+10.1.1.1                 ether   00:53:00:de:23:2e   C              eth1
+10.1.1.100               ether   00:53:00:de:23:aa   CM             eth1
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rpki.html" class="btn btn-neutral float-left" title="RPKI" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../service/index.html" class="btn btn-neutral float-right" title="Service" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

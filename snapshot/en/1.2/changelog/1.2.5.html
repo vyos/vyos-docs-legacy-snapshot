@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2.5 &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="1.2.4" href="1.2.4.html" />
+    <link rel="prev" title="1.2.6-S1" href="1.2.6.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/changelog/1.2.5.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Changelog</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.2.6.html">1.2.6-S1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.6.html#id1">1.2.6</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1.2.5</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#resolved-issues">Resolved issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.4.html">1.2.4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.3.html">1.2.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.2.html">1.2.2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.1.html">1.2.1</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Changelog</a></li>
+      <li class="breadcrumb-item active">1.2.5</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/changelog/1.2.5.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>1.2.5<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h1>
+<p>1.2.5 is a maintenance release made in April 2020.</p>
+<section id="resolved-issues">
+<h2>Resolved issues<a class="headerlink" href="#resolved-issues" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1020">T1020</a> OSPF Stops distributing default route after a while</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1228">T1228</a> pppoe default-route force option not working (Rel 1.2.0-rc11)</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1301">T1301</a> bgp peer-groups don’t work when “no-ipv4-unicast” is enabled.</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1341">T1341</a> Adding rate-limiter for pppoe server users</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1376">T1376</a> Incorrect DHCP lease counting</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1392">T1392</a> Large firewall rulesets cause the system to lose configuration
+and crash at startup</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1416">T1416</a> 2 dhcp server run in failover mode can’t sync hostname with
+each other</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1452">T1452</a> accel-pppoe - add vendor option to shaper</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1490">T1490</a> BGP configuration (is lost|not applied) when updating
+1.1.8 -&gt; 1.2.1</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1780">T1780</a> Adding ipsec ike closeaction</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1803">T1803</a> Unbind NTP while it’s not requested…</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1821">T1821</a> “authentication mode radius” has no effect for PPPoE server</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1827">T1827</a> Increase default gc_thresh</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1828">T1828</a> Missing completion helper for “set system syslog host
+192.0.2.1 facility all protocol”</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1832">T1832</a> radvd adding feature DNSSL branch.example.com example.com to
+existing package</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1837">T1837</a> PPPoE unrecognized option ‘replacedefaultroute’</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1851">T1851</a> wireguard - changing the pubkey on an existing peer seems to
+destroy the running config.</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1858">T1858</a> l2tp: Delete depricated outside-nexthop and add gateway-address</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1864">T1864</a> Lower IPSec DPD timeout lower limit from 10s -&gt; 2s</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1879">T1879</a> Extend Dynamic DNS XML definition value help strings and
+validators</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1881">T1881</a> Execute permissions are removed from custom SNMP scripts at
+commit time</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1884">T1884</a> Keeping VRRP transition-script native behaviour and adding
+stop-script</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1891">T1891</a> Router announcements broken on boot</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1900">T1900</a> Enable SNMP for VRRP.</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1902">T1902</a> Add redistribute non main table in bgp</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1909">T1909</a> Incorrect behaviour of static routes with overlapping networks</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1913">T1913</a> “system ipv6 blacklist” command has no effect</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1914">T1914</a> IPv6 multipath hash policy does not apply</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1917">T1917</a> Update WireGuard to Debian release 0.0.20191219-1</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1934">T1934</a> Change default hostname when deploy from OVA without params.</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1935">T1935</a> NIC identification and usage problem in Hyper-V environments</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1936">T1936</a> pppoe-server CLI control features</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1964">T1964</a> SNMP Script-extensions allows names with spaces, but commit
+fails</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1967">T1967</a> BGP parameter “enforce-first-as” does not work anymore</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1970">T1970</a> Correct adding interfaces on boot</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1971">T1971</a> Missing modules in initrd.img for PXE boot</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1998">T1998</a> Update FRR to 7.3</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2001">T2001</a> Error when router reboot</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2032">T2032</a> Monitor bandwidth bits</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2059">T2059</a> Set source-validation on bond vif don’t work</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2066">T2066</a> PPPoE interface can be created multiple times - last wins</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2069">T2069</a> PPPoE-client does not works with service-name option</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2077">T2077</a> ISO build from crux branch is failing</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2079">T2079</a> Update Linux Kernel to v4.19.106</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2087">T2087</a> Add maxfail 0 option to pppoe configuration.</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2100">T2100</a> BGP route adverisement wih checks rib</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2120">T2120</a> “reset vpn ipsec-peer” doesn’t work with named peers</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2197">T2197</a> Cant add vif-s interface into a bridge</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2228">T2228</a> WireGuard does not allow ports &lt; 1024 to be used</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2252">T2252</a> HTTP API add system image can return ‘504 Gateway Time-out’</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2272">T2272</a> Set system flow-accounting disable-imt has syntax error</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2276">T2276</a> PPPoE server vulnerability</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="1.2.6.html" class="btn btn-neutral float-left" title="1.2.6-S1" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="1.2.4.html" class="btn btn-neutral float-right" title="1.2.4" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

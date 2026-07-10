@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRE/IPsec &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="copyright" title="Copyright" href="../../copyright.html" />
+    <link rel="next" title="DMVPN" href="dmvpn.html" />
+    <link rel="prev" title="Site-to-Site" href="site2site_ipsec.html" />
+    <link href="../../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/configuration/vpn/ipsec.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VyOS
+              <img src="../../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Configuration Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cluster/index.html">Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../firewall/index.html">Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../highavailability/index.html">High availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interfaces/index.html">Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../loadbalancing/index.html">WAN load balancing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nat/index.html">NAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../policy/index.html">Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../protocols/index.html">Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../service/index.html">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/index.html">System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../trafficpolicy/index.html">Traffic Policy</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">VPN</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="l2tp.html">L2TP over IPsec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="site2site_ipsec.html">Site-to-Site</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">GRE/IPsec</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ipsec-policy-matching-gre">IPsec policy matching GRE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#source-tunnel-from-loopbacks">Source tunnel from loopbacks</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="dmvpn.html">DMVPN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pptp.html">PPTP-Server</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../zonepolicy/index.html">Zone-based Firewall Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Configuration Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">VPN</a></li>
+      <li class="breadcrumb-item active">GRE/IPsec</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/configuration/vpn/ipsec.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="gre-ipsec">
+<span id="id1"></span><h1>GRE/IPsec<a class="headerlink" href="#gre-ipsec" title="Permalink to this heading"></a></h1>
+<p>Generic Routing Encapsulation (GRE), GRE/IPsec (or IPIP/IPsec, SIT/IPsec, or any
+other stateless tunnel protocol over IPsec) is the usual way to protect the
+traffic inside a tunnel.</p>
+<p>An advantage of this scheme is that you get a real interface with its own
+address, which makes it easier to setup static routes or use dynamic routing
+protocols without having to modify IPsec policies. The other advantage is that
+it greatly simplifies router to router communication, which can be tricky with
+plain IPsec because the external outgoing address of the router usually doesn’t
+match the IPsec policy of typical site-to-site setup and you need to add special
+configuration for it, or adjust the source address for outgoing traffic of your
+applications. GRE/IPsec has no such problem and is completely transparent for
+the applications.</p>
+<p>GRE/IPIP/SIT and IPsec are widely accepted standards, which make this scheme
+easy to implement between VyOS and virtually any other router.</p>
+<p>For simplicity we’ll assume that the protocol is GRE, it’s not hard to guess
+what needs to be changed to make it work with a different protocol. We assume
+that IPsec will use pre-shared secret authentication and will use AES128/SHA1
+for the cipher and hash. Adjust this as necessary.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>VMWare users should ensure that VMXNET3 adapters used, e1000 adapters
+have known issue with GRE processing</p>
+</div>
+<section id="ipsec-policy-matching-gre">
+<h2>IPsec policy matching GRE<a class="headerlink" href="#ipsec-policy-matching-gre" title="Permalink to this heading"></a></h2>
+<p>The first and arguably cleaner option is to make your IPsec policy match GRE
+packets between external addresses of your routers. This is the best option if
+both routers have static external addresses.</p>
+<p>Suppose the LEFT router has external address 192.0.2.10 on its eth0 interface,
+and the RIGHT router is 203.0.113.45</p>
+<p>On the LEFT:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># GRE tunnel
+set interfaces tunnel tun0 encapsulation gre
+set interfaces tunnel tun0 local-ip 192.0.2.10
+set interfaces tunnel tun0 remote-ip 203.0.113.45
+set interfaces tunnel tun0 address 10.10.10.1/30
+
+## IPsec
+set vpn ipsec ipsec-interfaces interface eth0
+
+# IKE group
+set vpn ipsec ike-group MyIKEGroup proposal 1 dh-group &#39;2&#39;
+set vpn ipsec ike-group MyIKEGroup proposal 1 encryption &#39;aes128&#39;
+set vpn ipsec ike-group MyIKEGroup proposal 1 hash &#39;sha1&#39;
+
+# ESP group
+set vpn ipsec esp-group MyESPGroup proposal 1 encryption &#39;aes128&#39;
+set vpn ipsec esp-group MyESPGroup proposal 1 hash &#39;sha1&#39;
+
+# IPsec tunnel
+set vpn ipsec site-to-site peer 203.0.113.45 authentication mode pre-shared-secret
+set vpn ipsec site-to-site peer 203.0.113.45 authentication pre-shared-secret MYSECRETKEY
+
+set vpn ipsec site-to-site peer 203.0.113.45 ike-group MyIKEGroup
+set vpn ipsec site-to-site peer 203.0.113.45 default-esp-group MyESPGroup
+
+set vpn ipsec site-to-site peer 203.0.113.45 local-address 192.0.2.10
+
+# This will match all GRE traffic to the peer
+set vpn ipsec site-to-site peer 203.0.113.45 tunnel 1 protocol gre
+</pre></div>
+</div>
+<p>On the RIGHT, setup by analogy and swap local and remote addresses.</p>
+</section>
+<section id="source-tunnel-from-loopbacks">
+<h2>Source tunnel from loopbacks<a class="headerlink" href="#source-tunnel-from-loopbacks" title="Permalink to this heading"></a></h2>
+<p>The scheme above doesn’t work when one of the routers has a dynamic external
+address though. The classic workaround for this is to setup an address on a
+loopback interface and use it as a source address for the GRE tunnel, then setup
+an IPsec policy to match those loopback addresses.</p>
+<p>We assume that the LEFT router has static 192.0.2.10 address on eth0, and the
+RIGHT router has a dynamic address on eth0.</p>
+<p><strong>Setting up the GRE tunnel</strong></p>
+<p>On the LEFT:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces loopback lo address 192.168.99.1/32
+
+set interfaces tunnel tun0 encapsulation gre
+set interfaces tunnel tun0 address 10.10.10.1/30
+set interfaces tunnel tun0 local-ip 192.168.99.1
+set interfaces tunnel tun0 remote-ip 192.168.99.2
+</pre></div>
+</div>
+<p>On the RIGHT:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces loopback lo address 192.168.99.2/32
+
+set interfaces tunnel tun0 encapsulation gre
+set interfaces tunnel tun0 address 10.10.10.2/30
+set interfaces tunnel tun0 local-ip 192.168.99.2
+set interfaces tunnel tun0 remote-ip 192.168.99.1
+</pre></div>
+</div>
+<p><strong>Setting up IPSec</strong></p>
+<p>However, now you need to make IPsec work with dynamic address on one side. The
+tricky part is that pre-shared secret authentication doesn’t work with dynamic
+address, so we’ll have to use RSA keys.</p>
+<p>First, on both routers run the operational command “generate vpn rsa-key bits
+2048”. You may choose different length than 2048 of course.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@left# run generate vpn rsa-key bits 2048
+Generating rsa-key to /config/ipsec.d/rsa-keys/localhost.key
+
+Your new local RSA key has been generated
+The public portion of the key is:
+
+0sAQO2335[long string here]
+</pre></div>
+</div>
+<p>Then on the opposite router, add the RSA key to your config.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn rsa-keys rsa-key-name LEFT rsa-key KEYGOESHERE
+</pre></div>
+</div>
+<p>Now you are ready to setup IPsec. You’ll need to use an ID instead of address
+for the peer on the dynamic side.</p>
+<p>On the LEFT (static address):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn rsa-keys rsa-key-name RIGHT rsa-key &lt;PUBLIC KEY FROM THE RIGHT&gt;
+
+set vpn ipsec ipsec-interfaces interface eth0
+
+set vpn ipsec esp-group MyESPGroup proposal 1 encryption aes128
+set vpn ipsec esp-group MyESPGroup proposal 1 hash sha1
+
+set vpn ipsec ike-group MyIKEGroup proposal 1 dh-group 2
+set vpn ipsec ike-group MyIKEGroup proposal 1 encryption aes128
+set vpn ipsec ike-group MyIKEGroup proposal 1 hash sha1
+
+set vpn ipsec site-to-site peer @RIGHT authentication mode rsa
+set vpn ipsec site-to-site peer @RIGHT authentication rsa-key-name RIGHT
+set vpn ipsec site-to-site peer @RIGHT default-esp-group MyESPGroup
+set vpn ipsec site-to-site peer @RIGHT ike-group MyIKEGroup
+set vpn ipsec site-to-site peer @RIGHT local-address 192.0.2.10
+set vpn ipsec site-to-site peer @RIGHT connection-type respond
+set vpn ipsec site-to-site peer @RIGHT tunnel 1 local prefix 192.168.99.1/32  # Additional loopback address on the local
+set vpn ipsec site-to-site peer @RIGHT tunnel 1 remote prefix 192.168.99.2/32 # Additional loopback address on the remote
+</pre></div>
+</div>
+<p>On the RIGHT (dynamic address):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set vpn rsa-keys rsa-key-name LEFT rsa-key &lt;PUBLIC KEY FROM THE LEFT&gt;
+
+set vpn ipsec ipsec-interfaces interface eth0
+
+set vpn ipsec esp-group MyESPGroup proposal 1 encryption aes128
+set vpn ipsec esp-group MyESPGroup proposal 1 hash sha1
+
+set vpn ipsec ike-group MyIKEGroup proposal 1 dh-group 2
+set vpn ipsec ike-group MyIKEGroup proposal 1 encryption aes128
+set vpn ipsec ike-group MyIKEGroup proposal 1 hash sha1
+
+set vpn ipsec site-to-site peer 192.0.2.10 authentication id @RIGHT
+set vpn ipsec site-to-site peer 192.0.2.10 authentication mode rsa
+set vpn ipsec site-to-site peer 192.0.2.10 authentication rsa-key-name LEFT
+set vpn ipsec site-to-site peer 192.0.2.10 remote-id @LEFT
+set vpn ipsec site-to-site peer 192.0.2.10 connection-type initiate
+set vpn ipsec site-to-site peer 192.0.2.10 default-esp-group MyESPGroup
+set vpn ipsec site-to-site peer 192.0.2.10 ike-group MyIKEGroup
+set vpn ipsec site-to-site peer 192.0.2.10 local-address any
+set vpn ipsec site-to-site peer 192.0.2.10 tunnel 1 local prefix 192.168.99.2/32  # Additional loopback address on the local
+set vpn ipsec site-to-site peer 192.0.2.10 tunnel 1 remote prefix 192.168.99.1/32 # Additional loopback address on the remote
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="site2site_ipsec.html" class="btn btn-neutral float-left" title="Site-to-Site" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dmvpn.html" class="btn btn-neutral float-right" title="DMVPN" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

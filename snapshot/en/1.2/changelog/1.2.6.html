@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2.6-S1 &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="1.2.5" href="1.2.5.html" />
+    <link rel="prev" title="Changelog" href="index.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/changelog/1.2.6.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Changelog</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1.2.6-S1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#resolved-issues">Resolved issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">1.2.6</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Resolved issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.5.html">1.2.5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.4.html">1.2.4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.3.html">1.2.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.2.html">1.2.2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1.2.1.html">1.2.1</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Changelog</a></li>
+      <li class="breadcrumb-item active">1.2.6-S1</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/changelog/1.2.6.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="s1">
+<h1>1.2.6-S1<a class="headerlink" href="#s1" title="Permalink to this heading"></a></h1>
+<p>1.2.6-S1 is a security release release made in September 2020.</p>
+<section id="resolved-issues">
+<h2>Resolved issues<a class="headerlink" href="#resolved-issues" title="Permalink to this heading"></a></h2>
+<p>VyOS 1.2.6 release was found to be suspectible to CVE-2020-10995. It’s a low-
+impact vulnerability in the PowerDNS recursor that allows an attacker to cause
+performance degradation via a specially crafted authoritative DNS server reply.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2899">T2899</a> remote syslog server migration error on update</p></li>
+</ul>
+</section>
+</section>
+<section id="id1">
+<h1>1.2.6<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h1>
+<p>1.2.6 is a maintenance release made in September 2020.</p>
+<section id="id2">
+<h2>Resolved issues<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T103">T103</a> DHCP server prepends shared network name to hostnames</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T125">T125</a> Missing PPPoE interfaces in l2tp configuration</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1194">T1194</a> cronjob is being setup even if not saved</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1205">T1205</a> module pcspkr missing</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1219">T1219</a> Redundant active-active configuration, asymmetric routing and
+conntrack-sync cache</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1220">T1220</a> Show transceiver information from plugin modules, e.g SFP+,
+QSFP</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1221">T1221</a> BGP - Default route injection is not processed by the specific
+route-map</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1241">T1241</a> Remove of policy route throws CLI error</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1291">T1291</a> Under certain conditions the VTI will stay forever down</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1463">T1463</a> Missing command <cite>show ip bgp scan</cite> appears in command
+completion</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1575">T1575</a> <cite>show snmp mib ifmib</cite> crashes with IndexError</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1699">T1699</a> Default net.ipv6.route.max_size 32768 is too low</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1729">T1729</a> PIM (Protocol Independent Multicast) implementation</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1901">T1901</a> Semicolon in values is interpreted as a part of the shell
+command by validators</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1934">T1934</a> Change default hostname when deploy from OVA without params.</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1938">T1938</a> syslog doesn’t start automatically</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1949">T1949</a> Multihop IPv6 BFD is unconfigurable</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1953">T1953</a> DDNS service name validation rejects valid service names</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1956">T1956</a> PPPoE server: support PADO-delay</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1973">T1973</a> Allow route-map to match on BGP local preference value</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1974">T1974</a> Allow route-map to set administrative distance</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1982">T1982</a> Increase rotation for atop.acct</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1983">T1983</a> Expose route-map when BGP routes are programmed in to FIB</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T1985">T1985</a> pppoe: Enable ipv6 modules without configured ipv6 pools</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2000">T2000</a> strongSwan does not install routes to table 220 in certain
+cases</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2021">T2021</a> OSPFv3 doesn’t support decimal area syntax</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2062">T2062</a> Wrong dhcp-server static route subnet bytes</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2091">T2091</a> swanctl.conf file is not generated properly is more than one
+IPsec profile is used</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2131">T2131</a> Improve syslog remote host CLI definition</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2224">T2224</a> Update Linux Kernel to v4.19.114</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2286">T2286</a> IPoE server vulnerability</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2303">T2303</a> Unable to delete the image version that came from OVA</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2305">T2305</a> Add release name to “show version” command</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2311">T2311</a> Statically configured name servers may not take precedence
+over ones from DHCP</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2327">T2327</a> Unable to create syslog server entry with different port</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2332">T2332</a> Backport node option for a syslog server</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2342">T2342</a> Bridge l2tpv3 + ethX errors</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2344">T2344</a> PPPoE server client static IP assignment silently fails</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2385">T2385</a> salt-minion: improve completion helpers</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2389">T2389</a> BGP community-list unknown command</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2398">T2398</a> op-mode “dhcp client leases interface” completion helper
+misses interfaces</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2402">T2402</a> Live ISO should warn when configuring that changes won’t
+persist</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2443">T2443</a> NHRP: Add debugging information to syslog</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2448">T2448</a> <cite>monitor protocol bgp</cite> subcommands fail with ‘command
+incomplete’</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2458">T2458</a> Update FRR to 7.3.1</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2476">T2476</a> Bond member description change leads to network outage</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2478">T2478</a> login radius: use NAS-IP-Address if defined source address</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2482">T2482</a> Update PowerDNS recursor to 4.3.1 for CVE-2020-10995</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2517">T2517</a> vyos-container: link_filter: No such file or directory</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2526">T2526</a> Wake-On-Lan CLI implementation</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2528">T2528</a> “update dns dynamic” throws FileNotFoundError excepton</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2536">T2536</a> “show log dns forwarding” still refers to dnsmasq</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2538">T2538</a> Update Intel NIC drivers to recent release (preparation for
+Kernel &gt;=5.4)</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2545">T2545</a> Show physical device offloading capabilities for specified
+ethernet interface</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2563">T2563</a> Wrong interface binding for Dell VEP 1445</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2605">T2605</a> SNMP service is not disabled by default</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2625">T2625</a> Provide generic Library for package builds</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2686">T2686</a> FRR: BGP: large-community configuration is not applied
+properly after upgrading FRR to 7.3.x series</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2701">T2701</a> <cite>vpn ipsec pfs enable</cite> doesn’t work with IKE groups</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2728">T2728</a> Protocol option ignored for IPSec peers in transport mode</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2734">T2734</a> WireGuard: fwmark CLI definition is inconsistent</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2757">T2757</a> “show system image version” contains additional new-line
+character breaking output</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2797">T2797</a> Update Linux Kernel to v4.19.139</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2822">T2822</a> Update Linux Kernel to v4.19.141</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2829">T2829</a> PPPoE server: mppe setting is implemented as node instead of
+leafNode</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2831">T2831</a> Update Linux Kernel to v4.19.142</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2852">T2852</a> rename dynamic dns interface breaks ddclient.cache permissions</p></li>
+<li><p><a class="reference external" href="https://phabricator.vyos.net/T2853">T2853</a> Intel QAT acceleration does not work</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Changelog" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="1.2.5.html" class="btn btn-neutral float-right" title="1.2.5" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>

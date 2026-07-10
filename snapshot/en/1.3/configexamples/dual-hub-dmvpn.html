@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dual-Hub DMVPN with VyOS &mdash; VyOS 1.3.x (equuleus) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=eafc0fe6" />
+      <link rel="stylesheet" type="text/css" href="../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=836bdcc2"></script>
+        <script src="../_static/doctools.js?v=888ff710"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/design-tabs.js?v=36754332"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Tunnelbroker.net (IPv6)" href="autotest/tunnelbroker/tunnelbroker.html" />
+    <link rel="prev" title="WAN Load Balancer examples" href="wan-load-balancing.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+    <link href="../_static/css/datatables.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" charset="utf8" src="../_static/js/datatables.js"></script>
+    <script type="text/javascript" charset="utf8" src="../_static/js/tables.js"></script>
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.3" /><meta name="readthedocs-resolver-filename" content="/configexamples/dual-hub-dmvpn.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Configuration Blueprints</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="zone-policy.html">Zone-Policy example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bgp-ipv6-unnumbered.html">BGP IPv6 unnumbered with extended nexthop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ospf-unnumbered.html">OSPF unnumbered with ECMP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-bgp.html">Route-Based Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="azure-vpn-dual-bgp.html">Route-Based Redundant Site-to-Site VPN to Azure (BGP over IKEv2/IPsec)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ha.html">High Availability Walkthrough</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wan-load-balancing.html">WAN Load Balancer examples</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Dual-Hub DMVPN with VyOS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#topology">Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network-addressing-and-protocol-parameters">Network Addressing and Protocol Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-basic-connectivity-configuration">Step-1: Basic connectivity configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-vrrp-configuration-for-hq-local-network-redundancy">Step-2: VRRP configuration for HQ Local network redundancy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-dmvpn-configuration-between-hub-and-spoke-devices">Step-3: DMVPN configuration between Hub and Spoke devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-enabling-ebgp-as-a-dynamic-routing-protocol-between-hubs-and-spokes">Step-4: Enabling eBGP as a Dynamic Routing Protocol between Hubs and Spokes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-5-verification">Step-5: Verification</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="index.html#configuration-blueprints-autotest">Configuration Blueprints (autotest)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../coverage.html">Coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Configuration Blueprints</a></li>
+      <li class="breadcrumb-item active">Dual-Hub DMVPN with VyOS</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/configexamples/dual-hub-dmvpn.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dual-hub-dmvpn-with-vyos">
+<h1>Dual-Hub DMVPN with VyOS<a class="headerlink" href="#dual-hub-dmvpn-with-vyos" title="Link to this heading"></a></h1>
+<p>DMVPN is a Dynamic Multipoint VPN technology that provides the capability
+for creating a dynamic-mesh VPN network without having to pre-configure
+(static) all possible tunnel end-point peers those simplifying deployment
+and management of the newly added remote sites. There are 3 main protocols
+primarily used to implement DMVPN:</p>
+<ul class="simple">
+<li><p>NHRP - provides the dynamic tunnel endpoint discovery mechanism (endpoint
+registration, and endpoint discovery/lookup)</p></li>
+<li><p>mGRE - provides the tunnel encapsulation itself</p></li>
+<li><p>IPSec - protocols handle the key exchange, and crypto mechanism</p></li>
+</ul>
+<p>For this example we are using the following devices:</p>
+<ul class="simple">
+<li><p>2 x Hubs</p></li>
+<li><p>3 x Spokes</p></li>
+<li><p>1 x Client device (VPC)</p></li>
+<li><p>1 x ISP router</p></li>
+</ul>
+<p>The following software was used in the creation of this document:</p>
+<ul class="simple">
+<li><p>Operating system: VyOS</p></li>
+<li><p>Version: 1.3-beta-202112090443</p></li>
+<li><p>Image name: vyos-1.3-beta-202112090443-amd64.iso</p></li>
+</ul>
+<section id="topology">
+<h2>Topology<a class="headerlink" href="#topology" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../_images/VyOS_Dual-Hub_DMVPN.png"><img alt="Network Topology Diagram" class="align-center" src="../_images/VyOS_Dual-Hub_DMVPN.png" style="width: 80%;" /></a>
+</section>
+<section id="network-addressing-and-protocol-parameters">
+<h2>Network Addressing and Protocol Parameters<a class="headerlink" href="#network-addressing-and-protocol-parameters" title="Link to this heading"></a></h2>
+<p>The following ip addressing schema used for the devices IPv4 connectivity:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>10.X1.0.0/30 - p2p Hubs to ISP networks, where X is Hub site number</p></td>
+</tr>
+<tr class="row-even"><td><p>10.Y1.1.0/24 - p2p Spokes to ISP networks(DHCP), where Y is Spoke site number</p></td>
+</tr>
+<tr class="row-odd"><td><p>172.16.253.0/29 - tunnels addressing for Hub-1 connections</p></td>
+</tr>
+<tr class="row-even"><td><p>172.16.254.0/29 - tunnels addressing for Hub-2 connections</p></td>
+</tr>
+<tr class="row-odd"><td><p>192.168.0.0/24 - HQ site local network</p></td>
+</tr>
+<tr class="row-even"><td><p>192.168.Z.0/24 - remote sites local network, where Z is Spoke site number</p></td>
+</tr>
+</tbody>
+</table>
+<p>eBGP parameters for the routers:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>AS65000 - HQ (Hub-1 and Hub-2)</p></td>
+</tr>
+<tr class="row-even"><td><p>AS6500X - Spokes, where X is Spoke site number</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<section id="step-1-basic-connectivity-configuration">
+<h3>Step-1: Basic connectivity configuration<a class="headerlink" href="#step-1-basic-connectivity-configuration" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Hub-1:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;10.11.0.1/30&#39;
+set interfaces ethernet eth1 address &#39;192.168.0.1/24&#39;
+set protocols static route 0.0.0.0/0 next-hop 10.11.0.2
+set system host-name &#39;Hub-1&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Hub-2:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;10.21.0.1/30&#39;
+set interfaces ethernet eth1 address &#39;192.168.0.2/24&#39;
+set protocols static route 0.0.0.0/0 next-hop 10.21.0.2
+set system host-name &#39;Hub-2&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Spoke-1:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;dhcp&#39;
+set interfaces ethernet eth1 address &#39;192.168.1.1/24&#39;
+set system host-name &#39;Spoke-1&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Spoke-2:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;dhcp&#39;
+set interfaces ethernet eth1 address &#39;192.168.2.1/24&#39;
+set system host-name &#39;Spoke-2&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Spoke-3:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;dhcp&#39;
+set interfaces ethernet eth1 address &#39;192.168.3.1/24&#39;
+set system host-name &#39;Spoke-3&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>ISP-1:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces ethernet eth0 address &#39;10.11.0.2/30&#39;
+set interfaces ethernet eth1 address &#39;10.21.0.2/30&#39;
+set interfaces ethernet eth2 address &#39;10.31.1.1/24&#39;
+set interfaces ethernet eth3 address &#39;10.21.1.1/24&#39;
+set interfaces ethernet eth4 address &#39;10.11.1.1/24&#39;
+set service dhcp-server shared-network-name SPK-1 authoritative
+set service dhcp-server shared-network-name SPK-1 subnet 10.11.1.0/24 default-router &#39;10.11.1.1&#39;
+set service dhcp-server shared-network-name SPK-1 subnet 10.11.1.0/24 range 1 start &#39;10.11.1.10&#39;
+set service dhcp-server shared-network-name SPK-1 subnet 10.11.1.0/24 range 1 stop &#39;10.11.1.100&#39;
+set service dhcp-server shared-network-name SPK-2 authoritative
+set service dhcp-server shared-network-name SPK-2 subnet 10.21.1.0/24 default-router &#39;10.21.1.1&#39;
+set service dhcp-server shared-network-name SPK-2 subnet 10.21.1.0/24 range 1 start &#39;10.21.1.10&#39;
+set service dhcp-server shared-network-name SPK-2 subnet 10.21.1.0/24 range 1 stop &#39;10.21.1.100&#39;
+set service dhcp-server shared-network-name SPK-3 authoritative
+set service dhcp-server shared-network-name SPK-3 subnet 10.31.1.0/24 default-router &#39;10.31.1.1&#39;
+set service dhcp-server shared-network-name SPK-3 subnet 10.31.1.0/24 range 1 start &#39;10.31.1.10&#39;
+set service dhcp-server shared-network-name SPK-3 subnet 10.31.1.0/24 range 1 stop &#39;10.31.1.100&#39;
+set system host-name &#39;ISP1&#39;
+</pre></div>
+</div>
+</section>
+<section id="step-2-vrrp-configuration-for-hq-local-network-redundancy">
+<h3>Step-2: VRRP configuration for HQ Local network redundancy<a class="headerlink" href="#step-2-vrrp-configuration-for-hq-local-network-redundancy" title="Link to this heading"></a></h3>
+<p>Here we are using VRRP as a local redundancy protocol between Hub-1 and Hub-2.
+Initially, Hub-1 operates as an Active and Hub-2 as a Standby router.
+Additionally, health-check and script are used to track uplinks and properly
+switch mastership between Hub nodes based on the upstream router
+reachability (ISP-1). <strong>Note, that before adding local paths to the scripts into
+configuration, you have to create and make them executable first</strong>.</p>
+<section id="hub-1-and-hub-2-vrrp-health-check-script">
+<h4>Hub-1 and Hub-2 VRRP health-check script:<a class="headerlink" href="#hub-1-and-hub-2-vrrp-health-check-script" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>/config/scripts/vrrp-check.sh</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#!/bin/bash
+
+eth0status=&quot;$(cat /sys/class/net/eth0/operstate | grep &#39;up&#39;)&quot;
+
+if [[ ! -z ${eth0status} ]]; then
+ eth0gw=&quot;$(ip -j r show 0.0.0.0/0 dev eth0 | awk &#39;match($0, /\&quot;gateway&quot;:\&quot;([[:digit:]\.]+)/, gw) {print gw[1]}&#39;)&quot;
+ if [[ ! -z $eth0gw ]]; then
+  /bin/ping -I eth0 -c 1 -W 1 $eth0gw &amp;&amp; exit 0 || exit 1
+ else
+  exit 1
+ fi
+else
+ #Exit 0 because eth0 down is handled by vrrp transition
+ exit 0
+fi
+</pre></div>
+</div>
+<p><strong>Note</strong>: some parts of the script might be dependent on your network topology
+and connectivity. Be careful before using it on your own devices.</p>
+</section>
+<section id="hub-1-and-hub-2-vrrp-configuration">
+<h4>Hub-1 and Hub-2 VRRP configuration:<a class="headerlink" href="#hub-1-and-hub-2-vrrp-configuration" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Hub-1</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set high-availability vrrp group HQ health-check failure-count &#39;3&#39;
+set high-availability vrrp group HQ health-check interval &#39;1&#39;
+set high-availability vrrp group HQ health-check script &#39;/config/scripts/vrrp-check.sh&#39;
+set high-availability vrrp group HQ interface &#39;eth1&#39;
+set high-availability vrrp group HQ no-preempt
+set high-availability vrrp group HQ priority &#39;200&#39;
+set high-availability vrrp group HQ rfc3768-compatibility
+set high-availability vrrp group HQ virtual-address &#39;192.168.0.254/24&#39;
+set high-availability vrrp group HQ vrid &#39;1&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Hub-2:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set high-availability vrrp group HQ health-check failure-count &#39;3&#39;
+set high-availability vrrp group HQ health-check interval &#39;1&#39;
+set high-availability vrrp group HQ health-check script &#39;/config/scripts/vrrp-check.sh&#39;
+set high-availability vrrp group HQ interface &#39;eth1&#39;
+set high-availability vrrp group HQ no-preempt
+set high-availability vrrp group HQ priority &#39;100&#39;
+set high-availability vrrp group HQ rfc3768-compatibility
+set high-availability vrrp group HQ virtual-address &#39;192.168.0.254/24&#39;
+set high-availability vrrp group HQ vrid &#39;1&#39;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="step-3-dmvpn-configuration-between-hub-and-spoke-devices">
+<h3>Step-3: DMVPN configuration between Hub and Spoke devices<a class="headerlink" href="#step-3-dmvpn-configuration-between-hub-and-spoke-devices" title="Link to this heading"></a></h3>
+<p>This section provides an example configuration of the DMVPN enabled devices.
+Hub devices are configured with static IPv4 addresses on the uplink interfaces
+while Spoke devices receive addresses dynamically from a pre-defined DHCP
+pool configured on ISP router. For redundancy purposes, we use 1 tunnel
+interface on each Hub device and 2 tunnel interfaces on Spoke devices
+destined to each of the Hubs. For the optimal tunnel operation timers are
+significantly decreased and set to the following values:</p>
+<p><strong>NHRP</strong> tunnel holding time - 30 seconds</p>
+<p><strong>IKE DPD</strong> enabled with “restart” action set, interval 3 and timeout
+30 seconds</p>
+<p><strong>Note</strong>: these values are used only for the lab demonstration and may not
+suit exclusive production networks.</p>
+<ul class="simple">
+<li><p>Hub-1:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun100 address &#39;172.16.253.134/29&#39;
+set interfaces tunnel tun100 encapsulation &#39;gre&#39;
+set interfaces tunnel tun100 multicast &#39;enable&#39;
+set interfaces tunnel tun100 parameters ip key &#39;1&#39;
+set interfaces tunnel tun100 source-address &#39;10.11.0.1&#39;
+
+set protocols nhrp tunnel tun100 cisco-authentication &#39;secret&#39;
+set protocols nhrp tunnel tun100 holding-time &#39;30&#39;
+set protocols nhrp tunnel tun100 multicast &#39;dynamic&#39;
+set protocols nhrp tunnel tun100 redirect
+set protocols nhrp tunnel tun100 shortcut
+
+set vpn ipsec esp-group ESP-HUB compression &#39;disable&#39;
+set vpn ipsec esp-group ESP-HUB lifetime &#39;1800&#39;
+set vpn ipsec esp-group ESP-HUB mode &#39;transport&#39;
+set vpn ipsec esp-group ESP-HUB pfs &#39;dh-group2&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 encryption &#39;3des&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 hash &#39;md5&#39;
+set vpn ipsec ike-group IKE-HUB close-action &#39;none&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection action &#39;restart&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection interval &#39;3&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection timeout &#39;30&#39;
+set vpn ipsec ike-group IKE-HUB ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group IKE-HUB key-exchange &#39;ikev2&#39;
+set vpn ipsec ike-group IKE-HUB lifetime &#39;3600&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 encryption &#39;aes128&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 hash &#39;sha1&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth0&#39;
+set vpn ipsec profile NHRPVPN authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec profile NHRPVPN authentication pre-shared-secret &#39;secret&#39;
+set vpn ipsec profile NHRPVPN bind tunnel &#39;tun100&#39;
+set vpn ipsec profile NHRPVPN esp-group &#39;ESP-HUB&#39;
+set vpn ipsec profile NHRPVPN ike-group &#39;IKE-HUB&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Hub-2:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun100 address &#39;172.16.254.134/29&#39;
+set interfaces tunnel tun100 encapsulation &#39;gre&#39;
+set interfaces tunnel tun100 multicast &#39;enable&#39;
+set interfaces tunnel tun100 parameters ip key &#39;2&#39;
+set interfaces tunnel tun100 source-address &#39;10.21.0.1&#39;
+
+set protocols nhrp tunnel tun100 cisco-authentication &#39;secret&#39;
+set protocols nhrp tunnel tun100 holding-time &#39;30&#39;
+set protocols nhrp tunnel tun100 multicast &#39;dynamic&#39;
+set protocols nhrp tunnel tun100 redirect
+set protocols nhrp tunnel tun100 shortcut
+
+set vpn ipsec esp-group ESP-HUB compression &#39;disable&#39;
+set vpn ipsec esp-group ESP-HUB lifetime &#39;1800&#39;
+set vpn ipsec esp-group ESP-HUB mode &#39;transport&#39;
+set vpn ipsec esp-group ESP-HUB pfs &#39;dh-group2&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 encryption &#39;3des&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 hash &#39;md5&#39;
+set vpn ipsec ike-group IKE-HUB close-action &#39;none&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection action &#39;restart&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection interval &#39;3&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection timeout &#39;30&#39;
+set vpn ipsec ike-group IKE-HUB ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group IKE-HUB key-exchange &#39;ikev2&#39;
+set vpn ipsec ike-group IKE-HUB lifetime &#39;3600&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 encryption &#39;aes128&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 hash &#39;sha1&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth0&#39;
+set vpn ipsec profile NHRPVPN authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec profile NHRPVPN authentication pre-shared-secret &#39;secret&#39;
+set vpn ipsec profile NHRPVPN bind tunnel &#39;tun100&#39;
+set vpn ipsec profile NHRPVPN esp-group &#39;ESP-HUB&#39;
+set vpn ipsec profile NHRPVPN ike-group &#39;IKE-HUB&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Spoke-1:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun100 address &#39;172.16.253.131/29&#39;
+set interfaces tunnel tun100 encapsulation &#39;gre&#39;
+set interfaces tunnel tun100 multicast &#39;enable&#39;
+set interfaces tunnel tun100 parameters ip key &#39;1&#39;
+set interfaces tunnel tun100 source-address &#39;0.0.0.0&#39;
+set interfaces tunnel tun200 address &#39;172.16.254.131/29&#39;
+set interfaces tunnel tun200 encapsulation &#39;gre&#39;
+set interfaces tunnel tun200 multicast &#39;enable&#39;
+set interfaces tunnel tun200 parameters ip key &#39;2&#39;
+set interfaces tunnel tun200 source-address &#39;0.0.0.0&#39;
+
+set protocols nhrp tunnel tun100 cisco-authentication &#39;secret&#39;
+set protocols nhrp tunnel tun100 holding-time &#39;30&#39;
+set protocols nhrp tunnel tun100 map 172.16.253.134/29 nbma-address &#39;10.11.0.1&#39;
+set protocols nhrp tunnel tun100 map 172.16.253.134/29 register
+set protocols nhrp tunnel tun100 multicast &#39;nhs&#39;
+set protocols nhrp tunnel tun100 redirect
+set protocols nhrp tunnel tun100 shortcut
+set protocols nhrp tunnel tun200 cisco-authentication &#39;secret&#39;
+set protocols nhrp tunnel tun200 holding-time &#39;30&#39;
+set protocols nhrp tunnel tun200 map 172.16.254.134/29 nbma-address &#39;10.21.0.1&#39;
+set protocols nhrp tunnel tun200 map 172.16.254.134/29 register
+set protocols nhrp tunnel tun200 multicast &#39;nhs&#39;
+set protocols nhrp tunnel tun200 redirect
+set protocols nhrp tunnel tun200 shortcut
+
+set vpn ipsec esp-group ESP-HUB compression &#39;disable&#39;
+set vpn ipsec esp-group ESP-HUB lifetime &#39;1800&#39;
+set vpn ipsec esp-group ESP-HUB mode &#39;transport&#39;
+set vpn ipsec esp-group ESP-HUB pfs &#39;dh-group2&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 encryption &#39;3des&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 hash &#39;md5&#39;
+set vpn ipsec ike-group IKE-HUB close-action &#39;none&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection action &#39;restart&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection interval &#39;3&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection timeout &#39;30&#39;
+set vpn ipsec ike-group IKE-HUB ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group IKE-HUB key-exchange &#39;ikev2&#39;
+set vpn ipsec ike-group IKE-HUB lifetime &#39;3600&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 encryption &#39;aes128&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 hash &#39;sha1&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth0&#39;
+set vpn ipsec profile NHRPVPN authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec profile NHRPVPN authentication pre-shared-secret &#39;secret&#39;
+set vpn ipsec profile NHRPVPN bind tunnel &#39;tun100&#39;
+set vpn ipsec profile NHRPVPN bind tunnel &#39;tun200&#39;
+set vpn ipsec profile NHRPVPN esp-group &#39;ESP-HUB&#39;
+set vpn ipsec profile NHRPVPN ike-group &#39;IKE-HUB&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Spoke-2:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun100 address &#39;172.16.253.132/29&#39;
+set interfaces tunnel tun100 encapsulation &#39;gre&#39;
+set interfaces tunnel tun100 multicast &#39;enable&#39;
+set interfaces tunnel tun100 parameters ip key &#39;1&#39;
+set interfaces tunnel tun100 source-address &#39;0.0.0.0&#39;
+set interfaces tunnel tun200 address &#39;172.16.254.132/29&#39;
+set interfaces tunnel tun200 encapsulation &#39;gre&#39;
+set interfaces tunnel tun200 multicast &#39;enable&#39;
+set interfaces tunnel tun200 parameters ip key &#39;2&#39;
+set interfaces tunnel tun200 source-address &#39;0.0.0.0&#39;
+
+set protocols nhrp tunnel tun100 cisco-authentication &#39;secret&#39;
+set protocols nhrp tunnel tun100 holding-time &#39;30&#39;
+set protocols nhrp tunnel tun100 map 172.16.253.134/29 nbma-address &#39;10.11.0.1&#39;
+set protocols nhrp tunnel tun100 map 172.16.253.134/29 register
+set protocols nhrp tunnel tun100 multicast &#39;nhs&#39;
+set protocols nhrp tunnel tun100 redirect
+set protocols nhrp tunnel tun100 shortcut
+set protocols nhrp tunnel tun200 cisco-authentication &#39;secret&#39;
+set protocols nhrp tunnel tun200 holding-time &#39;30&#39;
+set protocols nhrp tunnel tun200 map 172.16.254.134/29 nbma-address &#39;10.21.0.1&#39;
+set protocols nhrp tunnel tun200 map 172.16.254.134/29 register
+set protocols nhrp tunnel tun200 multicast &#39;nhs&#39;
+set protocols nhrp tunnel tun200 redirect
+set protocols nhrp tunnel tun200 shortcut
+
+set vpn ipsec esp-group ESP-HUB compression &#39;disable&#39;
+set vpn ipsec esp-group ESP-HUB lifetime &#39;1800&#39;
+set vpn ipsec esp-group ESP-HUB mode &#39;transport&#39;
+set vpn ipsec esp-group ESP-HUB pfs &#39;dh-group2&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 encryption &#39;3des&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 hash &#39;md5&#39;
+set vpn ipsec ike-group IKE-HUB close-action &#39;none&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection action &#39;restart&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection interval &#39;3&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection timeout &#39;30&#39;
+set vpn ipsec ike-group IKE-HUB ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group IKE-HUB key-exchange &#39;ikev2&#39;
+set vpn ipsec ike-group IKE-HUB lifetime &#39;3600&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 encryption &#39;aes128&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 hash &#39;sha1&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth0&#39;
+set vpn ipsec profile NHRPVPN authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec profile NHRPVPN authentication pre-shared-secret &#39;secret&#39;
+set vpn ipsec profile NHRPVPN bind tunnel &#39;tun100&#39;
+set vpn ipsec profile NHRPVPN bind tunnel &#39;tun200&#39;
+set vpn ipsec profile NHRPVPN esp-group &#39;ESP-HUB&#39;
+set vpn ipsec profile NHRPVPN ike-group &#39;IKE-HUB&#39;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Spoke-3:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set interfaces tunnel tun100 address &#39;172.16.253.133/29&#39;
+set interfaces tunnel tun100 encapsulation &#39;gre&#39;
+set interfaces tunnel tun100 multicast &#39;enable&#39;
+set interfaces tunnel tun100 parameters ip key &#39;1&#39;
+set interfaces tunnel tun100 source-address &#39;0.0.0.0&#39;
+set interfaces tunnel tun200 address &#39;172.16.254.133/29&#39;
+set interfaces tunnel tun200 encapsulation &#39;gre&#39;
+set interfaces tunnel tun200 multicast &#39;enable&#39;
+set interfaces tunnel tun200 parameters ip key &#39;2&#39;
+set interfaces tunnel tun200 source-address &#39;0.0.0.0&#39;
+
+set protocols nhrp tunnel tun100 cisco-authentication &#39;secret&#39;
+set protocols nhrp tunnel tun100 holding-time &#39;30&#39;
+set protocols nhrp tunnel tun100 map 172.16.253.134/29 nbma-address &#39;10.11.0.1&#39;
+set protocols nhrp tunnel tun100 map 172.16.253.134/29 register
+set protocols nhrp tunnel tun100 multicast &#39;nhs&#39;
+set protocols nhrp tunnel tun100 redirect
+set protocols nhrp tunnel tun100 shortcut
+set protocols nhrp tunnel tun200 cisco-authentication &#39;secret&#39;
+set protocols nhrp tunnel tun200 holding-time &#39;30&#39;
+set protocols nhrp tunnel tun200 map 172.16.254.134/29 nbma-address &#39;10.21.0.1&#39;
+set protocols nhrp tunnel tun200 map 172.16.254.134/29 register
+set protocols nhrp tunnel tun200 multicast &#39;nhs&#39;
+set protocols nhrp tunnel tun200 redirect
+set protocols nhrp tunnel tun200 shortcut
+
+set vpn ipsec esp-group ESP-HUB compression &#39;disable&#39;
+set vpn ipsec esp-group ESP-HUB lifetime &#39;1800&#39;
+set vpn ipsec esp-group ESP-HUB mode &#39;transport&#39;
+set vpn ipsec esp-group ESP-HUB pfs &#39;dh-group2&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec esp-group ESP-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 encryption &#39;3des&#39;
+set vpn ipsec esp-group ESP-HUB proposal 2 hash &#39;md5&#39;
+set vpn ipsec ike-group IKE-HUB close-action &#39;none&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection action &#39;restart&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection interval &#39;3&#39;
+set vpn ipsec ike-group IKE-HUB dead-peer-detection timeout &#39;30&#39;
+set vpn ipsec ike-group IKE-HUB ikev2-reauth &#39;no&#39;
+set vpn ipsec ike-group IKE-HUB key-exchange &#39;ikev2&#39;
+set vpn ipsec ike-group IKE-HUB lifetime &#39;3600&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 encryption &#39;aes256&#39;
+set vpn ipsec ike-group IKE-HUB proposal 1 hash &#39;sha1&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 dh-group &#39;2&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 encryption &#39;aes128&#39;
+set vpn ipsec ike-group IKE-HUB proposal 2 hash &#39;sha1&#39;
+set vpn ipsec ipsec-interfaces interface &#39;eth0&#39;
+set vpn ipsec profile NHRPVPN authentication mode &#39;pre-shared-secret&#39;
+set vpn ipsec profile NHRPVPN authentication pre-shared-secret &#39;secret&#39;
+set vpn ipsec profile NHRPVPN bind tunnel &#39;tun100&#39;
+set vpn ipsec profile NHRPVPN bind tunnel &#39;tun200&#39;
+set vpn ipsec profile NHRPVPN esp-group &#39;ESP-HUB&#39;
+set vpn ipsec profile NHRPVPN ike-group &#39;IKE-HUB&#39;
+</pre></div>
+</div>
+</section>
+<section id="step-4-enabling-ebgp-as-a-dynamic-routing-protocol-between-hubs-and-spokes">
+<h3>Step-4: Enabling eBGP as a Dynamic Routing Protocol between Hubs and Spokes<a class="headerlink" href="#step-4-enabling-ebgp-as-a-dynamic-routing-protocol-between-hubs-and-spokes" title="Link to this heading"></a></h3>
+<p>For the simplified and better network management we’re using eBGP for routing
+information exchange between devices. As we’re using Active-Standby mode in
+this example, Hub-2 is configured with AS-prepand as an export route-policy
+and VRRP transition scripts are used for switching mastership based on the
+current link/device state. Also, we use multihop BFD for faster eBGP failure
+detection.</p>
+<section id="hub-1-and-hub-2-vrrp-transition-scripts">
+<h4>Hub-1 and Hub-2 VRRP transition scripts:<a class="headerlink" href="#hub-1-and-hub-2-vrrp-transition-scripts" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>/config/scripts/vrrp-master.sh</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#!/bin/vbash
+
+if [ $(id -gn) != vyattacfg ]; then
+    exec sg vyattacfg &quot;$0 $*&quot;
+fi
+
+source /opt/vyatta/etc/functions/script-template
+
+configure
+delete protocols bgp 65000 peer-group DMVPN address-family ipv4-unicast route-map export AS65000-PREP
+commit
+
+exit
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>/config/scripts/vrrp-fail.sh</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#!/bin/vbash
+
+if [ $(id -gn) != vyattacfg ]; then
+    exec sg vyattacfg &quot;$0 $*&quot;
+fi
+
+source /opt/vyatta/etc/functions/script-template
+
+configure
+set protocols bgp 65000 peer-group DMVPN address-family ipv4-unicast route-map export AS65000-PREP
+commit
+
+exit
+</pre></div>
+</div>
+<p><strong>Note</strong>: some parts of the script might be dependent on your network topology
+and connectivity. Be careful before using it on your own devices.</p>
+</section>
+<section id="hub-devices-configuration">
+<h4>Hub devices configuration:<a class="headerlink" href="#hub-devices-configuration" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Hub-1:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set high-availability vrrp group HQ transition-script backup &#39;/config/scripts/vrrp-fail.sh&#39;
+set high-availability vrrp group HQ transition-script fault &#39;/config/scripts/vrrp-fail.sh&#39;
+set high-availability vrrp group HQ transition-script master &#39;/config/scripts/vrrp-master.sh&#39;
+set high-availability vrrp group HQ transition-script stop &#39;/config/scripts/vrrp-fail.sh&#39;
+
+set policy route-map AS65000-PREP rule 1 action &#39;permit&#39;
+set policy route-map AS65000-PREP rule 1 set as-path-prepend &#39;65000 65000 65000&#39;
+
+set protocols bfd peer 172.16.253.131 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.253.131 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.253.131 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.253.131 multihop
+set protocols bfd peer 172.16.253.131 source address &#39;172.16.253.134&#39;
+set protocols bfd peer 172.16.253.132 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.253.132 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.253.132 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.253.132 multihop
+set protocols bfd peer 172.16.253.132 source address &#39;172.16.253.134&#39;
+set protocols bfd peer 172.16.253.133 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.253.133 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.253.133 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.253.133 multihop
+set protocols bfd peer 172.16.253.133 source address &#39;172.16.253.134&#39;
+
+set protocols bgp 65000 address-family ipv4-unicast network 192.168.0.0/24
+set protocols bgp 65000 neighbor 172.16.253.131 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.253.131 remote-as &#39;65001&#39;
+set protocols bgp 65000 neighbor 172.16.253.132 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.253.132 remote-as &#39;65002&#39;
+set protocols bgp 65000 neighbor 172.16.253.133 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.253.133 remote-as &#39;65003&#39;
+set protocols bgp 65000 parameters log-neighbor-changes
+set protocols bgp 65000 parameters network-import-check
+set protocols bgp 65000 peer-group DMVPN bfd
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Hub-2:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set high-availability vrrp group HQ transition-script backup &#39;/config/scripts/vrrp-fail.sh&#39;
+set high-availability vrrp group HQ transition-script fault &#39;/config/scripts/vrrp-fail.sh&#39;
+set high-availability vrrp group HQ transition-script master &#39;/config/scripts/vrrp-master.sh&#39;
+set high-availability vrrp group HQ transition-script stop &#39;/config/scripts/vrrp-fail.sh&#39;
+
+set policy route-map AS65000-PREP rule 1 action &#39;permit&#39;
+set policy route-map AS65000-PREP rule 1 set as-path-prepend &#39;65000 65000 65000&#39;
+
+set protocols bfd peer 172.16.254.131 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.254.131 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.254.131 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.254.131 multihop
+set protocols bfd peer 172.16.254.131 source address &#39;172.16.254.134&#39;
+set protocols bfd peer 172.16.254.132 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.254.132 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.254.132 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.254.132 multihop
+set protocols bfd peer 172.16.254.132 source address &#39;172.16.254.134&#39;
+set protocols bfd peer 172.16.254.133 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.254.133 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.254.133 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.254.133 multihop
+set protocols bfd peer 172.16.254.133 source address &#39;172.16.254.134&#39;
+
+set protocols bgp 65000 address-family ipv4-unicast network 192.168.0.0/24
+set protocols bgp 65000 neighbor 172.16.254.131 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.254.131 remote-as &#39;65001&#39;
+set protocols bgp 65000 neighbor 172.16.254.132 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.254.132 remote-as &#39;65002&#39;
+set protocols bgp 65000 neighbor 172.16.254.133 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.254.133 remote-as &#39;65003&#39;
+set protocols bgp 65000 parameters log-neighbor-changes
+set protocols bgp 65000 parameters network-import-check
+set protocols bgp 65000 peer-group DMVPN address-family ipv4-unicast route-map export &#39;AS65000-PREP&#39;
+set protocols bgp 65000 peer-group DMVPN bfd
+</pre></div>
+</div>
+</section>
+<section id="spoke-devices-configuration">
+<h4>Spoke devices configuration:<a class="headerlink" href="#spoke-devices-configuration" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Spoke-1:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols bfd peer 172.16.253.134 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.253.134 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.253.134 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.253.134 multihop
+set protocols bfd peer 172.16.253.134 source address &#39;172.16.253.131&#39;
+set protocols bfd peer 172.16.254.134 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.254.134 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.254.134 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.254.134 multihop
+set protocols bfd peer 172.16.254.134 source address &#39;172.16.254.131&#39;
+
+set protocols bgp 65001 address-family ipv4-unicast network 192.168.1.0/24
+set protocols bgp 65001 neighbor 172.16.253.134 address-family ipv4-unicast
+set protocols bgp 65001 neighbor 172.16.253.134 bfd
+set protocols bgp 65001 neighbor 172.16.253.134 remote-as &#39;65000&#39;
+set protocols bgp 65001 neighbor 172.16.254.134 address-family ipv4-unicast
+set protocols bgp 65001 neighbor 172.16.254.134 bfd
+set protocols bgp 65001 neighbor 172.16.254.134 remote-as &#39;65000&#39;
+set protocols bgp 65001 parameters log-neighbor-changes
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Spoke-2:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols bfd peer 172.16.253.134 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.253.134 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.253.134 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.253.134 multihop
+set protocols bfd peer 172.16.253.134 source address &#39;172.16.253.132&#39;
+set protocols bfd peer 172.16.254.134 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.254.134 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.254.134 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.254.134 multihop
+set protocols bfd peer 172.16.254.134 source address &#39;172.16.254.132&#39;
+
+set protocols bgp 65002 address-family ipv4-unicast network 192.168.2.0/24
+set protocols bgp 65002 neighbor 172.16.253.134 address-family ipv4-unicast
+set protocols bgp 65002 neighbor 172.16.253.134 bfd
+set protocols bgp 65002 neighbor 172.16.253.134 remote-as &#39;65000&#39;
+set protocols bgp 65002 neighbor 172.16.254.134 address-family ipv4-unicast
+set protocols bgp 65002 neighbor 172.16.254.134 bfd
+set protocols bgp 65002 neighbor 172.16.254.134 remote-as &#39;65000&#39;
+set protocols bgp 65002 parameters log-neighbor-changes
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Spoke-3:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set protocols bfd peer 172.16.253.134 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.253.134 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.253.134 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.253.134 multihop
+set protocols bfd peer 172.16.253.134 source address &#39;172.16.253.133&#39;
+set protocols bfd peer 172.16.254.134 interval multiplier &#39;3&#39;
+set protocols bfd peer 172.16.254.134 interval receive &#39;300&#39;
+set protocols bfd peer 172.16.254.134 interval transmit &#39;300&#39;
+set protocols bfd peer 172.16.254.134 multihop
+set protocols bfd peer 172.16.254.134 source address &#39;172.16.254.133&#39;
+
+set protocols bgp 65003 address-family ipv4-unicast network 192.168.3.0/24
+set protocols bgp 65003 neighbor 172.16.253.134 address-family ipv4-unicast
+set protocols bgp 65003 neighbor 172.16.253.134 bfd
+set protocols bgp 65003 neighbor 172.16.253.134 remote-as &#39;65000&#39;
+set protocols bgp 65003 neighbor 172.16.254.134 address-family ipv4-unicast
+set protocols bgp 65003 neighbor 172.16.254.134 bfd
+set protocols bgp 65003 neighbor 172.16.254.134 remote-as &#39;65000&#39;
+set protocols bgp 65003 parameters log-neighbor-changes
+</pre></div>
+</div>
+<p><strong>Note</strong>: In case if you’re using VyOS version that has a VRRP transition
+scripts issues after a device reboot, as a temporary solution you may add
+postconfig-bootup script that reloads <strong>keepalived</strong> process additionally after
+the device booted.</p>
+<ul class="simple">
+<li><p>Hub devices /config/scripts/vyos-postconfig-bootup.script:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#!/bin/sh
+# This script is executed at boot time after VyOS configuration is fully applied.
+# Any modifications required to work around unfixed bugs
+# or use services not available through the VyOS CLI system can be placed here.
+
+echo &quot;Reloading VRRP process&quot;
+sudo systemctl restart keepalived.service
+echo &quot;VRRP process reload completed&quot;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="step-5-verification">
+<h3>Step-5: Verification<a class="headerlink" href="#step-5-verification" title="Link to this heading"></a></h3>
+<p>Now, it’s time to check that all protocols are working as expected and mastership
+during the failover switches correctly between Hub devices.</p>
+<ul class="simple">
+<li><p>Checking VRRP state between Hub-1 and Hub-2:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@Hub-1:~$ show vrrp
+Name    Interface      VRID  State      Priority  Last Transition
+------  -----------  ------  -------  ----------  -----------------
+HQ      eth1v1            1  MASTER          200  14s
+
+vyos@Hub-2:~$ show vrrp
+Name    Interface      VRID  State      Priority  Last Transition
+------  -----------  ------  -------  ----------  -----------------
+HQ      eth1v1            1  BACKUP          100  29s
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Checking NHRP and eBGP sessions between Hub and Spoke devices:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@Hub-1:~$ show nhrp tunnel
+Status: ok
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.253.135/32
+Alias-Address: 172.16.253.134
+Flags: up
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.253.134/32
+Flags: up
+
+Interface: tun100
+Type: dynamic
+Protocol-Address: 172.16.253.131/32
+NBMA-Address: 10.11.1.11
+Flags: up
+Expires-In: 0:23
+
+Interface: tun100
+Type: dynamic
+Protocol-Address: 172.16.253.133/32
+NBMA-Address: 10.31.1.11
+Flags: up
+Expires-In: 0:22
+
+Interface: tun100
+Type: dynamic
+Protocol-Address: 172.16.253.132/32
+NBMA-Address: 10.21.1.11
+Flags: up
+Expires-In: 0:21
+
+vyos@Hub-1:~$ show bgp summary
+
+IPv4 Unicast Summary:
+BGP router identifier 192.168.0.1, local AS number 65000 vrf-id 0
+BGP table version 20
+RIB entries 7, using 1344 bytes of memory
+Peers 3, using 64 KiB of memory
+Peer groups 1, using 64 bytes of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt
+172.16.253.131  4      65001     26519     26526        0    0    0 00:43:38            1        4
+172.16.253.132  4      65002     26545     26540        0    0    0 00:46:36            1        4
+172.16.253.133  4      65003     26528     26520        0    0    0 00:41:59            1        4
+
+Total number of neighbors 3
+
+
+vyos@Hub-2:~$ show nhrp tunnel
+Status: ok
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.254.135/32
+Alias-Address: 172.16.254.134
+Flags: up
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.254.134/32
+Flags: up
+
+Interface: tun100
+Type: dynamic
+Protocol-Address: 172.16.254.132/32
+NBMA-Address: 10.21.1.11
+Flags: up
+Expires-In: 0:28
+
+Interface: tun100
+Type: dynamic
+Protocol-Address: 172.16.254.131/32
+NBMA-Address: 10.11.1.11
+Flags: up
+Expires-In: 0:21
+
+Interface: tun100
+Type: dynamic
+Protocol-Address: 172.16.254.133/32
+NBMA-Address: 10.31.1.11
+Flags: up
+Expires-In: 0:20
+
+vyos@Hub-2:~$ show bgp summary
+
+IPv4 Unicast Summary:
+BGP router identifier 192.168.0.2, local AS number 65000 vrf-id 0
+BGP table version 14
+RIB entries 7, using 1344 bytes of memory
+Peers 3, using 64 KiB of memory
+Peer groups 1, using 64 bytes of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt
+172.16.254.131  4      65001     26516     26516        0    0    0 00:43:03            1        4
+172.16.254.132  4      65002     26563     26562        0    0    0 00:48:27            1        4
+172.16.254.133  4      65003     26518     26516        0    0    0 00:42:20            1        4
+
+Total number of neighbors 3
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Checking BFD sessions between Hub and Spoke devices:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@Hub-1:~$ show protocols bfd peers
+Session count: 6
+SessionId  LocalAddress                             PeerAddress                             Status
+=========  ============                             ===========                             ======
+3600626867 172.16.253.134                           172.16.253.133                          up
+1123939978 172.16.253.134                           172.16.253.131                          up
+374394280  172.16.253.134                           172.16.253.132                          up
+1786735466 172.16.253.134                           172.16.253.132                          up
+1440522544 172.16.253.134                           172.16.253.131                          up
+1106910911 172.16.253.134                           172.16.253.133                          up
+
+
+vyos@Hub-2:~$ show protocols bfd peers
+Session count: 6
+SessionId  LocalAddress                             PeerAddress                             Status
+=========  ============                             ===========                             ======
+2442966178 172.16.254.134                           172.16.254.133                          up
+393258775  172.16.254.134                           172.16.254.131                          up
+2990308682 172.16.254.134                           172.16.254.133                          up
+2267910949 172.16.254.134                           172.16.254.132                          up
+3542474595 172.16.254.134                           172.16.254.131                          up
+4239538185 172.16.254.134                           172.16.254.132                          up
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Checking routing information and connectivity between Hub and Spoke devices:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@Hub-1:~$ show ip bgp
+BGP table version is 20, local router ID is 192.168.0.1, vrf id 0
+Default local pref 100, local AS 65000
+Status codes:  s suppressed, d damped, h history, * valid, &gt; best, = multipath,
+               i internal, r RIB-failure, S Stale, R Removed
+Nexthop codes: @NNN nexthop&#39;s vrf id, &lt; announce-nh-self
+Origin codes:  i - IGP, e - EGP, ? - incomplete
+
+   Network          Next Hop            Metric LocPrf Weight Path
+*&gt; 192.168.0.0/24   0.0.0.0                  0         32768 i
+*&gt; 192.168.1.0/24   172.16.253.131           0             0 65001 i
+*&gt; 192.168.2.0/24   172.16.253.132           0             0 65002 i
+*&gt; 192.168.3.0/24   172.16.253.133           0             0 65003 i
+
+Displayed  4 routes and 4 total paths
+
+
+vyos@Hub-2:~$ show ip bgp
+BGP table version is 14, local router ID is 192.168.0.2, vrf id 0
+Default local pref 100, local AS 65000
+Status codes:  s suppressed, d damped, h history, * valid, &gt; best, = multipath,
+               i internal, r RIB-failure, S Stale, R Removed
+Nexthop codes: @NNN nexthop&#39;s vrf id, &lt; announce-nh-self
+Origin codes:  i - IGP, e - EGP, ? - incomplete
+
+   Network          Next Hop            Metric LocPrf Weight Path
+*&gt; 192.168.0.0/24   0.0.0.0                  0         32768 i
+*&gt; 192.168.1.0/24   172.16.254.131           0             0 65001 i
+*&gt; 192.168.2.0/24   172.16.254.132           0             0 65002 i
+*&gt; 192.168.3.0/24   172.16.254.133           0             0 65003 i
+
+Displayed  4 routes and 4 total paths
+
+
+vyos@Spoke-1:~$ show ip bgp
+BGP table version is 19, local router ID is 192.168.1.1, vrf id 0
+Default local pref 100, local AS 65001
+Status codes:  s suppressed, d damped, h history, * valid, &gt; best, = multipath,
+               i internal, r RIB-failure, S Stale, R Removed
+Nexthop codes: @NNN nexthop&#39;s vrf id, &lt; announce-nh-self
+Origin codes:  i - IGP, e - EGP, ? - incomplete
+
+   Network          Next Hop            Metric LocPrf Weight Path
+*  192.168.0.0/24   172.16.254.134           0             0 65000 65000 65000 65000 i
+*&gt;                  172.16.253.134           0             0 65000 i
+*&gt; 192.168.1.0/24   0.0.0.0                  0         32768 i
+*  192.168.2.0/24   172.16.254.132                         0 65000 65000 65000 65000 65002 i
+*&gt;                  172.16.253.132                         0 65000 65002 i
+*  192.168.3.0/24   172.16.254.133                         0 65000 65000 65000 65000 65003 i
+*&gt;                  172.16.253.133                         0 65000 65003 i
+
+Displayed  4 routes and 7 total paths
+</pre></div>
+</div>
+<p>As you can see, Hub-2 announces routes with longer(prepended) AS path as
+we’ve configured it previously, those, traffic towards HQ subnet will be
+forwarded over Hub-1 which is operating as an Active VRRP router. Let’s
+check connectivity and the path from Spoke-1 to the HQ local network:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@Spoke-1:~$ ping 192.168.0.10 count 5 interface 192.168.1.1
+PING 192.168.0.10 (192.168.0.10) from 192.168.1.1 : 56(84) bytes of data.
+64 bytes from 192.168.0.10: icmp_seq=1 ttl=63 time=3.50 ms
+64 bytes from 192.168.0.10: icmp_seq=2 ttl=63 time=2.45 ms
+64 bytes from 192.168.0.10: icmp_seq=3 ttl=63 time=2.34 ms
+64 bytes from 192.168.0.10: icmp_seq=4 ttl=63 time=2.20 ms
+64 bytes from 192.168.0.10: icmp_seq=5 ttl=63 time=2.44 ms
+
+--- 192.168.0.10 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 11ms
+rtt min/avg/max/mdev = 2.195/2.583/3.496/0.465 ms
+
+vyos@Spoke-1:~$ traceroute 192.168.0.10
+traceroute to 192.168.0.10 (192.168.0.10), 30 hops max, 60 byte packets
+ 1  172.16.253.134 (172.16.253.134)  0.913 ms  0.884 ms  0.819 ms
+ 2  192.168.0.10 (192.168.0.10)  1.352 ms  1.446 ms  1.391 ms
+</pre></div>
+</div>
+<p>From the output, we can confirm successful connectivity between Spoke-1 and HQ
+local networks. From the traceroute we see that the traffic pass through the
+Hub-1.</p>
+<p>Now, let’s check traffic between Spoke sites. Based on our configuration, Spoke
+sites are using shortcut for direct reachability between each other. First, let’s
+check NHRP tunnels before passing the traffic between Spoke-1 and Spoke-2:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@Spoke-1:~$ show nhrp tunnel
+Status: ok
+
+Interface: tun200
+Type: local
+Protocol-Address: 172.16.254.135/32
+Alias-Address: 172.16.254.131
+Flags: up
+
+Interface: tun200
+Type: local
+Protocol-Address: 172.16.254.131/32
+Flags: up
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.253.135/32
+Alias-Address: 172.16.253.131
+Flags: up
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.253.131/32
+Flags: up
+
+Interface: tun200
+Type: static
+Protocol-Address: 172.16.254.134/29
+NBMA-Address: 10.21.0.1
+Flags: used up
+
+Interface: tun100
+Type: static
+Protocol-Address: 172.16.253.134/29
+NBMA-Address: 10.11.0.1
+Flags: used up
+
+vyos@Spoke-2:~$ show nhrp tunnel
+Status: ok
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.253.135/32
+Alias-Address: 172.16.253.132
+Flags: up
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.253.132/32
+Flags: up
+
+Interface: tun200
+Type: local
+Protocol-Address: 172.16.254.135/32
+Alias-Address: 172.16.254.132
+Flags: up
+
+Interface: tun200
+Type: local
+Protocol-Address: 172.16.254.132/32
+Flags: up
+
+Interface: tun100
+Type: static
+Protocol-Address: 172.16.253.134/29
+NBMA-Address: 10.11.0.1
+Flags: used up
+
+Interface: tun200
+Type: static
+Protocol-Address: 172.16.254.134/29
+NBMA-Address: 10.21.0.1
+</pre></div>
+</div>
+<p>After passing traffic we could see that there is additional shortcut tunnel
+created between Spoke-1 and Spoke-2 for the direct communication:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vyos@Spoke-1:~$ ping 192.168.2.1 count 5 interface 192.168.1.1
+PING 192.168.2.1 (192.168.2.1) from 192.168.1.1 : 56(84) bytes of data.
+64 bytes from 192.168.2.1: icmp_seq=1 ttl=64 time=1.03 ms
+64 bytes from 192.168.2.1: icmp_seq=2 ttl=64 time=0.820 ms
+64 bytes from 192.168.2.1: icmp_seq=3 ttl=64 time=1.13 ms
+64 bytes from 192.168.2.1: icmp_seq=4 ttl=63 time=1.41 ms
+64 bytes from 192.168.2.1: icmp_seq=5 ttl=64 time=0.988 ms
+
+--- 192.168.2.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 10ms
+rtt min/avg/max/mdev = 0.820/1.075/1.412/0.197 ms
+
+vyos@Spoke-1:~$ traceroute 192.168.2.1
+traceroute to 192.168.2.1 (192.168.2.1), 30 hops max, 60 byte packets
+ 1  192.168.2.1 (192.168.2.1)  1.172 ms  1.109 ms  1.151 ms
+
+vyos@Spoke-1:~$ show nhrp tunnel
+Status: ok
+
+Interface: tun200
+Type: local
+Protocol-Address: 172.16.254.135/32
+Alias-Address: 172.16.254.131
+Flags: up
+
+Interface: tun200
+Type: local
+Protocol-Address: 172.16.254.131/32
+Flags: up
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.253.135/32
+Alias-Address: 172.16.253.131
+Flags: up
+
+Interface: tun100
+Type: local
+Protocol-Address: 172.16.253.131/32
+Flags: up
+
+Interface: tun200
+Type: static
+Protocol-Address: 172.16.254.134/29
+NBMA-Address: 10.21.0.1
+Flags: used up
+
+____________________________________
+Interface: tun100
+Type: cached
+Protocol-Address: 172.16.253.132/32
+NBMA-Address: 10.21.1.11
+Flags: used up
+Expires-In: 0:24
+____________________________________
+
+Interface: tun100
+Type: static
+Protocol-Address: 172.16.253.134/29
+NBMA-Address: 10.11.0.1
+Flags: used up
+</pre></div>
+</div>
+<p>The same applies to the rest of the devices and works with the same logic.
+As we’ve already confirmed successfull connectivity between Hub and Spoke
+devices, let’s check failover process.</p>
+<ul class="simple">
+<li><p>Failover on the health-check failure on Hub-1:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># disabling interface towards Hub-1 on ISP router
+vyos@ISP1:~$ configure
+[edit]
+vyos@ISP1# set interfaces ethernet eth0 disable
+[edit]
+vyos@ISP1# commit
+[edit]
+vyos@ISP1#
+
+
+# checking VRRP state and eBGP configuration on Hub-1:
+vyos@Hub-1:~$ show vrrp
+Name    Interface      VRID  State      Priority  Last Transition
+------  -----------  ------  -------  ----------  -----------------
+HQ      eth1v1            1  FAULT           200  1m15s
+
+vyos@Hub-1:~$ show configuration commands | match bgp
+set protocols bgp 65000 address-family ipv4-unicast network 192.168.0.0/24
+set protocols bgp 65000 neighbor 172.16.253.131 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.253.131 remote-as &#39;65001&#39;
+set protocols bgp 65000 neighbor 172.16.253.132 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.253.132 remote-as &#39;65002&#39;
+set protocols bgp 65000 neighbor 172.16.253.133 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.253.133 remote-as &#39;65003&#39;
+set protocols bgp 65000 parameters log-neighbor-changes
+set protocols bgp 65000 peer-group DMVPN address-family ipv4-unicast route-map export &#39;AS65000-PREP&#39;
+set protocols bgp 65000 peer-group DMVPN bfd
+
+
+# consecutive pings check from Spoke-1 to the HQ local network during the failure
+--- 192.168.0.10 ping statistics ---
+223 packets transmitted, 219 received, 1.79372% packet loss, time 679ms
+rtt min/avg/max/mdev = 0.918/2.191/2.957/0.364 ms
+vyos@Spoke-1:~$
+
+
+# consecutive pings check from Spoke-3 to the Spoke-2 local network during the failure
+--- 192.168.2.1 ping statistics ---
+265 packets transmitted, 265 received, 0% packet loss, time 690ms
+rtt min/avg/max/mdev = 0.663/1.128/2.272/0.285 ms
+vyos@Spoke-3:~$
+</pre></div>
+</div>
+<p><strong>Note</strong>: After bringing ISP interface towards Hub-1 back to UP state,
+VRRP state will remain unchanged due to “no-preempt” option enabled
+under the VRRP configuration on the Hub-1 and Hub-2 and will be changed
+only during link/device failure on Hub-2.</p>
+<ul class="simple">
+<li><p>Failover during Hub-2 device failure:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># Checking VRRP state and eBGP configuration on Hub-2 before reboot
+vyos@Hub-2:~$ show vrrp
+Name    Interface      VRID  State      Priority  Last Transition
+------  -----------  ------  -------  ----------  -----------------
+HQ      eth1v1            1  MASTER          100  20m22s
+
+vyos@Hub-2:~$ show configuration commands | match bgp
+set protocols bgp 65000 address-family ipv4-unicast network 192.168.0.0/24
+set protocols bgp 65000 neighbor 172.16.254.131 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.254.131 remote-as &#39;65001&#39;
+set protocols bgp 65000 neighbor 172.16.254.132 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.254.132 remote-as &#39;65002&#39;
+set protocols bgp 65000 neighbor 172.16.254.133 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.254.133 remote-as &#39;65003&#39;
+set protocols bgp 65000 parameters log-neighbor-changes
+set protocols bgp 65000 peer-group DMVPN address-family ipv4-unicast route-map
+set protocols bgp 65000 peer-group DMVPN bfd
+
+
+# Rebooting Hub-2
+vyos@Hub-2:~$ reboot
+Are you sure you want to reboot this system? [y/N]  y
+
+
+# Checking VRRP state and eBGP configuration on Hub-1
+vyos@Hub-1:~$ show vrrp
+Name    Interface      VRID  State      Priority  Last Transition
+------  -----------  ------  -------  ----------  -----------------
+HQ      eth1v1            1  MASTER          200  1m57s
+
+vyos@Hub-1:~$ show configuration commands | match bgp
+set protocols bgp 65000 address-family ipv4-unicast network 192.168.0.0/24
+set protocols bgp 65000 neighbor 172.16.253.131 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.253.131 remote-as &#39;65001&#39;
+set protocols bgp 65000 neighbor 172.16.253.132 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.253.132 remote-as &#39;65002&#39;
+set protocols bgp 65000 neighbor 172.16.253.133 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.253.133 remote-as &#39;65003&#39;
+set protocols bgp 65000 parameters log-neighbor-changes
+set protocols bgp 65000 peer-group DMVPN address-family ipv4-unicast route-map
+set protocols bgp 65000 peer-group DMVPN bfd
+
+
+# Checking VRRP state and eBGP configuration on Hub-2 after reboot completed
+vyos@Hub-2:~$ show vrrp
+Name    Interface      VRID  State      Priority  Last Transition
+------  -----------  ------  -------  ----------  -----------------
+HQ      eth1v1            1  BACKUP          100  1m46s
+
+vyos@Hub-2:~$ show configuration commands | match bgp
+set protocols bgp 65000 address-family ipv4-unicast network 192.168.0.0/24
+set protocols bgp 65000 neighbor 172.16.254.131 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.254.131 remote-as &#39;65001&#39;
+set protocols bgp 65000 neighbor 172.16.254.132 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.254.132 remote-as &#39;65002&#39;
+set protocols bgp 65000 neighbor 172.16.254.133 peer-group &#39;DMVPN&#39;
+set protocols bgp 65000 neighbor 172.16.254.133 remote-as &#39;65003&#39;
+set protocols bgp 65000 parameters log-neighbor-changes
+set protocols bgp 65000 peer-group DMVPN address-family ipv4-unicast route-map export &#39;AS65000-PREP&#39;
+set protocols bgp 65000 peer-group DMVPN bfd
+
+
+# consecutive pings check from Spoke-1 to the HQ local network during the failure
+--- 192.168.0.10 ping statistics ---
+1182 packets transmitted, 1182 received, 0% packet loss, time 1921ms
+rtt min/avg/max/mdev = 0.890/1.692/3.305/0.503 ms
+vyos@Spoke-1:~$
+
+
+# consecutive pings check from Spoke-3 to the Spoke-2 local network during the failure
+--- 192.168.2.1 ping statistics ---
+1186 packets transmitted, 1186 received, 0% packet loss, time 2100ms
+rtt min/avg/max/mdev = 0.506/1.236/8.497/0.369 ms
+vyos@Spoke-3:~$
+</pre></div>
+</div>
+<p>From the results, we can see that the switchover performed as expected with
+0 packets loss both from Spoke-1 to HQ and Spoke-3 to Spoke-2 networks.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="wan-load-balancing.html" class="btn btn-neutral float-left" title="WAN Load Balancer examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="autotest/tunnelbroker/tunnelbroker.html" class="btn btn-neutral float-right" title="Tunnelbroker.net (IPv6)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.3/_static/css/version-picker.css"/><script src="/en/1.3/_static/js/version-picker.js"></script></body>
+</html>

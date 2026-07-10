@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building VyOS &mdash; VyOS 1.2.x (crux) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css" />
+
+  
+    <link rel="shortcut icon" href="../_static/vyos-logo-icon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="copyright" title="Copyright" href="../copyright.html" />
+    <link rel="next" title="Documentation" href="../documentation.html" />
+    <link rel="prev" title="Upstream packages" href="upstream-packages.html" />
+    <link href="../_static/css/custom.css" rel="stylesheet" type="text/css">
+
+<meta name="readthedocs-project-slug" content="vyos" /><meta name="readthedocs-version-slug" content="1.2" /><meta name="readthedocs-resolver-filename" content="/contributing/build-vyos.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VyOS
+              <img src="../_static/vyos-logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                1.2
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introducing/history.html">History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/index.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">First Steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and Image Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html#configuration-overview">Configuration Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandtree/index.html">Command tree</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Adminguide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation/index.html">Operation Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../automation/index.html">VyOS Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configexamples/index.html">Configuration Blueprints</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contributing</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="issues-features.html">Issues and Feature requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html">Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vyos_cli.html">The VyOS CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coding_guidelines.html">Python Coding Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upstream-packages.html">Upstream packages</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Building VyOS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#docker">Docker</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#installing-docker-and-prerequisites">Installing Docker and prerequisites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#build-docker-container">Build Docker Container</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#build-iso">Build ISO</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#from-source">From source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#customizing-the-build">Customizing the build</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../copyright.html">Copyright Notice</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VyOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Contributing</a></li>
+      <li class="breadcrumb-item active">Building VyOS</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/contributing/build-vyos.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="building-vyos">
+<span id="build"></span><h1>Building VyOS<a class="headerlink" href="#building-vyos" title="Permalink to this heading"></a></h1>
+<p>There are different ways you can build VyOS.</p>
+<p>Building using a <a class="reference internal" href="#build-docker"><span class="std std-ref">Docker</span></a> container, although not the only way, is the
+easiest way as all dependencies are managed for you. It also allows you to
+build ARM images on a x86 host.</p>
+<p>However, you can also set up your own build machine and <a class="reference internal" href="#build-source"><span class="std std-ref">build from source</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Starting with VyOS 1.2 the release model of VyOS has changed.
+VyOS is now <strong>free as in speech, but not as in beer</strong>. This means
+that while VyOS is still an open source project, the release ISOs are no
+longer free and can only be obtained via subscription, or by contributing
+to the community.</p>
+<p>The source code remains public and an ISO can be built
+using the process outlined here.</p>
+</div>
+<section id="docker">
+<span id="build-docker"></span><h2>Docker<a class="headerlink" href="#docker" title="Permalink to this heading"></a></h2>
+<p>This will guide you though the process of building a VyOS ISO using
+<a class="reference external" href="https://www.docker.com">Docker</a>. This process has been tested on clean installs of Debian
+Jessie, Stretch, and Buster.</p>
+<section id="installing-docker-and-prerequisites">
+<h3>Installing <a class="reference external" href="https://www.docker.com">Docker</a> and prerequisites<a class="headerlink" href="#installing-docker-and-prerequisites" title="Permalink to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo apt-get update
+$ sudo apt-get install -y apt-transport-https ca-certificates curl gnupg2 \
+      software-properties-common
+$ curl -fsSL https://download.docker.com/linux/debian/gpg | sudo apt-key add -
+$ sudo add-apt-repository &quot;deb [arch=amd64] \
+      https://download.docker.com/linux/debian $(lsb_release -cs) stable&quot;
+$ sudo apt-get update
+$ sudo apt-get install -y docker-ce
+</pre></div>
+</div>
+<p>To be able to use <a class="reference external" href="https://www.docker.com">Docker</a>, the current non-root user should be added to the
+<code class="docutils literal notranslate"><span class="pre">docker</span></code> group by calling: <code class="docutils literal notranslate"><span class="pre">usermod</span> <span class="pre">-aG</span> <span class="pre">docker</span> <span class="pre">yourusername</span></code></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is recommended to use that non-root user for the remaining steps.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The build process needs to be built on a local file system, building
+on SMB or NFS shares will result in the container failing to build properly!</p>
+</div>
+</section>
+<section id="build-docker-container">
+<h3>Build Docker Container<a class="headerlink" href="#build-docker-container" title="Permalink to this heading"></a></h3>
+<p>The container can built by hand or by fetching the pre-built one from
+DockerHub. Using the pre-built containers from the <a class="reference external" href="https://hub.docker.com/u/vyos">VyOS DockerHub organisation</a>
+will ensure that the container is always up-to-date. A rebuild is triggered
+once the container changes (please note this will take 2-3 hours after pushing
+to the vyos-build repository).</p>
+<p>To manually download the container, run:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ docker pull vyos/vyos-build:crux
+</pre></div>
+</div>
+<p>The container can always be built directly from source:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ git clone -b crux --single-branch https://github.com/vyos/vyos-build # For VyOS 1.2
+$ git clone -b master --single-branch https://github.com/vyos/vyos-build # For rolling release
+$ cd vyos-build
+$ docker build -t vyos/vyos-build:crux docker # For VyOS 1.2
+$ docker build -t vyos/vyos-build docker # For rolling release
+</pre></div>
+</div>
+</section>
+<section id="build-iso">
+<h3>Build ISO<a class="headerlink" href="#build-iso" title="Permalink to this heading"></a></h3>
+<p>If you have not build your own Docker image, you need to clone the repository to your local machine:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ git clone -b crux --single-branch https://github.com/vyos/vyos-build # For VyOS 1.2
+$ git clone -b current --single-branch https://github.com/vyos/vyos-build # For rolling release
+</pre></div>
+</div>
+<p>Now a fresh build of the VyOS ISO can begin. Change directory to the <code class="docutils literal notranslate"><span class="pre">vyos-build</span></code> directory and run:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd vyos-build
+$ docker run --rm -it --privileged -v $(pwd):/vyos -w /vyos vyos/vyos-build:crux bash
+vyos_bld@d4220bb519a0:/vyos# ./configure --architecture amd64 \
+                             --build-by &quot;<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="99e0f6ecebd9fcf4f8f0f5b7edf5fd">[email&#160;protected]</a>&quot; \
+                             --build-type release --version 1.2.0
+vyos_bld@d4220bb519a0:/vyos# sudo make iso
+</pre></div>
+</div>
+<p>The successfully built ISO should now be in the <code class="docutils literal notranslate"><span class="pre">build/</span></code> directory as
+<code class="docutils literal notranslate"><span class="pre">live-image-[architecture].hybrid.iso</span></code>.</p>
+<p>Good luck!</p>
+</section>
+</section>
+<section id="from-source">
+<span id="build-source"></span><h2>From source<a class="headerlink" href="#from-source" title="Permalink to this heading"></a></h2>
+<p>To build from source, you will need:</p>
+<ul class="simple">
+<li><p>Debian Buster for VyOS 1.2</p></li>
+<li><p>Debian Stretch for the rolling releases</p></li>
+</ul>
+<p>To start, clone the repository to your local machine:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ git clone -b crux --single-branch https://github.com/vyos/vyos-build # For VyOS 1.2
+$ git clone -b current --single-branch https://github.com/vyos/vyos-build # For rolling release
+</pre></div>
+</div>
+<p>For the packages required, you can refer to the <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code> file
+in the <a class="reference external" href="https://github.com/vyos/vyos-build">repository</a>. The <code class="docutils literal notranslate"><span class="pre">./configure</span></code> script will also warn you if any
+dependencies are missing.</p>
+<p>Once you have the required dependencies, you may configure the build by
+running <code class="docutils literal notranslate"><span class="pre">./configure</span></code> with your options. For details, refer to
+<a class="reference internal" href="#customize"><span class="std std-ref">Customizing the build</span></a>.</p>
+<p>Once you have configured your build, build the ISO by running:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo make iso
+</pre></div>
+</div>
+<p>The successfully built ISO should now be in the <code class="docutils literal notranslate"><span class="pre">build/</span></code> directory as
+<code class="docutils literal notranslate"><span class="pre">live-image-[architecture].hybrid.iso</span></code>.</p>
+</section>
+<section id="customizing-the-build">
+<span id="customize"></span><h2>Customizing the build<a class="headerlink" href="#customizing-the-build" title="Permalink to this heading"></a></h2>
+<p>The build can be customized with the following list of configure options.
+The full and current list can be generated with <code class="docutils literal notranslate"><span class="pre">./configure</span> <span class="pre">--help</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>-h, --help            show this help message and exit
+--architecture ARCHITECTURE
+                      Image target architecture (amd64 or i586 or armhf)
+--build-by BUILD_BY   Builder identifier (e.g. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1f756d7e717b7072777e7c747a6d5f7a677e726f737a31717a6b">[email&#160;protected]</a>)
+--custom-package CUSTOM_PACKAGES
+                      Custom packages to install from repositories
+--build-type BUILD_TYPE
+                      Build type, release or development
+--debian-security-mirror DEBIAN_SECURITY_MIRROR
+                      Debian security updated mirror
+--version VERSION     Version number (release builds only)
+--debian-mirror DEBIAN_MIRROR
+                      Debian repository mirror for ISO build
+--vyos-mirror VYOS_MIRROR
+                      VyOS package mirror
+--pbuilder-debian-mirror PBUILDER_DEBIAN_MIRROR
+                      Debian repository mirror for pbuilder env bootstrap
+--debug               Enable debug output
+--custom-apt-entry CUSTOM_APT_ENTRY
+                      Custom APT entry
+--custom-apt-key CUSTOM_APT_KEY
+                      Custom APT key file
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="upstream-packages.html" class="btn btn-neutral float-left" title="Upstream packages" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../documentation.html" class="btn btn-neutral float-right" title="Documentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; <a href="../copyright.html">Copyright</a> 2024, VyOS maintainers and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+<div id="vyos-version-picker"></div><link rel="stylesheet" href="/en/1.2/_static/css/version-picker.css"/><script src="/en/1.2/_static/js/version-picker.js"></script></body>
+</html>
