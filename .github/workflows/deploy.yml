@@ -8,6 +8,10 @@ on:
         default: false
 permissions:
   contents: read
+# Never cancel a mid-flight deploy — queue behind it instead (fleet parity).
+concurrency:
+  group: legacy-deploy
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -17,18 +21,10 @@ jobs:
         with: { repository: vyos/vyos-documentation, ref: rolling, path: docsrepo }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_DOCS }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -eu
-          mkdir -p docsrepo/dist/assets && cp -r snapshot/. docsrepo/dist/assets/
-          cd docsrepo/workers && npm ci
-          name="vyos-docs-legacy$( [ '${{ inputs.promote }}' = 'true' ] || echo '-candidate' )"
-          envv="$( [ '${{ inputs.promote }}' = 'true' ] && echo production || echo canary )"
-          npx wrangler deploy --config branch/wrangler.legacy.jsonc \
-            --name "$name" --var DOCS_BUILD_SHA:'${{ github.sha }}' --var DOCS_ENV:"$envv"
+      # Runs BEFORE the Worker deploy (fail fast): if the PDF can't be fetched, validated,
+      # and secured in R2, no Worker goes live — otherwise a promote=true run could leave
+      # production serving HTML whose legacy-PDF link 404s, violating the spec §5 site+PDF
+      # consistency invariant the main pipeline enforces.
       - name: Upload legacy 1.3 PDF to R2 (apex §5 fallback source)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_DOCS }}
@@ -36,12 +32,14 @@ jobs:
         run: |
           set -eu
           # r2-staging/ (tools/snapshot.sh's local output) is gitignored, so CI re-fetches
-          # from the pre-sunset RTD source directly — same URL + browser-UA + retry
-          # precedent as tools/snapshot.sh's PDF curl (docs.vyos.io challenges non-browser
-          # UAs with a 429). 29.2 MiB > the 25 MiB Worker per-asset cap, so this artifact
-          # never lands in the candidate deploy's dist/assets/ above — it goes straight to
-          # the shared vyos-docs-artifacts R2 bucket the apex Worker's DOCS_PDFS binding
-          # reads (workers/apex/wrangler.jsonc in vyos-documentation, both envs).
+          # from the pre-sunset RTD source directly. Browser-UA + retry added defensively:
+          # tools/snapshot.sh's wget mirror crawl needed a browser UA to pass Cloudflare's
+          # managed challenge, while its own PDF curl needed neither locally — but CI's
+          # IP/request pattern differs, so both guards are cheap insurance here.
+          # 29.2 MiB > the 25 MiB Worker per-asset cap, so this artifact never lands in
+          # the deploy's dist/assets/ below — it goes straight to the shared
+          # vyos-docs-artifacts R2 bucket the apex Worker's DOCS_PDFS binding reads
+          # (workers/apex/wrangler.jsonc in vyos-documentation, both envs).
           curl -fL --retry 5 --retry-delay 5 \
                --user-agent "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36" \
                "https://docs.vyos.io/_/downloads/en/1.3/pdf/" -o /tmp/vyos-documentation-1.3.pdf
@@ -54,6 +52,18 @@ jobs:
           fi
           echo "PDF size OK: $size bytes"
 
-          cd docsrepo/workers   # wrangler already installed here by the Deploy step above
+          cd docsrepo/workers && npm ci   # the Deploy step's own npm ci re-run is a fast no-op
           npx wrangler r2 object put "vyos-docs-artifacts/legacy/1.3/vyos-documentation.pdf" \
             --file /tmp/vyos-documentation-1.3.pdf --remote
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_DOCS }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          mkdir -p docsrepo/dist/assets && cp -r snapshot/. docsrepo/dist/assets/
+          cd docsrepo/workers && npm ci
+          name="vyos-docs-legacy$( [ '${{ inputs.promote }}' = 'true' ] || echo '-candidate' )"
+          envv="$( [ '${{ inputs.promote }}' = 'true' ] && echo production || echo canary )"
+          npx wrangler deploy --config branch/wrangler.legacy.jsonc \
+            --name "$name" --var DOCS_BUILD_SHA:'${{ github.sha }}' --var DOCS_ENV:"$envv"
