@@ -50,6 +50,7 @@ jobs:
 
           R2_BUCKET="vyos-docs-artifacts"
           R2_KEY="legacy/1.3/vyos-documentation.pdf"
+          min=$((25*1024*1024)); max=$((35*1024*1024))
           # 1.2/1.3 are frozen (spec §15a) — once the PDF is seeded in R2 it never
           # changes, and after RTD sunsets, docs.vyos.io/_/downloads/... is gone, so
           # re-dispatching this workflow must not depend on re-fetching it. Probe
@@ -57,12 +58,34 @@ jobs:
           # wire) and skip fetch+upload on a hit.
           if [ '${{ inputs.force_pdf_refresh }}' != 'true' ]; then
             set +e
-            probe_err=$(aws s3api head-object --bucket "$R2_BUCKET" --key "$R2_KEY" \
-              --endpoint-url "$R2_ENDPOINT" 2>&1 >/dev/null)
+            probe_out=$(aws s3api head-object --bucket "$R2_BUCKET" --key "$R2_KEY" \
+              --endpoint-url "$R2_ENDPOINT" \
+              --query '[ContentLength,ContentType]' --output text 2>/tmp/r2-probe.err)
             probe_rc=$?
             set -e
+            probe_err=$(cat /tmp/r2-probe.err)
             if [ "$probe_rc" -eq 0 ]; then
-              echo "PDF already present at s3://$R2_BUCKET/$R2_KEY — skipping fetch+upload (force_pdf_refresh=false)"
+              # A hit is only a valid short-circuit if what is already stored is the
+              # artifact this step would otherwise upload. Hold the cached object to the
+              # same size bound the freshly-fetched one must satisfy, and to the
+              # Content-Type the apex Worker serves it with — a truncated or mistyped
+              # seed must not silently become the deploy's §5 fallback source.
+              existing_size=$(printf '%s' "$probe_out" | cut -f1)
+              existing_type=$(printf '%s' "$probe_out" | cut -f2)
+              case "$existing_size" in
+                ''|*[!0-9]*)
+                  echo "::error::R2 object exists but reported no usable ContentLength (got: '$existing_size')"
+                  exit 1 ;;
+              esac
+              if [ "$existing_size" -le "$min" ] || [ "$existing_size" -ge "$max" ]; then
+                echo "::error::R2 object at s3://$R2_BUCKET/$R2_KEY is $existing_size bytes, outside the expected $min-$max byte range — refusing to treat it as a valid seed (re-dispatch with force_pdf_refresh=true to replace it)"
+                exit 1
+              fi
+              if [ "$existing_type" != "application/pdf" ]; then
+                echo "::error::R2 object at s3://$R2_BUCKET/$R2_KEY has Content-Type '$existing_type', expected application/pdf (re-dispatch with force_pdf_refresh=true to replace it)"
+                exit 1
+              fi
+              echo "PDF already present at s3://$R2_BUCKET/$R2_KEY ($existing_size bytes, $existing_type) — skipping fetch+upload (force_pdf_refresh=false)"
               exit 0
             fi
             # Only a genuine "object is absent" may fall through to fetch+upload. A
@@ -96,7 +119,6 @@ jobs:
                "https://docs.vyos.io/_/downloads/en/1.3/pdf/" -o /tmp/vyos-documentation-1.3.pdf
 
           size=$(stat -c%s /tmp/vyos-documentation-1.3.pdf)
-          min=$((25*1024*1024)); max=$((35*1024*1024))
           if [ "$size" -le "$min" ] || [ "$size" -ge "$max" ]; then
             echo "PDF size sanity check FAILED: got $size bytes, expected strictly between $min and $max bytes (25-35 MiB)"
             exit 1
