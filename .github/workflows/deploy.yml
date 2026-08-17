@@ -32,22 +32,77 @@ jobs:
       # consistency invariant the main pipeline enforces.
       - name: Upload legacy 1.3 PDF to R2 (apex §5 fallback source)
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_DOCS }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          # R2 implements only part of S3's request-integrity surface: for a single-part
+          # (FULL_OBJECT) PUT it accepts CRC64NVME and nothing else, and Cloudflare's own
+          # SDK guidance is to disable chunked encoding. The AWS CLI opts every upload into
+          # a computed checksum by default (`when_supported`), so pin both knobs to
+          # `when_required` — a plain, unadorned PutObject is the shape R2 documents
+          # support for. The post-upload size verification below replaces the on-the-wire
+          # integrity check this gives up, alongside the pre-upload size + header checks.
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
         run: |
           set -eu
-          cd docsrepo/workers && npm ci   # the Deploy step's own npm ci re-run is a fast no-op
 
-          R2_KEY="vyos-docs-artifacts/legacy/1.3/vyos-documentation.pdf"
+          R2_BUCKET="vyos-docs-artifacts"
+          R2_KEY="legacy/1.3/vyos-documentation.pdf"
+          min=$((25*1024*1024)); max=$((35*1024*1024))
           # 1.2/1.3 are frozen (spec §15a) — once the PDF is seeded in R2 it never
           # changes, and after RTD sunsets, docs.vyos.io/_/downloads/... is gone, so
           # re-dispatching this workflow must not depend on re-fetching it. Probe
-          # existence first (wrangler r2 has no head-only verb; `get --pipe` is the
-          # cheapest existence check the CLI exposes) and skip fetch+upload on a hit.
-          if [ '${{ inputs.force_pdf_refresh }}' != 'true' ] && \
-             npx wrangler r2 object get "$R2_KEY" --remote --pipe >/dev/null 2>/tmp/r2-probe.log; then
-            echo "PDF already present at $R2_KEY — skipping fetch+upload (force_pdf_refresh=false)"
-            exit 0
+          # existence first with a HEAD (metadata only — no object body crosses the
+          # wire) and skip fetch+upload on a hit.
+          if [ '${{ inputs.force_pdf_refresh }}' != 'true' ]; then
+            set +e
+            probe_out=$(aws s3api head-object --bucket "$R2_BUCKET" --key "$R2_KEY" \
+              --endpoint-url "$R2_ENDPOINT" \
+              --query '[ContentLength,ContentType]' --output text 2>/tmp/r2-probe.err)
+            probe_rc=$?
+            set -e
+            probe_err=$(cat /tmp/r2-probe.err)
+            if [ "$probe_rc" -eq 0 ]; then
+              # A hit is only a valid short-circuit if what is already stored is the
+              # artifact this step would otherwise upload. Hold the cached object to the
+              # same size bound the freshly-fetched one must satisfy, and to the
+              # Content-Type the apex Worker serves it with — a truncated or mistyped
+              # seed must not silently become the deploy's §5 fallback source.
+              existing_size=$(printf '%s' "$probe_out" | cut -f1)
+              existing_type=$(printf '%s' "$probe_out" | cut -f2)
+              case "$existing_size" in
+                ''|*[!0-9]*)
+                  echo "::error::R2 object exists but reported no usable ContentLength (got: '$existing_size')"
+                  exit 1 ;;
+              esac
+              if [ "$existing_size" -le "$min" ] || [ "$existing_size" -ge "$max" ]; then
+                echo "::error::R2 object at s3://$R2_BUCKET/$R2_KEY is $existing_size bytes, outside the expected $min-$max byte range — refusing to treat it as a valid seed (re-dispatch with force_pdf_refresh=true to replace it)"
+                exit 1
+              fi
+              if [ "$existing_type" != "application/pdf" ]; then
+                echo "::error::R2 object at s3://$R2_BUCKET/$R2_KEY has Content-Type '$existing_type', expected application/pdf (re-dispatch with force_pdf_refresh=true to replace it)"
+                exit 1
+              fi
+              echo "PDF already present at s3://$R2_BUCKET/$R2_KEY ($existing_size bytes, $existing_type) — skipping fetch+upload (force_pdf_refresh=false)"
+              exit 0
+            fi
+            # Only a genuine "object is absent" may fall through to fetch+upload. A
+            # permission failure exits with the SAME status as a miss (HeadObject 403 and
+            # 404 are both exit 254) and a connection failure exits 255, so the exit code
+            # alone cannot be trusted — match the absent shapes on stderr and fail loudly
+            # on everything else. Swallowing an auth or network error here would let a
+            # broken credential masquerade as a cache miss.
+            case "$probe_err" in
+              *'An error occurred (404)'*|*'An error occurred (NoSuchKey)'*)
+                echo "PDF not present at s3://$R2_BUCKET/$R2_KEY — fetching and uploading"
+                ;;
+              *)
+                echo "::error::R2 existence probe failed (exit $probe_rc): $probe_err"
+                exit 1
+                ;;
+            esac
           fi
 
           # r2-staging/ (tools/snapshot.sh's local output) is gitignored, so CI re-fetches
@@ -64,7 +119,6 @@ jobs:
                "https://docs.vyos.io/_/downloads/en/1.3/pdf/" -o /tmp/vyos-documentation-1.3.pdf
 
           size=$(stat -c%s /tmp/vyos-documentation-1.3.pdf)
-          min=$((25*1024*1024)); max=$((35*1024*1024))
           if [ "$size" -le "$min" ] || [ "$size" -ge "$max" ]; then
             echo "PDF size sanity check FAILED: got $size bytes, expected strictly between $min and $max bytes (25-35 MiB)"
             exit 1
@@ -78,8 +132,27 @@ jobs:
           fi
           echo "PDF content OK: %PDF- header present"
 
-          npx wrangler r2 object put "$R2_KEY" \
-            --file /tmp/vyos-documentation-1.3.pdf --remote
+          # `put-object`, not `aws s3 cp`: cp switches to a multipart upload above its
+          # 8 MiB threshold, which would put this 29.2 MiB object on R2's composite-
+          # checksum path; put-object is one deterministic single-part PUT (far below the
+          # 5 GiB single-PUT ceiling). --content-type is mandatory here: the S3 API stores
+          # exactly what it is given, with no extension sniffing, and the apex Worker
+          # serves the object's stored type — omit it and the PDF is served as
+          # application/octet-stream.
+          aws s3api put-object --bucket "$R2_BUCKET" --key "$R2_KEY" \
+            --body /tmp/vyos-documentation-1.3.pdf --content-type application/pdf \
+            --endpoint-url "$R2_ENDPOINT"
+
+          # Read the object back and compare sizes. With request checksums pinned off
+          # (see env above) this is the only end-to-end check that what R2 stored is what
+          # was validated locally.
+          remote_size=$(aws s3api head-object --bucket "$R2_BUCKET" --key "$R2_KEY" \
+            --endpoint-url "$R2_ENDPOINT" --query ContentLength --output text)
+          if [ "$remote_size" != "$size" ]; then
+            echo "::error::post-upload verification FAILED: R2 object is $remote_size bytes, local file is $size bytes"
+            exit 1
+          fi
+          echo "Upload verified: s3://$R2_BUCKET/$R2_KEY is $remote_size bytes"
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_DOCS }}
